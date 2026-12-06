@@ -29,6 +29,7 @@ Premiere Pro 2022 o más reciente · Windows y macOS · Português, English, Esp
 16. Configuración
 17. Deshacer, seguridad y dudas comunes
 18. Glosario
+19. Consejos: plantillas de After Effects, nombre y cargo, créditos
 
 ---
 
@@ -315,7 +316,41 @@ Nada es definitivo y ningún medio original se modifica. Cada acción muestra la
 | Normalizar | Dejar todos los clips con el mismo volumen. |
 | Preset | Efecto listo para aplicar con un clic. |
 | Pack | Paquete de contenido (plantillas, sonidos o presets) que usted añade al plugin. |
+| Lower third (tercio inferior) | Franja en la parte de abajo con el nombre y el cargo de quien habla. |
+| Créditos | Texto al final del video con quienes participaron; normalmente sube por la pantalla. |
 | 9x16 / 16x9 / 1x1 | Video vertical (celular), horizontal (TV/YouTube) y cuadrado. |
+
+## 19. Consejos: plantillas de After Effects, nombre y cargo, créditos
+
+### ¿OpenEdit FX funciona en After Effects?
+
+**No.** OpenEdit FX funciona solo dentro de **Premiere Pro**. Sí usa plantillas `.mogrt` hechas en After Effects, con una condición:
+
+| Tipo de plantilla | ¿Funciona en Premiere? |
+|---|---|
+| Hecha en **Premiere** | Sí, sin nada extra. |
+| Hecha en **After Effects** | Solo con **After Effects instalado** en el mismo equipo (no hace falta abrirlo). |
+
+Sin After Effects, Premiere muestra **“Error al importar la plantilla de animación… instale After Effects”**. Instale After Effects o use plantillas hechas en Premiere (busque **“Premiere Pro”** y **“No plugins required”**).
+
+> **¿El aviso no se cierra?** Suelen ser varios avisos seguidos: Premiere coloca un subtítulo a la vez y cada intento lo abre de nuevo. Pulse **Enter** varias veces. Si no termina, cierre Premiere desde el **Administrador de tareas** (Ctrl+Shift+Esc). Lo no guardado se pierde, pero Premiere guarda copias en la carpeta **Adobe Premiere Pro Auto-Save**, en Documentos.
+
+### Nombre y cargo de quien habla (lower third)
+
+1. Lleve el cabezal al **inicio del habla** de la persona.
+2. Abra **Ventana › Gráficos esenciales**, pestaña **Examinar**, y busque **lower third** (o use una plantilla de su pack).
+3. Arrástrela a una pista **encima del video** (V2 o V3).
+4. Seleccione el clip y, en la pestaña **Editar**, escriba el **nombre** y el **cargo**.
+5. Déjelo **de 4 a 6 segundos**.
+
+> **Subtítulos** = todo lo hablado. **Títulos animados** = solo frases destacadas. **Lower third** = quién habla.
+
+### Créditos al final
+
+1. Vaya al **final de la línea de tiempo**.
+2. Use la herramienta **Texto** (**T**) y escriba los créditos, **uno por línea**.
+3. En **Gráficos esenciales**, haga clic en un área vacía de la lista de capas y marque **Desplazar**.
+4. **Estire el clip de texto** para que se desplace más despacio.
 
 ---
 

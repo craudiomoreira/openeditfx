@@ -29,6 +29,7 @@ Premiere Pro 2022 or newer · Windows and macOS · Português, English, Español
 16. Settings
 17. Undo, safety and FAQ
 18. Glossary
+19. Tips: After Effects templates, name and title, credits
 
 ---
 
@@ -419,7 +420,41 @@ Nothing the plugin does is permanent, and no original media is changed. Every ti
 | Normalize | Bringing all clips to the same loudness. |
 | Preset | A ready effect applied in one click. |
 | Pack | A bundle of content (templates, sounds or presets) you add to the plugin. |
+| Lower third | A bar at the bottom of the screen with the speaker’s name and title. |
+| Credits | End-of-video text listing who took part; usually rolls up the screen. |
 | 9x16 / 16x9 / 1x1 | Vertical (phone), horizontal (TV/YouTube) and square video. |
+
+## 19. Tips: After Effects templates, name and title, credits
+
+### Does OpenEdit FX work in After Effects?
+
+**No.** OpenEdit FX runs only inside **Premiere Pro**. It does use `.mogrt` templates made in After Effects, with one condition:
+
+| Template type | Works in Premiere? |
+|---|---|
+| Made in **Premiere** | Yes, nothing extra. |
+| Made in **After Effects** | Only with **After Effects installed** on the same computer (no need to open it). Premiere uses it behind the scenes to render the animation. |
+
+Without After Effects, Premiere shows **“Error importing the Motion Graphics template… install After Effects”**. This happens with any such template, with or without the plugin. Either install After Effects or use templates made in Premiere (look for **“Premiere Pro”** and **“No plugins required”**).
+
+> **The error won't close?** It is usually many dialogs in a row: Premiere places one caption at a time and each attempt opens it again. Press **Enter** repeatedly. If it never ends, quit Premiere from **Task Manager** (Ctrl+Shift+Esc). Unsaved work is lost, but Premiere keeps copies in the **Adobe Premiere Pro Auto-Save** folder under Documents.
+
+### Speaker name and title (lower third)
+
+1. Move the playhead to where the person **starts speaking**.
+2. Open **Window › Essential Graphics**, **Browse** tab, and search **lower third** (or use a template from your pack).
+3. Drag it to a track **above the video** (V2 or V3).
+4. Select the clip and, in the **Edit** tab, type the **name** and **title**.
+5. Keep it **4 to 6 seconds** on screen.
+
+> **Captions** = the full speech. **Animated titles** = highlight phrases only. **Lower third** = who is speaking.
+
+### End credits
+
+1. Go to the **end of the timeline**.
+2. Use the **Type** tool (**T**), click the screen and type the credits, **one per line**.
+3. In **Essential Graphics**, click an empty area of the layer list and check **Roll**.
+4. **Stretch the text clip** to make it roll slower.
 
 ---
 

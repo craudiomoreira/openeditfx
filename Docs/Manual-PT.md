@@ -29,6 +29,7 @@ Premiere Pro 2022 ou mais novo · Windows e macOS · Português, English, Españ
 16. Configurações
 17. Desfazer, segurança e dúvidas comuns
 18. Glossário — os termos em português
+19. Dicas: templates do After Effects, nome e cargo, créditos
 
 ---
 
@@ -497,7 +498,49 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 | Animação de texto | Efeitos aplicados num texto que já existe na timeline. |
 | Pack | Pacote de conteúdo (templates, sons ou presets) que você adiciona ao plugin. |
 | 9x16 / 16x9 / 1x1 | Formato do vídeo: vertical (celular), horizontal (TV/YouTube) e quadrado. |
+| Lower third (terço inferior) | Tarja na parte de baixo da tela com o nome e o cargo de quem fala. |
+| Créditos | Texto no fim do vídeo com quem participou; normalmente sobe pela tela (rolagem). |
+| Gráficos essenciais | Painel do Premiere (Janela › Gráficos essenciais) para procurar templates e editar textos. |
+| After Effects | Outro programa da Adobe, de animação. Muitos templates .mogrt são feitos nele. |
 | Track (rodapé do painel) | A trilha de vídeo onde o plugin vai trabalhar. |
+
+## 19. Dicas: templates do After Effects, nome e cargo, créditos
+
+### O OpenEdit FX funciona no After Effects?
+
+**Não.** O OpenEdit FX roda só dentro do **Premiere Pro**. Ele usa, sim, templates `.mogrt` feitos no After Effects, mas com uma condição:
+
+| Tipo de template | Funciona no Premiere? |
+|---|---|
+| Feito no **Premiere** | Sim, sem nada extra. |
+| Feito no **After Effects** | Só com o **After Effects instalado** no mesmo computador (não precisa abrir). O Premiere usa o After Effects “por trás” para desenhar a animação. |
+
+Sem o After Effects, o Premiere mostra o aviso **“Erro ao importar o modelo de animações… instale o After Effects”**. Isso acontece com qualquer template desse tipo, com ou sem o plugin.
+
+**Duas saídas:** instale o After Effects pela Creative Cloud (se o seu plano inclui) **ou** use templates feitos no Premiere. Nos sites de templates, prefira os que dizem **“Premiere Pro”** e **“No plugins required”** e não citam “After Effects required”.
+
+> **O aviso não fecha?** Quase sempre são vários avisos seguidos: o Premiere tenta colocar uma legenda de cada vez e cada tentativa abre o aviso de novo. Aperte **Enter** (ou clique em OK) várias vezes até parar. Se não acabar, feche o Premiere pelo **Gerenciador de Tarefas** (Ctrl+Shift+Esc › Adobe Premiere Pro › Finalizar tarefa). O que não estava salvo se perde, mas o Premiere guarda cópias na pasta **Adobe Premiere Pro Auto-Save**, dentro de Documentos.
+
+### Nome e cargo de quem fala (lower third)
+
+A tarja com nome e cargo na parte de baixo da tela se chama **lower third** (“terço inferior”). O OpenEdit FX não tem uma ferramenta própria para isso; o jeito mais simples é pelo próprio Premiere:
+
+1. Leve a agulha da timeline até o **começo da fala** da pessoa.
+2. Abra **Janela › Gráficos essenciais**, aba **Procurar**, e busque **lower third** (ou use um template do seu pack, se tiver uma pasta “Lower Thirds”).
+3. Arraste o template para uma trilha **acima do vídeo** (V2 ou V3), no ponto da fala.
+4. Clique no clipe e, na aba **Editar** do painel Gráficos essenciais, digite o **nome** e o **cargo**.
+5. Deixe de **4 a 6 segundos** na tela. Para a próxima pessoa, copie o clipe (Ctrl+C / Ctrl+V) e troque o texto.
+
+> **Diferença:** **Legendas** = a fala inteira, do começo ao fim. **Títulos animados** = só as frases de destaque. **Lower third** = quem está falando.
+
+### Créditos no final do vídeo
+
+1. Vá para o **fim da timeline** (depois do último clipe, ou sobre os últimos segundos).
+2. Use a ferramenta **Texto** (tecla **T**), clique na tela e digite os créditos, **um por linha** (ex.: “Edição — Ana Souza”).
+3. No painel **Gráficos essenciais**, clique numa área vazia da lista de camadas e marque **Rolar**: os créditos sobem pela tela.
+4. A velocidade depende da duração do clipe de texto: **estique o clipe** na timeline para rolar mais devagar.
+
+> **Dica:** coloque os créditos numa trilha acima de tudo (V3 ou mais) e, se quiser fundo preto, deixe a trilha de vídeo vazia embaixo.
 
 ---
 
