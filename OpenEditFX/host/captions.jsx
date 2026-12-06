@@ -277,7 +277,7 @@ FE.setPosY = function (clip, y) {
 };
 
 /*
- * Destaque de palavras de impacto (1.6.8, opcional): so nos itens com hl = true.
+ * Destaque de palavras de impacto (opcional): so nos itens com hl = true.
  *   a.hl: { color: { name, kind: 'color', argb: [a, r, g, b] } | null, scale: 1.15 | null }
  * A cor vai num parametro de cor do template (o painel escolhe qual); o tamanho multiplica a Escala
  * do Movimento depois do encaixe e da posicao.

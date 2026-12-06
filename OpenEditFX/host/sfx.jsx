@@ -98,7 +98,7 @@ FE.clearSfx = function (a) {
   var track = s.audioTracks[idx];
   for (var i = track.clips.numItems - 1; i >= 0; i--) {
     var c = track.clips[i], fromUs = false;
-    try { fromUs = c.projectItem && c.projectItem.getMediaPath() && (FE.inBin(c.projectItem, FE.SFX_BIN) || FE.inBin(c.projectItem, 'Frame Editor SFX', true)); } catch (e) {}
+    try { fromUs = c.projectItem && c.projectItem.getMediaPath() && (FE.inBin(c.projectItem, FE.SFX_BIN)); } catch (e) {}
     if (fromUs) { c.remove(false, false); removed++; }
   }
   return { removed: removed };

@@ -1,6 +1,6 @@
 # OpenEdit FX — User Guide
 
-**Version 2.0 · free and open source (MIT)**
+**Version 1.0 · free and open source (MIT)**
 
 Auto Edit, multicam sync, silence removal, cuts, animated captions, titles, sound effects, presets and mixing — inside Adobe Premiere Pro.
 
@@ -39,7 +39,7 @@ OpenEdit FX has **no serial, no trial period and no activation**. Everything is 
 2. Double-click **`INSTALAR - Windows.bat`** (Windows) or **`INSTALAR - macOS.command`** (macOS — first time: right-click › Open).
 3. Open Premiere: **Window › Extensions › OpenEdit FX**.
 
-The installer waits for Premiere to close, offers to remove the old FX Master Premiere, copies the plugin to your user folder and enables unsigned extensions. If anything goes wrong, open **COMO INSTALAR.html** (English tab) › Troubleshooting.
+The installer waits for Premiere to close, copies the plugin to your user folder and enables unsigned extensions. If anything goes wrong, open **COMO INSTALAR.html** (English tab) › Troubleshooting.
 
 To remove: **`DESINSTALAR - Windows.bat`** or **`DESINSTALAR - macOS.command`**.
 

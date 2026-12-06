@@ -84,7 +84,7 @@ function fitWidth(blocks, perLine, maxLines) {
 }
 
 /*
- * Destaque de palavras de impacto (1.6.8, opcional — nasce desligado).
+ * Destaque de palavras de impacto (opcional — nasce desligado).
  * Marca os blocos que têm uma palavra de impacto (mesma pontuação dos títulos animados: números,
  * "nunca", "grátis", "incrível"…) e, se pedido, deixa essa palavra em CAIXA ALTA e põe um emoji.
  * Cor e tamanho do destaque são aplicados no Premiere (host), só nos blocos com hl = true.

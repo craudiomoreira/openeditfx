@@ -47,7 +47,7 @@
     <span class="mark"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFAA00"/></svg></span>
     <h1>OpenEdit <em>FX</em></h1>
   </header>
-  <p class="sub">Plugin gratuito e de código aberto para Adobe Premiere Pro · v2.0.0</p>
+  <p class="sub">Plugin gratuito e de código aberto para Adobe Premiere Pro · v1.0.0</p>
   <div class="badges">
     <span class="free">Sem serial · No serial · Sin serial</span><span>Windows 10/11</span><span>macOS 11+</span><span>Premiere Pro 2022+</span><span>MIT</span>
   </div>
@@ -70,14 +70,13 @@
           <div><small>Windows</small><span class="file">INSTALAR - Windows.bat</span><br>Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações › Executar assim mesmo</b>.</div>
           <div><small>macOS</small><span class="file">INSTALAR - macOS.command</span><br>Na primeira vez: <b>botão direito › Abrir › Abrir</b> (o macOS pede confirmação para arquivos baixados).</div>
         </div>
-        <p>Uma janela mostra o progresso. A cópia leva alguns minutos por causa dos packs de conteúdo:</p>
-<div class="term">  [1/4] Premiere Pro fechado ............................ <span class="ok">OK</span>
-  [2/4] Versões antigas verificadas ..................... <span class="ok">OK</span>
-  [3/4] Copiando arquivos (pode levar alguns minutos)...
+        <p>Uma janela mostra o progresso:</p>
+<div class="term">  [1/3] Premiere Pro fechado ............................ <span class="ok">OK</span>
+  [2/3] Copiando arquivos...
         Cópia concluída ..................................... <span class="ok">OK</span>
-  [4/4] Premiere configurado para carregar o plugin ..... <span class="ok">OK</span>
+  [3/3] Premiere configurado para carregar o plugin ..... <span class="ok">OK</span>
 
-  PRONTO!</div>
+  PRONTO  /  DONE</div>
       </li>
       <li><b class="t">Abra o painel no Premiere</b>
         Menu <span class="menu">Janela › Extensões › OpenEdit FX</span>
@@ -85,7 +84,7 @@
         Arraste o painel para encaixá-lo onde preferir. <b>Não há serial nem ativação</b>: tudo já vem liberado.</li>
     </ol>
 
-    <div class="note"><b>O que o instalador faz por você:</b> espera o Premiere fechar · oferece remover o FX Master Premiere antigo · copia o plugin para a pasta de extensões <b>do seu usuário</b> (não precisa de administrador) · libera extensões não assinadas (<code>PlayerDebugMode</code>) em todas as versões do Premiere. Você <b>não</b> precisa mais baixar o arquivo <code>Keys.reg</code> nem procurar a pasta <code>CEP/extensions</code>.</div>
+    <div class="note"><b>O que o instalador faz por você:</b> espera o Premiere fechar · copia o plugin para a pasta de extensões <b>do seu usuário</b> (não precisa de administrador) · libera extensões não assinadas (<code>PlayerDebugMode</code>) em todas as versões do Premiere. Você não precisa procurar pastas nem mexer no registro.</div>
 
     <h2>Problemas comuns</h2>
     <details><summary>O OpenEdit FX não aparece no menu Extensões</summary>
@@ -93,22 +92,20 @@
       <li>Confira a versão: precisa do Premiere Pro 2022 (22.0) ou mais novo.</li>
       <li>Rode o instalador de novo — ele é seguro para repetir.</li></ul></details>
     <details><summary>Aparece no menu, mas o painel abre em branco ou não abre</summary>
-      <p>Normalmente é o <code>PlayerDebugMode</code>. Rode o instalador outra vez e reinicie o computador. Em último caso, no Windows abra o Prompt de Comando e rode:</p>
-      <div class="term">reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</div>
+      <p>Normalmente é o <code>PlayerDebugMode</code>. Rode o instalador outra vez e reinicie o computador. Em último caso, no Windows abra o <b>PowerShell</b> pelo menu Iniciar e rode:</p>
+      <div class="term">foreach ($v in 9..15) { reg add "HKCU\Software\Adobe\CSXS.$v" /v PlayerDebugMode /t REG_SZ /d 1 /f }</div>
       <p>No macOS, no Terminal:</p>
-      <div class="term">defaults write com.adobe.CSXS.12 PlayerDebugMode 1</div></details>
+      <div class="term">for v in 9 10 11 12 13 14 15; do defaults write com.adobe.CSXS.$v PlayerDebugMode 1; done</div></details>
     <details><summary>macOS: “não é possível abrir porque é de um desenvolvedor não identificado”</summary>
       <p>Use <b>botão direito › Abrir</b> (não o duplo clique) na primeira vez. Se ainda assim bloquear: <b>Ajustes do Sistema › Privacidade e Segurança</b> › role até o aviso do arquivo › <b>Abrir mesmo assim</b>.</p></details>
     <details><summary>macOS: “permissão negada” ou o arquivo abre num editor de texto</summary>
       <p>O ZIP perdeu a permissão de execução. Abra o <b>Terminal</b>, digite <code>bash </code> (com espaço), arraste o arquivo <span class="file">INSTALAR - macOS.command</span> para dentro da janela e aperte Enter.</p></details>
     <details><summary>Windows: “Erro: não encontrei a pasta OpenEditFX”</summary>
       <p>Você rodou o instalador de dentro do ZIP. Clique com o botão direito no ZIP › <b>Extrair tudo</b> e rode o instalador da pasta extraída.</p></details>
-    <details><summary>O FX Master Premiere antigo continua aparecendo</summary>
-      <p>Se ele estava em <code>C:\Program Files (x86)\Common Files\Adobe\CEP\extensions\FXMasterPremiere</code> (ou <code>/Library/Application Support/Adobe/CEP/extensions</code> no Mac), apagar exige administrador. Apague essa pasta manualmente. Os dois podem conviver sem problema, se preferir.</p></details>
     <details><summary>Presets e Motion Presets não colam no Mac</summary>
       <p>Permita o Premiere em <b>Ajustes do Sistema › Privacidade e Segurança › Acessibilidade</b>. O plugin usa copiar/colar do Premiere para trazer efeitos e keyframes intactos.</p></details>
     <details><summary>Quanto espaço em disco preciso?</summary>
-      <p>Com todos os packs incluídos, cerca de 13 GB livres no disco do sistema. Sem os packs, poucos MB.</p></details>
+      <p>O plugin ocupa poucos MB. Os packs que você adicionar (MOGRT, SFX, presets) ocupam o espaço deles.</p></details>
 
     <h2>Desinstalar</h2>
     <p>Duplo clique em <span class="file">DESINSTALAR - Windows.bat</span> ou <span class="file">DESINSTALAR - macOS.command</span>. Ele pergunta se você quer apagar também as configurações.</p>
@@ -134,13 +131,13 @@
         (in 2024/2025 the menu may be called <span class="menu">Extensions (Legacy)</span>).
         <b>No serial, no activation</b>: everything is unlocked.</li>
     </ol>
-    <div class="note"><b>What the installer does:</b> waits for Premiere to close · offers to remove the old FX Master Premiere · copies the plugin to <b>your user</b> extensions folder (no admin needed) · enables unsigned extensions (<code>PlayerDebugMode</code>) for every Premiere version. No more <code>Keys.reg</code> download and no hunting for the <code>CEP/extensions</code> folder.</div>
+    <div class="note"><b>What the installer does:</b> waits for Premiere to close · copies the plugin to <b>your user</b> extensions folder (no admin needed) · enables unsigned extensions (<code>PlayerDebugMode</code>) for every Premiere version. No folders to find, no registry to edit.</div>
 
     <h2>Troubleshooting</h2>
     <details><summary>OpenEdit FX is not in the Extensions menu</summary>
       <ul><li>Quit Premiere <b>completely</b> and reopen it.</li><li>You need Premiere Pro 2022 (22.0) or newer.</li><li>Run the installer again — it is safe to repeat.</li></ul></details>
     <details><summary>It is in the menu but the panel is blank or won’t open</summary>
-      <p>Usually <code>PlayerDebugMode</code>. Run the installer again and restart the computer. Manually — Windows: <code>reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</code> · macOS: <code>defaults write com.adobe.CSXS.12 PlayerDebugMode 1</code></p></details>
+      <p>Usually <code>PlayerDebugMode</code>. Run the installer again and restart the computer. Manually — Windows: (PowerShell) <code>foreach ($v in 9..15) { reg add "HKCU\Software\Adobe\CSXS.$v" /v PlayerDebugMode /t REG_SZ /d 1 /f }</code> · macOS: <code>for v in 9 10 11 12 13 14 15; do defaults write com.adobe.CSXS.$v PlayerDebugMode 1; done</code></p></details>
     <details><summary>macOS: “unidentified developer”</summary>
       <p>Use <b>right-click › Open</b> the first time, or <b>System Settings › Privacy &amp; Security › Open Anyway</b>.</p></details>
     <details><summary>macOS: “permission denied” or the file opens in a text editor</summary>
@@ -149,7 +146,7 @@
       <p>You ran it from inside the ZIP. Right-click the ZIP › <b>Extract All</b>, then run it from the extracted folder.</p></details>
     <details><summary>Presets / Motion Presets don’t paste on Mac</summary>
       <p>Allow Premiere in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</p></details>
-    <details><summary>Disk space</summary><p>About 13 GB with every pack included; a few MB without packs.</p></details>
+    <details><summary>Disk space</summary><p>The plugin takes a few MB. The packs you add (MOGRT, SFX, presets) take their own space.</p></details>
     <h2>Uninstall</h2>
     <p>Double-click <span class="file">DESINSTALAR - Windows.bat</span> or <span class="file">DESINSTALAR - macOS.command</span>.</p>
   </section>
@@ -173,13 +170,13 @@
         (en 2024/2025 el menú puede llamarse <span class="menu">Extensiones (heredadas)</span>).
         <b>Sin serial ni activación</b>: todo está liberado.</li>
     </ol>
-    <div class="note"><b>Lo que hace el instalador:</b> espera a que Premiere se cierre · ofrece eliminar el FX Master Premiere antiguo · copia el plugin a la carpeta de extensiones <b>de su usuario</b> (sin administrador) · habilita extensiones sin firmar (<code>PlayerDebugMode</code>) en todas las versiones de Premiere. Ya no hace falta descargar <code>Keys.reg</code> ni buscar la carpeta <code>CEP/extensions</code>.</div>
+    <div class="note"><b>Lo que hace el instalador:</b> espera a que Premiere se cierre · copia el plugin a la carpeta de extensiones <b>de su usuario</b> (sin administrador) · habilita extensiones sin firmar (<code>PlayerDebugMode</code>) en todas las versiones de Premiere. No hay que buscar carpetas ni tocar el registro.</div>
 
     <h2>Problemas comunes</h2>
     <details><summary>OpenEdit FX no aparece en el menú Extensiones</summary>
       <ul><li>Cierre Premiere <b>por completo</b> y ábralo de nuevo.</li><li>Necesita Premiere Pro 2022 (22.0) o más reciente.</li><li>Ejecute el instalador otra vez — es seguro repetirlo.</li></ul></details>
     <details><summary>Aparece en el menú, pero el panel queda en blanco</summary>
-      <p>Normalmente es el <code>PlayerDebugMode</code>. Ejecute el instalador otra vez y reinicie el equipo. Manual — Windows: <code>reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</code> · macOS: <code>defaults write com.adobe.CSXS.12 PlayerDebugMode 1</code></p></details>
+      <p>Normalmente es el <code>PlayerDebugMode</code>. Ejecute el instalador otra vez y reinicie el equipo. Manual — Windows: (PowerShell) <code>foreach ($v in 9..15) { reg add "HKCU\Software\Adobe\CSXS.$v" /v PlayerDebugMode /t REG_SZ /d 1 /f }</code> · macOS: <code>for v in 9 10 11 12 13 14 15; do defaults write com.adobe.CSXS.$v PlayerDebugMode 1; done</code></p></details>
     <details><summary>macOS: “desarrollador no identificado”</summary>
       <p>Use <b>clic derecho › Abrir</b> la primera vez, o <b>Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente</b>.</p></details>
     <details><summary>macOS: “permiso denegado” o el archivo se abre en un editor de texto</summary>
@@ -188,7 +185,7 @@
       <p>Lo ejecutó desde dentro del ZIP. Clic derecho en el ZIP › <b>Extraer todo</b> y ejecútelo desde la carpeta extraída.</p></details>
     <details><summary>Presets / Motion Presets no se pegan en Mac</summary>
       <p>Permita Premiere en <b>Ajustes del Sistema › Privacidad y seguridad › Accesibilidad</b>.</p></details>
-    <details><summary>Espacio en disco</summary><p>Unos 13 GB con todos los packs; pocos MB sin ellos.</p></details>
+    <details><summary>Espacio en disco</summary><p>El plugin ocupa pocos MB. Los packs que añada (MOGRT, SFX, presets) ocupan su propio espacio.</p></details>
     <h2>Desinstalar</h2>
     <p>Doble clic en <span class="file">DESINSTALAR - Windows.bat</span> o <span class="file">DESINSTALAR - macOS.command</span>.</p>
   </section>

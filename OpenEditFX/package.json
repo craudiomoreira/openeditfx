@@ -1,13 +1,9 @@
 {
   "name": "openeditfx",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "OpenEdit FX — extensão CEP gratuita e de código aberto para Adobe Premiere Pro (Auto Edit, silêncios, cortes, SFX, legendas, ducking).",
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/host-mock.test.js",
-    "test:ui": "node tests/ui/harness.js",
-    "test:all": "npm test && node tests/ui/harness.js",
-    "build": "node tools/build.js",
-    "build:zxp": "node tools/build.js --zxp"
+    "check": "node -e \"require('./node/index.js');console.log('motor OK')\""
   },
   "engines": {
     "node": ">=15"

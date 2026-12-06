@@ -191,7 +191,7 @@ FE.PFX = (function () {
 	 *
 	 * POR QUE TEM CORRE\u00c7\u00c3O: o overwriteClip do Premiere n\u00e3o p\u00f5e o clipe no
 	 * tempo pedido quando o projectItem tem in-point pr\u00f3prio \u2014 e o
-	 * "FXMASTER Layer" dos packs \u00e9 uma SEQU\u00caNCIA aninhada, com in-point.
+	 * a camada do efeito nos packs \u00e9 uma SEQU\u00caNCIA aninhada, com in-point.
 	 * Medido no host.log: pedido 81,133s -> caiu em 102,850s; pedido
 	 * 52,300s -> caiu em 74,017s. Sempre +21,717s, o in-point do item.
 	 * Os .wav, que t\u00eam in-point zero, ca\u00edam certinho no playhead.
@@ -253,7 +253,7 @@ FE.PFX = (function () {
 	       + VideoFilterComponent "Transform" (AE.ADBE Geometry) com keyframes
 	   Ou seja: uma CAMADA DE AJUSTE carregando um Transform animado.
 
-	   Colocar a sequ\u00eancia do efeito (ou a "FXMASTER Layer") na timeline d\u00e1
+	   Colocar a sequ\u00eancia do efeito (ou a camada aninhada do pack) na timeline d\u00e1
 	   um nest OPACO \u2014 tela preta \u2014, porque um nest renderiza o pr\u00f3prio
 	   conte\u00fado em vez de deixar passar o v\u00eddeo de baixo. S\u00f3 uma camada de
 	   ajuste de verdade age sobre as trilhas debaixo.
@@ -411,7 +411,7 @@ FE.PFX = (function () {
 	/**
 	 * Importa a sequ\u00eancia do efeito.
 	 *
-	 * v1.2 \u2014 INVERTEU A ORDEM. Antes tentava importSequences() primeiro com os
+	 * POR QUE importFiles VEM ANTES: tentar importSequences() primeiro com os
 	 * UIDs lidos do XML; quando esses UIDs n\u00e3o batem com o que o Premiere
 	 * espera, ele importa a M\u00cdDIA do projeto e nenhuma sequ\u00eancia \u2014 e a\u00ed o
 	 * importFiles seguinte vira no-op, porque o arquivo "j\u00e1 foi importado".
@@ -1218,8 +1218,8 @@ FE.PFX = (function () {
 	/**
 	 * N\u00c3O APAGA NADA.
 	 *
-	 * A v1.3 apagava as sequ\u00eancias importadas depois de aplicar \u2014 e o
-	 * "FXMASTER Layer" \u00e9 justamente uma delas. Como o clipe colocado na
+	 * Apagar as sequ\u00eancias importadas depois de aplicar n\u00e3o d\u00e1: a
+	 * camada aninhada do pack \u00e9 justamente uma delas. Como o clipe colocado na
 	 * timeline \u00e9 uma inst\u00e2ncia dessa sequ\u00eancia, apag\u00e1-la fazia o clipe
 	 * sumir da timeline logo depois de ter sido inserido: era esse o
 	 * "n\u00e3o importa o efeito, s\u00f3 o som" do \u00faltimo teste.
@@ -1362,8 +1362,8 @@ FE.PFX = (function () {
 
 		/* 4. v\u00eddeo \u2014 CAMADA DE AJUSTE com os efeitos recriados
 		 *
-		 * v1.5 colocava a sequ\u00eancia do efeito: nest opaco, tela preta.
-		 * v1.4 colocava a "FXMASTER Layer": tamb\u00e9m um nest, mesmo problema.
+		 * Colocar a sequ\u00eancia do efeito daria um nest opaco (tela preta).
+		 * Colocar a camada aninhada do pack: tamb\u00e9m um nest, mesmo problema.
 		 * O que o pack tem \u00e9 uma camada de ajuste com um Transform animado.
 		 * S\u00f3 camada de ajuste deixa o v\u00eddeo de baixo passar.
 		 */
@@ -1371,8 +1371,8 @@ FE.PFX = (function () {
 		report.semCamadaAjuste = !adjItem;
 
 		/* Sem camada de ajuste N\u00c3O colocamos v\u00eddeo nenhum.
-		   At\u00e9 a v1.6 eu ca\u00eda para o clipe do modelo \u2014 que \u00e9 a "FXMASTER
-		   Layer", uma sequ\u00eancia de 1 hora com um Color Matte roxo dentro.
+		   Cair para o clipe do modelo n\u00e3o serve \u2014 ele \u00e9 a camada
+		   aninhada do pack, uma sequ\u00eancia de 1 hora com um Color Matte roxo dentro.
 		   Como nest, ela \u00e9 opaca e n\u00e3o faz nada: era o "camada de cor morta"
 		   que aparecia na timeline. Melhor n\u00e3o colocar nada e dizer o que
 		   falta do que sujar a timeline com uma pe\u00e7a inerte. */
@@ -1654,7 +1654,7 @@ FE.PFX = (function () {
 	/* -------------------------------------------------------
 	   Travar trilha \u2014 de verdade desta vez.
 
-	   A vers\u00e3o anterior era assim:
+	   O jeito ing\u00eanuo seria:
 
 	       try { track.setLocked(valor); return true; } catch (e) {}
 	       try { track.locked = valor; return true; } catch (e) {}
@@ -1977,9 +1977,9 @@ FE.PFX = (function () {
 	/* ===========================================================
 	   NINHO NO TAMANHO DA SEQU\u00caNCIA DO USU\u00c1RIO
 	   -----------------------------------------------------------
-	   A medi\u00e7\u00e3o no PC do Daniel mostrou o que o efeito realmente \u00e9:
+	   A medi\u00e7\u00e3o mostrou o que o efeito realmente \u00e9:
 
-	     nome="FXMASTER Layer"  camadaDeAjuste=false  sequ\u00eancia=true
+	     nome="<camada do pack>"  camadaDeAjuste=false  sequ\u00eancia=true
 
 	   N\u00e3o \u00e9 uma camada de ajuste solta \u2014 \u00e9 uma SEQU\u00caNCIA ANINHADA de
 	   1920x1080, com o clipe marcado como camada de ajuste. E um ninho
@@ -2501,7 +2501,7 @@ FE.PFX = (function () {
 
 		if (novos <= 0) {
 			/* Deu errado: a sequ\u00eancia do efeito FICA no projeto, aberta.
-			   Na v2.0 eu apagava aqui de qualquer jeito \u2014 por isso a aba
+			   Apagar aqui de qualquer jeito era o erro \u2014 por isso a aba
 			   aparecia e sumia sem deixar nada para tr\u00e1s. Deixando ela l\u00e1,
 			   d\u00e1 para arrastar para a timeline na m\u00e3o e o trabalho n\u00e3o
 			   se perde. */
@@ -2519,7 +2519,7 @@ FE.PFX = (function () {
 		catch (eEsc) { log('    ajuste de escala falhou: ' + eEsc); }
 
 		// Deu certo: apagar a sequ\u00eancia-modelo fecha a aba dela.
-		// A "FXMASTER Layer" fica, porque o clipe colado depende dela.
+		// A camada aninhada do pack fica, porque o clipe colado depende dela.
 		try {
 			if (app.project.deleteSequence && st.tplID) {
 				for (var i = 0; i < app.project.sequences.numSequences; i++) {

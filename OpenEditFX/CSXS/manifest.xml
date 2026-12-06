@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="11.0" ExtensionBundleId="org.openeditfx.premiere" ExtensionBundleVersion="2.0.0" ExtensionBundleName="OpenEdit FX"
+<ExtensionManifest Version="11.0" ExtensionBundleId="org.openeditfx.premiere" ExtensionBundleVersion="1.0.0" ExtensionBundleName="OpenEdit FX"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="org.openeditfx.premiere.main" Version="2.0.0" />
+    <Extension Id="org.openeditfx.premiere.main" Version="1.0.0" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>

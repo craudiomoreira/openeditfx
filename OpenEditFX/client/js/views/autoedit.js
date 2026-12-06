@@ -10,7 +10,7 @@ Views.autoedit = Self = {
   },
   STEPS: ['sync', 'silences', 'fillers', 'cuts', 'multicam', 'zoom', 'captions', 'titles', 'ducking', 'normalize'],
   /*
-   * Fluxos salvos (1.6.8, opcional — nasce desligado): guardam as escolhas de todas as etapas
+   * Fluxos salvos (opcional — nasce desligado): guardam as escolhas de todas as etapas
    * e aplicam/rodam com um clique. Ficam de fora as coisas de UMA sequência (trilhas escolhidas,
    * câmeras da multicâmera, textos editados à mão), que não fazem sentido em outro vídeo.
    */

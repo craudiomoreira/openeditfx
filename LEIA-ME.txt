@@ -1,5 +1,5 @@
 =====================================================================
-  OpenEdit FX 2.0 - plugin gratuito e de código aberto para Premiere Pro
+  OpenEdit FX 1.0 - plugin gratuito e de código aberto para Premiere Pro
 =====================================================================
 
 PORTUGUÊS

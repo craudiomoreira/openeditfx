@@ -12,7 +12,7 @@ Sound Effects/    Efeitos sonoros (.wav .mp3 .aif .m4a). Cada subpasta vira uma 
                   Hits, Whooshes, Glitches, Swipes, Rumble...
 
 Presets/          Packs de efeitos da aba Presets — Pack > Categoria > arquivos:
-                    Presets/01. FX MASTER STUDIO/01. CAMERA SHAKES/
+                    Presets/01. MEU PACK/01. CAMERA SHAKES/
                         1._CAMERA SHAKE - Medium Intensity.prproj  (o efeito)
                         1._CAMERA SHAKE - Medium Intensity.jpg     (miniatura)
                         1._CAMERA SHAKE - Medium Intensity.mp4     (prévia)

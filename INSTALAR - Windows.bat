@@ -36,32 +36,10 @@ if not errorlevel 1 (
   pause >nul
   goto checkPremiere
 )
-echo  [1/4] Premiere Pro fechado ............................ OK
+echo  [1/3] Premiere Pro fechado ............................ OK
 
-rem ---------- 2. versoes antigas ----------
-if exist "%APPDATA%\Adobe\CEP\extensions\FrameEditor" rmdir /S /Q "%APPDATA%\Adobe\CEP\extensions\FrameEditor" >nul 2>&1
-set "OLD="
-if exist "%APPDATA%\Adobe\CEP\extensions\FXMasterPremiere" set "OLD=%APPDATA%\Adobe\CEP\extensions\FXMasterPremiere"
-if exist "%ProgramFiles(x86)%\Common Files\Adobe\CEP\extensions\FXMasterPremiere" set "OLD=%ProgramFiles(x86)%\Common Files\Adobe\CEP\extensions\FXMasterPremiere"
-if defined OLD (
-  echo.
-  echo  Encontrei o "FX Master Premiere" ^(versao antiga, paga^) em:
-  echo    !OLD!
-  choice /C SN /M "  Remover a versao antiga para nao aparecer duas vezes no menu? (S=Sim, N=Nao)"
-  if not errorlevel 2 (
-    rmdir /S /Q "!OLD!" >nul 2>&1
-    if exist "!OLD!" (
-      echo  [ATENCAO] Nao consegui apagar ^(precisa de administrador^). Apague a pasta acima manualmente.
-    ) else (
-      echo      Versao antiga removida.
-    )
-  )
-  echo.
-)
-echo  [2/4] Versoes antigas verificadas ..................... OK
-
-rem ---------- 3. copia ----------
-echo  [3/4] Copiando arquivos ^(pode levar alguns minutos por causa dos packs^)...
+rem ---------- 2. copia ----------
+echo  [2/3] Copiando arquivos...
 echo        Destino: %DEST%
 if not exist "%DEST%" mkdir "%DEST%"
 robocopy "%SRC%" "%DEST%" /E /NFL /NDL /NJH /NJS /NP /R:1 /W:1 /XD "%SRC%\tests" "%SRC%\tools" "%SRC%\dist" ".git" /XF ".debug" >nul
@@ -73,9 +51,9 @@ if %errorlevel% GEQ 8 (
 )
 echo        Copia concluida ..................................... OK
 
-rem ---------- 4. libera extensoes nao assinadas ----------
+rem ---------- 3. libera extensoes nao assinadas ----------
 for %%V in (9 10 11 12 13 14 15) do reg add "HKCU\Software\Adobe\CSXS.%%V" /v PlayerDebugMode /t REG_SZ /d 1 /f >nul 2>&1
-echo  [4/4] Premiere configurado para carregar o plugin ..... OK
+echo  [3/3] Premiere configurado para carregar o plugin ..... OK
 
 echo.
 echo  ==============================================================

@@ -10,7 +10,6 @@
 - ✅ Interface em Português, English e Español
 - ✅ Licença [MIT](LICENSE)
 
-> O OpenEdit FX é a versão open source do antigo *FX Master Premiere* (1.6.8). Todas as funções foram mantidas; o sistema de licença foi removido.
 
 ---
 
@@ -22,7 +21,7 @@
    - **macOS:** `INSTALAR - macOS.command` *(na primeira vez: botão direito › Abrir › Abrir)*
 3. Abra o Premiere: **Janela › Extensões › OpenEdit FX**.
 
-Só isso. O instalador fecha a porta para os erros mais comuns: confere se o Premiere está fechado, oferece remover a versão antiga paga, copia o plugin para a pasta certa **do seu usuário** (não precisa de administrador) e já libera extensões não assinadas (`PlayerDebugMode`) para todas as versões do Premiere. Não existe mais arquivo de registro (`Keys.reg`) para baixar, nem pasta para encontrar à mão.
+Só isso. O instalador fecha a porta para os erros mais comuns: confere se o Premiere está fechado, copia o plugin para a pasta certa **do seu usuário** (não precisa de administrador) e já libera extensões não assinadas (`PlayerDebugMode`) para todas as versões do Premiere. Não há arquivo de registro para baixar nem pasta para encontrar à mão.
 
 👉 Guia passo a passo com solução de problemas: **[COMO INSTALAR.html](COMO%20INSTALAR.html)**
 👉 Manual de uso: **[Docs/](Docs/)** (PT · EN · ES)

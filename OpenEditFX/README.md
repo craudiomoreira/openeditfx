@@ -1,4 +1,4 @@
-# OpenEdit FX v2.0 — extensão CEP para Adobe Premiere Pro
+# OpenEdit FX v1.0 — extensão CEP para Adobe Premiere Pro
 
 Painel para Premiere Pro (Windows e macOS) que faz **Auto Edit**: remove silêncios, corta nas pausas, transcreve, cria legendas e títulos animados, coloca efeitos sonoros sincronizados, adiciona transições e faz ducking da música. Cada ferramenta também funciona sozinha.
 
@@ -49,7 +49,7 @@ Na raiz do pacote (uma pasta acima desta):
 2. Duplo clique em `INSTALAR - Windows.bat` ou `INSTALAR - macOS.command` (macOS, 1ª vez: botão direito › Abrir).
 3. Premiere › **Janela › Extensões › OpenEdit FX**.
 
-O instalador espera o Premiere fechar, oferece remover o FX Master Premiere antigo, copia esta pasta para o diretório de extensões **do usuário** (sem administrador) e liga o `PlayerDebugMode` para CSXS 9–15. Não há serial nem ativação. Guia completo: `COMO INSTALAR.html` na raiz.
+O instalador espera o Premiere fechar, copia esta pasta para o diretório de extensões **do usuário** (sem administrador) e liga o `PlayerDebugMode` para CSXS 9–15. Não há serial nem ativação. Guia completo: `COMO INSTALAR.html` na raiz.
 
 ### ZXP assinado
 
@@ -270,7 +270,7 @@ Requer Node 18+ no computador de desenvolvimento (o Premiere usa o Node embutido
 ```bash
 npm test            # motor Node (áudio, biblioteca, MOGRT, SRT, plano de SFX) + ExtendScript num Premiere simulado
 npm run test:ui     # interface completa num Chromium + Premiere simulado (precisa de playwright e ffmpeg)
-npm run build       # gera dist/OpenEditFX-2.0.0.zip
+npm run build       # gera dist/OpenEditFX-1.0.0.zip
 ```
 
 O que os testes cobrem:
@@ -293,7 +293,7 @@ Para distribuir sem pedir PlayerDebugMode, assine o pacote (opcional — o insta
    ```bash
    node tools/build.js --zxp /caminho/ZXPSignCmd --cert cert.p12 --pass SUA_SENHA
    ```
-   Saída: `dist/OpenEditFX-2.0.0.zxp` (com carimbo de tempo).
+   Saída: `dist/OpenEditFX-1.0.0.zxp` (com carimbo de tempo).
 
 Antes de empacotar:
 - coloque os sons em `packs/Sound Effects` e os templates em `packs/Moght`;

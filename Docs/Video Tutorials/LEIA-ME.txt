@@ -1,9 +1,0 @@
-Vídeos de uso gravados com o FX Master Premiere 1.6.x (nome antigo do OpenEdit FX).
-As ferramentas e os passos são os mesmos; só mudam o nome no topo do painel e
-a ausência da tela de serial/teste, que não existe mais no OpenEdit FX.
-
-Usage videos recorded with FX Master Premiere 1.6.x (OpenEdit FX's former name).
-Tools and steps are the same; only the panel name changed and there is no serial screen.
-
-Videos grabados con FX Master Premiere 1.6.x (nombre anterior de OpenEdit FX).
-Las herramientas y los pasos son los mismos; ya no hay pantalla de serial.
