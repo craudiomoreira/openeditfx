@@ -28,6 +28,7 @@ Premiere Pro 2022 o más reciente · Windows y macOS · Português, English, Esp
 15. Motion Presets
 16. Configuración
 17. Deshacer, seguridad y dudas comunes
+18. Glosario
 
 ---
 
@@ -213,6 +214,30 @@ Haga clic en **Añadir N subtítulos**. *Actualizar estilo en la pista* reaplica
 
 **Re-transcribir** cambia los subtítulos de la línea de tiempo por la plantilla elegida ahora — mismos tiempos, misma pista.
 
+### Ejemplo completo: sus primeros subtítulos
+
+Una prueba de principio a fin con **una sola plantilla**, para entender el camino. Necesita dos cosas: el **texto** (archivo SRT, hecho por Premiere) y el **aspecto** (archivo MOGRT, la plantilla de animación).
+
+**Preparación (una vez).** Cree una carpeta, por ejemplo `D:\Subtitulos prueba`, y ponga en ella **un solo** archivo `.mogrt`. Video vertical (celular): plantilla **9x16**; horizontal: **16x9**.
+
+**Parte 1 — generar el texto en Premiere**
+
+1. Abra la secuencia del video.
+2. **Ventana › Texto**, pestaña **Transcripción** › **Transcribir secuencia** › idioma › OK.
+3. Haga clic en **Crear subtítulos** › OK.
+4. En la pestaña **Subtítulos** del panel Texto, haga clic en **•••** › **Exportar a archivo SRT** y guárdelo, por ejemplo, como `mi-video.srt`.
+
+**Parte 2 — aplicar el aspecto en OpenEdit FX (pestaña Subtítulos)**
+
+1. **1. Archivo de subtítulos:** arrastre `mi-video.srt`. Aparece la lista de frases.
+2. **3. Estilo:** haga clic en el botón **+** (Añadir carpeta), junto a la búsqueda, y elija `D:\Subtitulos prueba`. Solo aparece su plantilla: haga clic en ella.
+3. **4. Dónde colocar:** deje **Pista nueva**.
+4. Haga clic en **Añadir N subtítulos**. Entran en la línea de tiempo ya animados.
+
+> **¿No le gusta?** Use Deshacer del panel. Para probar otro aspecto, ponga otro `.mogrt` en la carpeta, elíjalo en el paso 3 y haga clic en **Re-transcribir**: el texto y los tiempos se mantienen.
+
+> **¿"Este archivo SRT está vacío o mal formado"?** Soltó un `.mogrt` (el aspecto) en el campo 1. El campo 1 solo acepta texto: `.srt`, `.vtt` o `.csv`.
+
 ---
 
 ## 11. Títulos animados
@@ -272,6 +297,25 @@ Nada es definitivo y ningún medio original se modifica. Cada acción muestra la
 | El preset cayó en el lugar equivocado | El plugin deshace y reintenta. Si se interrumpe, use Desbloquear pistas. |
 | Cambio de escena no funciona | Instale ffmpeg o indique la ruta en Configuración. |
 | El panel no aparece / queda en blanco | Vea **COMO INSTALAR.html** › Problemas comunes. |
+
+## 18. Glosario
+
+| En el panel | Qué significa |
+|---|---|
+| MOGRT (.mogrt) | Plantilla de animación lista (Motion Graphics Template): color, fuente y cómo entra y sale el texto. |
+| SRT (.srt) | Archivo de texto con lo que se dijo y cuándo. Es el **contenido** del subtítulo; el MOGRT es el **aspecto**. |
+| Subtítulos | Todo lo hablado como texto, de principio a fin. |
+| Títulos animados | Frases **destacadas** grandes y en MAYÚSCULAS. El plugin elige solo las más fuertes (números, palabras como “nunca”, “gratis”) y muestra pocas. No son los subtítulos completos. |
+| Destacar palabras | Colorea las palabras importantes dentro del subtítulo. |
+| Re-transcribir | Cambiar el aspecto de los subtítulos que ya están en la línea de tiempo, manteniendo texto y tiempos. |
+| Pista (V1, A1…) | Cada fila de la línea de tiempo. V = video, A = audio. |
+| Bin | Carpeta dentro del proyecto de Premiere. |
+| SFX | Efectos de sonido (whoosh, hit, glitch…). |
+| Ducking | Bajar la música automáticamente cuando alguien habla. |
+| Normalizar | Dejar todos los clips con el mismo volumen. |
+| Preset | Efecto listo para aplicar con un clic. |
+| Pack | Paquete de contenido (plantillas, sonidos o presets) que usted añade al plugin. |
+| 9x16 / 16x9 / 1x1 | Video vertical (celular), horizontal (TV/YouTube) y cuadrado. |
 
 ---
 

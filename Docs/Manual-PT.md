@@ -28,6 +28,7 @@ Premiere Pro 2022 ou mais novo · Windows e macOS · Português, English, Españ
 15. Motion Presets
 16. Configurações
 17. Desfazer, segurança e dúvidas comuns
+18. Glossário — os termos em português
 
 ---
 
@@ -295,6 +296,30 @@ Troca as legendas que já estão na timeline por novas com o template escolhido 
 
 Só as legendas MOGRT da trilha escolhida são trocadas; outros clipes ficam. Se o arquivo do novo template não existir, nada é apagado.
 
+### Exemplo completo: sua primeira legenda
+
+Um teste do começo ao fim, com **um template só**, para entender o caminho. Para legendar, você precisa de duas coisas: o **texto** (arquivo SRT, feito pelo Premiere) e o **visual** (arquivo MOGRT, o modelo de animação).
+
+**Preparação (uma vez só).** Crie uma pasta, por exemplo `D:\Legendas teste`, e coloque nela **um único** arquivo `.mogrt`. Se o vídeo é vertical (celular), use um template **9x16**; se é horizontal, **16x9**.
+
+**Parte 1 — gerar o texto no Premiere**
+
+1. Abra a sequência do vídeo.
+2. Menu **Janela › Texto**, aba **Transcrição** › **Transcrever sequência** › idioma **Português** › OK. O Premiere escreve tudo o que foi falado.
+3. Clique em **Criar legendas** › OK.
+4. Na aba **Legendas** do painel Texto, clique em **•••** (três pontinhos) › **Exportar para arquivo SRT** e salve, por exemplo, como `meu-video.srt`.
+
+**Parte 2 — aplicar o visual no OpenEdit FX (aba Legendas)**
+
+1. **1. Arquivo de legendas:** arraste o `meu-video.srt`. A lista de frases aparece.
+2. **3. Estilo:** clique no botão **+** (Adicionar pasta), ao lado da busca, e escolha `D:\Legendas teste`. Só o seu template aparece: clique nele.
+3. **4. Onde colocar:** deixe **Nova trilha**.
+4. Clique em **Adicionar N legendas**. As legendas entram na timeline já animadas.
+
+> **Não gostou?** Use o botão Desfazer do painel. Para testar outro visual, coloque outro `.mogrt` na pasta, escolha-o no passo 3 e clique em **Re-transcrever**: o texto e os tempos continuam, só o visual muda.
+
+> **Erro "Este arquivo SRT está vazio ou mal formatado"?** Você soltou um `.mogrt` (o visual) no campo 1. O campo 1 só aceita o texto: `.srt`, `.vtt` ou `.csv`.
+
 ---
 
 ## 11. Títulos animados
@@ -439,6 +464,40 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 | O painel não aparece / abre em branco | Veja **COMO INSTALAR.html** › Problemas comuns. |
 
 **Limites do Premiere.** O estilo da legenda nativa (fonte, cor) não é acessível por script — ajuste no painel Propriedades. A transcrição precisa ser feita no painel Texto e importada em SRT. O speed ramp aplica aceleração constante (1,5× a 2×). O script não cria a sequência multicâmera: o plugin alinha os clipes e você aninha com dois cliques.
+
+## 18. Glossário — os termos em português
+
+| No painel | O que significa |
+|---|---|
+| MOGRT (.mogrt) | Modelo de animação pronto (Motion Graphics Template): define cor, fonte e como o texto entra e sai. É o arquivo que você baixa de sites de templates. |
+| SRT (.srt) | Arquivo de texto com o que foi falado e em que segundo. É o **conteúdo** da legenda; o MOGRT é o **visual**. |
+| Template | Modelo. No plugin, quase sempre um MOGRT. |
+| Legendas | O texto da fala inteira, do início ao fim do vídeo, normalmente na parte de baixo. |
+| Títulos animados | Frases de **destaque** em letras grandes e MAIÚSCULAS. O plugin escolhe sozinho só as frases mais fortes (com números ou palavras como “nunca”, “grátis”) e mostra poucas vezes no vídeo. Não é a legenda completa. |
+| Destaque de palavras | Pinta de outra cor as palavras importantes dentro da legenda. |
+| Transcrição | Transformar a fala em texto. Quem faz é o Premiere, de graça, no seu computador. |
+| Re-transcrever | Trocar o visual das legendas que já estão na timeline, mantendo o texto e os tempos. |
+| Sequência | O vídeo que você está editando no Premiere (a timeline aberta). |
+| Timeline | A linha do tempo da edição, onde ficam os clipes. |
+| Trilha (V1, V2, A1…) | Cada linha da timeline. V = vídeo, A = áudio. |
+| Clipe | Cada pedaço de vídeo, áudio ou texto colocado na timeline. |
+| Bin | Pasta dentro do projeto do Premiere. |
+| Auto Edit | Edição automática: roda várias etapas seguidas (silêncios, cortes, legendas, títulos, áudio). |
+| Remover silêncios | Apagar os trechos sem fala. |
+| Vícios de linguagem | “É…”, “tipo”, “né”: palavras de enchimento que o plugin pode cortar. |
+| Multicâmera | Vídeo gravado com mais de uma câmera ao mesmo tempo. |
+| Sincronizar | Alinhar câmeras e áudio para ficarem no mesmo tempo. |
+| Auto Zoom | Aproximações automáticas na imagem para dar ritmo. |
+| SFX | Efeitos sonoros (whoosh, hit, glitch…). |
+| Whoosh / Hit / Glitch | Som de passagem rápida / som de impacto / som de falha digital. |
+| Ducking | Abaixar a música sozinho quando alguém fala. |
+| Normalizar | Deixar o volume de todos os clipes no mesmo nível. |
+| Preset | Efeito pronto para aplicar num clique (tremida, zoom, transição). |
+| Motion Presets | Animações prontas de entrada e saída para os clipes. |
+| Animação de texto | Efeitos aplicados num texto que já existe na timeline. |
+| Pack | Pacote de conteúdo (templates, sons ou presets) que você adiciona ao plugin. |
+| 9x16 / 16x9 / 1x1 | Formato do vídeo: vertical (celular), horizontal (TV/YouTube) e quadrado. |
+| Track (rodapé do painel) | A trilha de vídeo onde o plugin vai trabalhar. |
 
 ---
 

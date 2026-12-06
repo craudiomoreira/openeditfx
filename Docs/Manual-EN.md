@@ -28,6 +28,7 @@ Premiere Pro 2022 or newer · Windows and macOS · Português, English, Español
 15. Motion Presets
 16. Settings
 17. Undo, safety and FAQ
+18. Glossary
 
 ---
 
@@ -273,6 +274,30 @@ Click **Add N captions**. Then *Update style on track* re-applies the style keep
 
 **Re-transcribe captions** replaces the captions on the timeline with the template chosen now — same times, same track. Choose the new template, choose the text source (current captions or transcript) and click Re-transcribe.
 
+### Full example: your first captions
+
+An end-to-end test with **a single template**, to learn the path. You need two things: the **text** (an SRT file, made by Premiere) and the **look** (a MOGRT file, the animation template).
+
+**Setup (once).** Create a folder, e.g. `D:\Captions test`, and put **one** `.mogrt` file in it. Vertical (phone) video: use a **9x16** template; horizontal: **16x9**.
+
+**Part 1 — make the text in Premiere**
+
+1. Open the video's sequence.
+2. **Window › Text**, **Transcript** tab › **Transcribe sequence** › pick the language › OK.
+3. Click **Create captions** › OK.
+4. In the **Captions** tab of the Text panel, click **•••** › **Export to SRT file** and save it, e.g. `my-video.srt`.
+
+**Part 2 — apply the look in OpenEdit FX (Captions tab)**
+
+1. **1. Captions file:** drop `my-video.srt`. The list of lines appears.
+2. **3. Style:** click the **+** button (Add folder), next to the search box, and pick `D:\Captions test`. Only your template shows up: click it.
+3. **4. Placement:** leave **New track**.
+4. Click **Add N captions**. The captions land on the timeline, already animated.
+
+> **Don't like it?** Use the panel's Undo. To try another look, put another `.mogrt` in the folder, pick it in step 3 and click **Re-transcribe**: text and timing stay, only the look changes.
+
+> **"This SRT file is empty or malformed"?** You dropped a `.mogrt` (the look) into field 1. Field 1 only takes text: `.srt`, `.vtt` or `.csv`.
+
 ---
 
 ## 11. Animated titles
@@ -376,6 +401,25 @@ Nothing the plugin does is permanent, and no original media is changed. Every ti
 | Scene change doesn't work | Install ffmpeg or set its path in Settings. |
 | Low sync confidence | Check that sources recorded the same sound; pick the cleanest as reference. |
 | Panel doesn't appear / is blank | See **COMO INSTALAR.html** › Troubleshooting. |
+
+## 18. Glossary
+
+| In the panel | Meaning |
+|---|---|
+| MOGRT (.mogrt) | Ready-made animation template (Motion Graphics Template): color, font and how text animates in and out. |
+| SRT (.srt) | Text file with what was said and when. It is the caption **content**; the MOGRT is the **look**. |
+| Captions | The full speech as text, start to finish. |
+| Animated titles | Big ALL-CAPS **highlight** phrases. The plugin picks only the strongest lines (numbers, words like “never”, “free”) and shows a few of them. Not the full captions. |
+| Word highlight | Colors the important words inside a caption. |
+| Re-transcribe | Swap the look of captions already on the timeline, keeping text and timing. |
+| Track (V1, A1…) | A timeline row. V = video, A = audio. |
+| Bin | A folder inside the Premiere project. |
+| SFX | Sound effects (whoosh, hit, glitch…). |
+| Ducking | Lowering the music automatically when someone speaks. |
+| Normalize | Bringing all clips to the same loudness. |
+| Preset | A ready effect applied in one click. |
+| Pack | A bundle of content (templates, sounds or presets) you add to the plugin. |
+| 9x16 / 16x9 / 1x1 | Vertical (phone), horizontal (TV/YouTube) and square video. |
 
 ---
 
