@@ -1,0 +1,5 @@
+{
+  "_leia": "Links do painel OpenEdit FX. Se você publicou um fork, troque os endereços abaixo; o painel lê este arquivo toda vez que abre.",
+  "repoUrl": "https://github.com/craudiomoreira/openeditfx",
+  "issuesUrl": "https://github.com/craudiomoreira/openeditfx/issues"
+}

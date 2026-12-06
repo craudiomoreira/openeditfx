@@ -1,0 +1,14 @@
+# Conteúdo de mídia (cada usuário adiciona o seu — licenças de terceiros)
+OpenEditFX/packs/*
+!OpenEditFX/packs/LEIA-ME.txt
+# Vídeos grandes (mostram o nome antigo)
+Docs/Video Tutorials/*
+!Docs/Video Tutorials/LEIA-ME.txt
+# Sistema / build
+node_modules/
+dist/
+*.zxp
+.DS_Store
+Thumbs.db
+desktop.ini
+.debug

@@ -1,0 +1,382 @@
+# OpenEdit FX — User Guide
+
+**Version 2.0 · free and open source (MIT)**
+
+Auto Edit, multicam sync, silence removal, cuts, animated captions, titles, sound effects, presets and mixing — inside Adobe Premiere Pro.
+
+Premiere Pro 2022 or newer · Windows and macOS · Português, English, Español
+
+> **In one sentence:** open the panel, import the SRT from Premiere's transcript, choose the caption template and click **Run Auto Edit**. Every tool also works on its own tab.
+
+## Contents
+
+0. Installation
+1. Getting to know the panel
+2. Auto Edit
+3. Auto Edit — step settings
+4. Sync cameras and audio
+5. Remove silences
+6. Cuts (Auto Cut)
+7. Sound FX — library and auto SFX
+8. Transcript
+9. Captions — 4 steps
+10. Captions — style, placement and Re-transcribe
+11. Animated titles
+12. Audio — Auto Ducking and Normalize
+13. Presets and transitions
+14. Text animation
+15. Motion Presets
+16. Settings
+17. Undo, safety and FAQ
+
+---
+
+## 0. Installation
+
+OpenEdit FX has **no serial, no trial period and no activation**. Everything is unlocked.
+
+1. Close Premiere Pro.
+2. Double-click **`INSTALAR - Windows.bat`** (Windows) or **`INSTALAR - macOS.command`** (macOS — first time: right-click › Open).
+3. Open Premiere: **Window › Extensions › OpenEdit FX**.
+
+The installer waits for Premiere to close, offers to remove the old FX Master Premiere, copies the plugin to your user folder and enables unsigned extensions. If anything goes wrong, open **COMO INSTALAR.html** (English tab) › Troubleshooting.
+
+To remove: **`DESINSTALAR - Windows.bat`** or **`DESINSTALAR - macOS.command`**.
+
+---
+
+## 1. Getting to know the panel
+
+| Part | What it does |
+|---|---|
+| Header | Name and version, tool search (type “whoosh”, “caption”, “zoom”…), PT / EN / ES language button, link to the project page and Settings (gear). |
+| Tabs | All, Favorites, Auto Edit, Silences, Cuts, Sound FX, Captions, Transcript, Audio, Sync, Motion Presets, Text animation, Presets and transitions, Settings. Hover to see the name. |
+| Footer | Shortcuts to Transcribe, Import SRT and Captions; on the right, the active sequence (resolution, fps, duration) and the tracks the plugin will use. |
+| Undo bar | Appears at the top of each area after an action, with the time and an Undo button. Keeps the last 5 actions per area. |
+| ? icon | Next to each option: explains what it does. |
+
+**All and Favorites.** The All tab shows each tool on a card with a one-line description. The ★ star sends a tool to Favorites.
+
+**Language, theme and size.** Switch between Portuguese, English and Spanish with the header button. Settings offers Dark, Graphite and Light themes. The layout adapts to the panel width.
+
+---
+
+## 2. Auto Edit
+
+Does the whole edit at once: syncs, cuts, captions, adds titles and zoom, and mixes the audio. You choose the steps.
+
+1. **Build the sequence** with the video and voice (plus extra cameras, recorder and music if you have them).
+2. **Import the SRT** from Premiere's transcript (see Transcript) — needed for filler words, captions and titles.
+3. **Turn on the steps** you want; steps with settings open a box below.
+4. **Choose the caption template** in *3. Style* (same as the Captions tab) and the text language.
+5. **Click Run Auto Edit** and confirm. The progress timeline shows each step; a summary appears at the end.
+
+| Step | What it does |
+|---|---|
+| 1. Sync cameras and audio | Runs first, as a separate phase — same as the Sync tab. |
+| 2. Remove silences | Removes long pauses on every unlocked track, keeping everything in sync. |
+| 3. Cut filler words | “uh”, “um”, “like”, “you know” and repeated words (“I I”). Done in the same cut as silences. |
+| 4. Detect cuts | Splits clips at speech pauses. |
+| 5. Automatic multicam cut | Switches camera according to who is speaking (off by default). |
+| 6. Auto Zoom | Zooms on some takes: fast, medium or smooth. |
+| 7. Create captions | MOGRT captions with the Captions tab template and style. |
+| 8. Animated titles | High-impact phrases in UPPERCASE with the title template. |
+| 9. Auto Ducking | Lowers the music under speech. |
+| 10. Normalize audio | Keeps speech at a constant level (off by default). |
+
+> **Tip:** before touching the timeline the plugin asks for confirmation and copies the sequence to the **OpenEdit FX Backups** bin. Undo reverts everything at once. If a finishing step fails (e.g. no caption template) it turns red and Auto Edit continues; the summary lists the warnings.
+
+---
+
+## 3. Auto Edit — step settings
+
+### Filler words
+
+The transcript finds the word and the audio finds where it starts and ends: the cut goes pause to pause. Only words with a clear pause on both sides are removed.
+
+| Option | What it does |
+|---|---|
+| Words and phrases | List per language. Click a word to toggle it, × to remove, + field to add, ↺ to reset. |
+| Hesitations | ah, eh, hum, hmm, mm, uh… |
+| Repeated words | “I I”, “the the” — the first one goes. |
+
+### Automatic multicam cut
+
+Needs the cameras synced, one per video track, and one microphone per person on its own audio track. Every 10 ms the plugin measures who is speaking (mic bleed doesn't confuse it).
+
+| Option | What it does |
+|---|---|
+| Person 1, 2… (up to 4) | Microphone (audio track) and camera (video track) for each person. Pre-filled from the timeline. |
+| Wide camera | Wide shot used when two people talk at once. Optional. |
+| Cut pace | Calm (min shot 3 s), Normal (2 s) or Fast (1.2 s). Short replies (“yes”, “uh-huh”) don't switch camera. |
+| Vary with wide camera | On long talks, shows the wide shot for a few seconds in the middle. |
+
+The cut lands 0.2 s before the person starts speaking and silence holds the shot. Off-air shots are **disabled**, never deleted.
+
+### Auto Zoom
+
+| Option | What it does |
+|---|---|
+| Speed | Fast (~0.2 s punch), Medium (~0.7 s ramp) or Smooth (slow push over the whole take). |
+| Amount | Few, Medium or Many. Never on two takes in a row; alternates in and out. |
+| Formats | Scale is relative to the clip: works in horizontal, vertical, 1:1 and 4K. Already animated clips are left alone. |
+
+---
+
+## 4. Sync cameras and audio
+
+Aligns several cameras and external audio (recorder, lav, phone) by waveform, with sub-millisecond accuracy.
+
+1. **Put everything on the timeline**, ideally one camera per track.
+2. **Click Analyze** (or turn on *Use selected clips only*).
+3. **Check the list** — each source shows its offset and confidence (high, medium, low). The reference is the longest external audio; click another source's circle to change it.
+4. **Click Sync** — clips are moved (video to the exact frame, external audio to the sample) without touching the reference.
+
+| Option | What it does |
+|---|---|
+| Use selected clips only | Syncs only what is selected. |
+| Disable camera audio | When there is external audio, mutes the camera sound. |
+
+**How it works:** the plugin compares the sound attacks of each source, finds the delay by cross-correlation (seconds or minutes apart) and fine-tunes on the waveform at 8 spots. A source with no sound in common with the reference is chained through another synced source.
+
+**For multicam editing afterwards:** select the synced clips › Clip › Nest › right-click the nested sequence › Multi-Camera › Enable. Or let Auto Edit's automatic multicam cut do the switching.
+
+> **Note:** a camera that is on the timeline as video only needs ffmpeg so the plugin can read the file's audio.
+
+---
+
+## 5. Remove silences
+
+1. **Choose the range** (whole sequence or between In and Out) and the analyzed track.
+2. **Click Analyze** — the waveform shows silences in red. Changing settings recalculates instantly.
+3. **Click Remove** and confirm.
+
+| Option | What it does |
+|---|---|
+| Analyzed track | Automatic (voice) picks the speech track. With background music, analyze only the voice track. |
+| Don't cut the music | The music track stays whole. Locked tracks are preserved too. |
+| Auto backup | Duplicates the sequence before any change. |
+| Sensitivity | 1 to 10. Higher finds softer pauses. |
+| Minimum silence | Shorter pauses are kept. |
+| Volume threshold | Automatic (between noise and speech) or manual in dB. |
+| Safety margins | Milliseconds kept before and after speech. Raise it if words get clipped. |
+
+**How it works:** video, voice, titles and SFX move together — the plugin razors the edges, deletes the silent pieces and pulls each clip left by the sum of the previous gaps.
+
+---
+
+## 6. Cuts (Auto Cut)
+
+Finds natural cut points and splits the clips without deleting anything.
+
+1. **Choose where to cut** — Speech pauses, End of each sentence (SRT) or Scene change (video).
+2. **Adjust precision** and click Analyze cuts.
+3. **Untick** the cuts you don't want and click Apply.
+
+| Option | What it does |
+|---|---|
+| Sensitivity | Higher finds softer pauses. |
+| Scene threshold | Lower detects smaller image changes (scene mode). |
+| Minimum pause | Only cuts on longer pauses. |
+| Minimum clip | Never creates shorter clips. |
+| Margins | The cut stays inside the pause, respecting these margins. |
+
+> **Note:** Scene change needs ffmpeg. End of sentence uses the imported SRT.
+
+---
+
+## 7. Sound FX — library and auto SFX
+
+**Library.** Reads the plugin's pack (`packs/Sound Effects`) and any folders you add. The first time it scans everything in the background; afterwards only new or changed files. Tens of thousands of files work.
+
+| Option | What it does |
+|---|---|
+| Automatic categories | Whoosh, Hit, Impact, Rise, Transition, Bass drop, Click, Glitch, Pop, Swoosh, UI, Cinematic — from file and folder names. Changeable per sound. |
+| ▶ / ★ / + | Play in the panel, favorite, place at the playhead. |
+| Add selected | Tick several and they are placed one after another. |
+| Clear SFX | Removes only the sounds the plugin placed. |
+
+**Auto SFX**
+
+| Trigger / setting | Sound chosen |
+|---|---|
+| Cuts and transitions | whoosh/swoosh starting slightly before the cut. |
+| Text and title entrances | click/pop — or hit/glitch/whoosh depending on the template name. |
+| Strong words in speech | hit/impact on numbers and emphasis words. |
+| Minimum spacing / volume | Distance between sounds and level in dB. Files rotate and favorites are preferred. |
+
+Click **Preview** to see the time → sound list, then **Generate SFX**. Sounds go to the **SFX** track (configurable name), created if missing.
+
+---
+
+## 8. Transcript
+
+The plugin uses Premiere's own transcript — free, on your computer, no API key.
+
+1. **Open the Text panel** — Window › Text, Transcript tab.
+2. **Click Transcribe sequence** — pick the language and the voice track.
+3. **Create captions and export the SRT** — Captions tab, ••• menu › Export to SRT file.
+4. **Import the SRT here** — Transcript tab or the Import SRT footer button.
+
+| Option | What it does |
+|---|---|
+| Text language | Portuguese, English or Spanish: defines strong words and the filler-word list. |
+| Copy text | Copies the full transcript. |
+| Create captions | Jumps to the Captions tab. |
+
+> **Tip:** import the SRT of the original sequence, before removing silences. After the cuts, the plugin remaps the times by itself.
+
+---
+
+## 9. Captions — 4 steps
+
+**1. File** — drag or choose an `.srt`, `.vtt` or `.csv`.
+
+**2. Text**
+
+| Option | What it does |
+|---|---|
+| Keep as is / Rearrange | Uses the file's blocks or re-splits them. |
+| Characters per caption | Letters per line (the real template width is also respected). |
+| Lines per caption | 1 to 6, each in a template text field. |
+| Max duration / Split pause | Breaks long blocks and splits at pauses. |
+| Word by word | One word per caption, at speech rhythm (TikTok/Reels style). |
+| Remove punctuation / breaks, UPPERCASE | Text adjustments. |
+
+Click a line's text to fix it; use “ / ” to break the line. Click the time to jump there.
+
+**How it works:** no line overflows the screen — the limit comes from the MOGRT composition width, font size and real glyph widths. If a line is still too wide, only that clip is scaled down.
+
+---
+
+## 10. Captions — style, placement and Re-transcribe
+
+**3. Style**
+
+| Option | What it does |
+|---|---|
+| Library | Choose the MOGRT (folder and 16:9 / 9:16 / 1:1 filters, search, − / + preview size). The panel shows the template's own controls. |
+| Line 1, 2… | Links each caption line to a template text field. |
+| Font | Lists installed fonts. Changes only the font. Warns when the template font is missing. |
+| From timeline | Style a MOGRT in Essential Graphics, select it and click Grab style. |
+| Native captions | Creates a Premiere caption track. |
+
+**4. Placement**
+
+| Option | What it does |
+|---|---|
+| Video track | New or existing track. |
+| Ask before overwriting | Warns if the track already has clips. |
+| Fit to frame | Fit, fill width or original size — adapts 4K, vertical or square templates. |
+
+Click **Add N captions**. Then *Update style on track* re-applies the style keeping the text; *Copy / Paste style* passes a MOGRT's look to the selected ones.
+
+**Re-transcribe captions** replaces the captions on the timeline with the template chosen now — same times, same track. Choose the new template, choose the text source (current captions or transcript) and click Re-transcribe.
+
+---
+
+## 11. Animated titles
+
+Finds the most impactful phrases and creates UPPERCASE titles with the chosen template (end of the Captions tab; Auto Edit step 8).
+
+| Option | What it does |
+|---|---|
+| Title template | The MOGRT used for titles. |
+| Number of titles | Few (≈ 1 every 30 s), Medium (15 s) or Many (8 s). |
+| Preview | Lists titles with times before creating. |
+| Create titles | Places titles on a free track. |
+
+---
+
+## 12. Audio — Auto Ducking and Normalize
+
+Keyframes and clip gain only. Your audio files are never changed.
+
+| Auto Ducking option | What it does |
+|---|---|
+| Voice / music track | Detected automatically or chosen by hand. |
+| Reduction | -6 to -18 dB. -12 dB works for most speech with music. |
+| Attack / Release | Time for the music to dip and return (ms). |
+
+| Normalize option | What it does |
+|---|---|
+| Track | The speech track. |
+| Target speech level | -18 dB is a good default for YouTube and social. Peaks stay below -1 dB. |
+
+---
+
+## 13. Presets and transitions
+
+Library of effect packs with video + sound previews. Drop a whole pack into `packs/Presets/` and it shows up.
+
+| Option | What it does |
+|---|---|
+| Double-click | Applies at the playhead on free tracks, without covering your footage, scaled to the sequence. |
+| Right-click | Apply (copy/paste), apply as adjustment layer, import only, favorite, show in folder. |
+| Fit to frame / Sound | Toggles auto-fit and effect sound. |
+
+> **Note:** applying uses Premiere copy/paste (the only way to keep adjustment layers, effects and keyframes intact). Don't touch keyboard or mouse for ~2 s. On macOS, allow Premiere in System Settings › Privacy & Security › Accessibility.
+
+**Quick moves:** smooth zoom, punch in/out, camera shake, pan, rotation, speed ramp, motion blur, scale, center and reset, intensity 1 to 10.
+
+**Clone style:** copy Motion, Opacity, Lumetri, Transform and other effects (values and keyframes) from clip A to the selected clips.
+
+---
+
+## 14. Text animation
+
+Replaces titles and texts on the timeline with animated versions (Decode, Fade, Position, Scale, Skew, Tracking…). Select the texts, hover the cards to preview, then double-click or *Apply to selected text*.
+
+| Option | What it does |
+|---|---|
+| Keep text style | Keeps font, size, color and position. |
+| Replace original | Off: the animation goes on a track above and the original is disabled. |
+| At playhead | Inserts the animation on a new track with no text selected. |
+
+Templates come from `packs/Text Animation/`.
+
+---
+
+## 15. Motion Presets
+
+In/out animations for selected clips: 2D/3D Rotation, Blur, Flicker, Glitch, Position, Scale, Shake… Select clips, choose In, Out or In + Out, and double-click a preset. The animated adjustment layer is pasted above each clip and trimmed to its end. Presets are read from `packs/Motion Presets/` (`_IN` / `_OUT` suffixes).
+
+---
+
+## 16. Settings
+
+| Setting | What it does |
+|---|---|
+| Language / Theme | Português, English, Español; Dark, Graphite or Light. |
+| Auto backup | Duplicates the sequence before any change. |
+| Preview before applying | Shows the SFX list before placing. |
+| Confirm changes | Asks before modifying the timeline. |
+| Use the plugin packs folder | Toggles the bundled content. |
+| Extra SFX / MOGRT folders | Your folders, on any drive. |
+| SFX track name | Created at the end if missing. |
+| ffmpeg path | Auto-detected; only needed for scene change and video-only camera audio. |
+| Open-source project | *Project page* and *Report a bug* open the repository. |
+| Support | Creates an error report (.txt) to attach to bug reports. |
+| Reset settings | Back to defaults (library and favorites stay). |
+
+Plugin data lives in `%APPDATA%\OpenEditFX` (Windows) or `~/Library/Application Support/OpenEditFX` (macOS).
+
+---
+
+## 17. Undo, safety and FAQ
+
+Nothing the plugin does is permanent, and no original media is changed. Every timeline action shows an Undo bar (last 5 per area). Additive actions undo by removing only the added clips; cutting actions restore the copy made before, and the edited version stays in the **OpenEdit FX Backups** bin. Everything is also in Premiere's history (Ctrl+Z / Cmd+Z).
+
+| Situation | What to do |
+|---|---|
+| Captions not created in Auto Edit | Choose a template in Captions › 3. Style. |
+| 9:16 template in a 16:9 sequence | Choose a template with the sequence's aspect ratio. |
+| Template font not installed | Install it or pick another font in step 3. |
+| Preset landed in the wrong place | The plugin undoes and retries. If interrupted, use Unlock tracks. |
+| Scene change doesn't work | Install ffmpeg or set its path in Settings. |
+| Low sync confidence | Check that sources recorded the same sound; pick the cleanest as reference. |
+| Panel doesn't appear / is blank | See **COMO INSTALAR.html** › Troubleshooting. |
+
+---
+
+*OpenEdit FX is free software under the MIT license. Contributions, translations and bug reports are welcome.*

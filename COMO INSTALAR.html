@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEdit FX — Como instalar</title>
+<style>
+  :root { --bg:#111114; --card:#1b1b20; --line:#2c2c33; --text:#ececf1; --muted:#9a9aa6; --accent:#FFAA00; --ok:#3DDC97; --bad:#FF5C5C; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+  .mark { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:rgba(255,170,0,.12); border:1px solid rgba(255,170,0,.4); }
+  h1 { margin:0; font-size:28px; letter-spacing:-.02em; } h1 em { font-style:normal; color:var(--accent); }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .badges span { display:inline-block; margin:0 6px 6px 0; padding:4px 10px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:12.5px; }
+  .badges span.free { border-color:rgba(61,220,151,.5); color:var(--ok); font-weight:700; }
+  .tabs { display:flex; gap:6px; margin:24px 0 18px; border-bottom:1px solid var(--line); }
+  .tabs button { background:none; border:0; color:var(--muted); padding:10px 16px; font:600 14px inherit; cursor:pointer; border-bottom:2px solid transparent; }
+  .tabs button.on { color:var(--text); border-bottom-color:var(--accent); }
+  .lang { display:none; } .lang.on { display:block; }
+  h2 { font-size:20px; margin:30px 0 12px; }
+  .steps { counter-reset: s; list-style:none; padding:0; margin:0; }
+  .steps > li { counter-increment:s; position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 64px; margin-bottom:10px; }
+  .steps > li::before { content:counter(s); position:absolute; left:16px; top:14px; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#1a1200; font-weight:800; display:grid; place-items:center; }
+  .steps b.t { display:block; font-size:16px; margin-bottom:2px; }
+  .os { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .os div { background:#141418; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .os small { display:block; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  code, .file { font-family: ui-monospace, Menlo, Consolas, monospace; background:#24242b; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:13px; }
+  .file { color:var(--accent); font-weight:700; }
+  .menu { font-weight:700; }
+  .note { border-left:3px solid var(--accent); background:rgba(255,170,0,.07); padding:10px 14px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .term { background:#0b0b0d; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font:12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; color:#cfcfd6; white-space:pre; overflow:auto; }
+  .term .ok { color:var(--ok); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:8px; }
+  details summary { cursor:pointer; font-weight:700; }
+  details p, details ul { margin:8px 0 2px; color:#d6d6de; }
+  footer { margin-top:40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+  @media (max-width:620px){ .os { grid-template-columns:1fr; } }
+  @media print { body{background:#fff;color:#111} .lang{display:block!important;page-break-after:always} .tabs{display:none} .steps>li,details,.os div{background:#fff} .term{background:#f4f4f4;color:#111} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFAA00"/></svg></span>
+    <h1>OpenEdit <em>FX</em></h1>
+  </header>
+  <p class="sub">Plugin gratuito e de código aberto para Adobe Premiere Pro · v2.0.0</p>
+  <div class="badges">
+    <span class="free">Sem serial · No serial · Sin serial</span><span>Windows 10/11</span><span>macOS 11+</span><span>Premiere Pro 2022+</span><span>MIT</span>
+  </div>
+
+  <div class="tabs">
+    <button data-l="pt" class="on">Português</button>
+    <button data-l="en">English</button>
+    <button data-l="es">Español</button>
+  </div>
+
+  <!-- ===================== PORTUGUÊS ===================== -->
+  <section class="lang on" id="pt">
+    <h2>Instalar em 3 passos</h2>
+    <ol class="steps">
+      <li><b class="t">Feche o Premiere Pro</b>
+        Salve o projeto e feche o programa. (Se esquecer, o instalador avisa e espera você fechar.)</li>
+      <li><b class="t">Dê duplo clique no instalador</b>
+        Ele está nesta mesma pasta, ao lado da pasta <code>OpenEditFX</code>.
+        <div class="os">
+          <div><small>Windows</small><span class="file">INSTALAR - Windows.bat</span><br>Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações › Executar assim mesmo</b>.</div>
+          <div><small>macOS</small><span class="file">INSTALAR - macOS.command</span><br>Na primeira vez: <b>botão direito › Abrir › Abrir</b> (o macOS pede confirmação para arquivos baixados).</div>
+        </div>
+        <p>Uma janela mostra o progresso. A cópia leva alguns minutos por causa dos packs de conteúdo:</p>
+<div class="term">  [1/4] Premiere Pro fechado ............................ <span class="ok">OK</span>
+  [2/4] Versões antigas verificadas ..................... <span class="ok">OK</span>
+  [3/4] Copiando arquivos (pode levar alguns minutos)...
+        Cópia concluída ..................................... <span class="ok">OK</span>
+  [4/4] Premiere configurado para carregar o plugin ..... <span class="ok">OK</span>
+
+  PRONTO!</div>
+      </li>
+      <li><b class="t">Abra o painel no Premiere</b>
+        Menu <span class="menu">Janela › Extensões › OpenEdit FX</span>
+        (nas versões 2024/2025 o menu pode se chamar <span class="menu">Extensões (legado)</span>).
+        Arraste o painel para encaixá-lo onde preferir. <b>Não há serial nem ativação</b>: tudo já vem liberado.</li>
+    </ol>
+
+    <div class="note"><b>O que o instalador faz por você:</b> espera o Premiere fechar · oferece remover o FX Master Premiere antigo · copia o plugin para a pasta de extensões <b>do seu usuário</b> (não precisa de administrador) · libera extensões não assinadas (<code>PlayerDebugMode</code>) em todas as versões do Premiere. Você <b>não</b> precisa mais baixar o arquivo <code>Keys.reg</code> nem procurar a pasta <code>CEP/extensions</code>.</div>
+
+    <h2>Problemas comuns</h2>
+    <details><summary>O OpenEdit FX não aparece no menu Extensões</summary>
+      <ul><li>Feche o Premiere <b>completamente</b> e abra de novo (o menu só é lido na abertura).</li>
+      <li>Confira a versão: precisa do Premiere Pro 2022 (22.0) ou mais novo.</li>
+      <li>Rode o instalador de novo — ele é seguro para repetir.</li></ul></details>
+    <details><summary>Aparece no menu, mas o painel abre em branco ou não abre</summary>
+      <p>Normalmente é o <code>PlayerDebugMode</code>. Rode o instalador outra vez e reinicie o computador. Em último caso, no Windows abra o Prompt de Comando e rode:</p>
+      <div class="term">reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</div>
+      <p>No macOS, no Terminal:</p>
+      <div class="term">defaults write com.adobe.CSXS.12 PlayerDebugMode 1</div></details>
+    <details><summary>macOS: “não é possível abrir porque é de um desenvolvedor não identificado”</summary>
+      <p>Use <b>botão direito › Abrir</b> (não o duplo clique) na primeira vez. Se ainda assim bloquear: <b>Ajustes do Sistema › Privacidade e Segurança</b> › role até o aviso do arquivo › <b>Abrir mesmo assim</b>.</p></details>
+    <details><summary>macOS: “permissão negada” ou o arquivo abre num editor de texto</summary>
+      <p>O ZIP perdeu a permissão de execução. Abra o <b>Terminal</b>, digite <code>bash </code> (com espaço), arraste o arquivo <span class="file">INSTALAR - macOS.command</span> para dentro da janela e aperte Enter.</p></details>
+    <details><summary>Windows: “Erro: não encontrei a pasta OpenEditFX”</summary>
+      <p>Você rodou o instalador de dentro do ZIP. Clique com o botão direito no ZIP › <b>Extrair tudo</b> e rode o instalador da pasta extraída.</p></details>
+    <details><summary>O FX Master Premiere antigo continua aparecendo</summary>
+      <p>Se ele estava em <code>C:\Program Files (x86)\Common Files\Adobe\CEP\extensions\FXMasterPremiere</code> (ou <code>/Library/Application Support/Adobe/CEP/extensions</code> no Mac), apagar exige administrador. Apague essa pasta manualmente. Os dois podem conviver sem problema, se preferir.</p></details>
+    <details><summary>Presets e Motion Presets não colam no Mac</summary>
+      <p>Permita o Premiere em <b>Ajustes do Sistema › Privacidade e Segurança › Acessibilidade</b>. O plugin usa copiar/colar do Premiere para trazer efeitos e keyframes intactos.</p></details>
+    <details><summary>Quanto espaço em disco preciso?</summary>
+      <p>Com todos os packs incluídos, cerca de 13 GB livres no disco do sistema. Sem os packs, poucos MB.</p></details>
+
+    <h2>Desinstalar</h2>
+    <p>Duplo clique em <span class="file">DESINSTALAR - Windows.bat</span> ou <span class="file">DESINSTALAR - macOS.command</span>. Ele pergunta se você quer apagar também as configurações.</p>
+    <p>Manual de uso completo: pasta <code>Docs/</code>.</p>
+  </section>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <section class="lang" id="en">
+    <h2>Install in 3 steps</h2>
+    <ol class="steps">
+      <li><b class="t">Close Premiere Pro</b>
+        Save your project and quit. (If you forget, the installer warns you and waits.)</li>
+      <li><b class="t">Double-click the installer</b>
+        It sits in this folder, next to the <code>OpenEditFX</code> folder.
+        <div class="os">
+          <div><small>Windows</small><span class="file">INSTALAR - Windows.bat</span><br>If you see “Windows protected your PC”, click <b>More info › Run anyway</b>.</div>
+          <div><small>macOS</small><span class="file">INSTALAR - macOS.command</span><br>First time: <b>right-click › Open › Open</b> (macOS asks to confirm downloaded files).</div>
+        </div>
+        <p>A window shows the progress. Copying takes a few minutes because of the content packs.</p>
+      </li>
+      <li><b class="t">Open the panel in Premiere</b>
+        <span class="menu">Window › Extensions › OpenEdit FX</span>
+        (in 2024/2025 the menu may be called <span class="menu">Extensions (Legacy)</span>).
+        <b>No serial, no activation</b>: everything is unlocked.</li>
+    </ol>
+    <div class="note"><b>What the installer does:</b> waits for Premiere to close · offers to remove the old FX Master Premiere · copies the plugin to <b>your user</b> extensions folder (no admin needed) · enables unsigned extensions (<code>PlayerDebugMode</code>) for every Premiere version. No more <code>Keys.reg</code> download and no hunting for the <code>CEP/extensions</code> folder.</div>
+
+    <h2>Troubleshooting</h2>
+    <details><summary>OpenEdit FX is not in the Extensions menu</summary>
+      <ul><li>Quit Premiere <b>completely</b> and reopen it.</li><li>You need Premiere Pro 2022 (22.0) or newer.</li><li>Run the installer again — it is safe to repeat.</li></ul></details>
+    <details><summary>It is in the menu but the panel is blank or won’t open</summary>
+      <p>Usually <code>PlayerDebugMode</code>. Run the installer again and restart the computer. Manually — Windows: <code>reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</code> · macOS: <code>defaults write com.adobe.CSXS.12 PlayerDebugMode 1</code></p></details>
+    <details><summary>macOS: “unidentified developer”</summary>
+      <p>Use <b>right-click › Open</b> the first time, or <b>System Settings › Privacy &amp; Security › Open Anyway</b>.</p></details>
+    <details><summary>macOS: “permission denied” or the file opens in a text editor</summary>
+      <p>The ZIP lost the execute permission. Open <b>Terminal</b>, type <code>bash </code> (with a space), drag <span class="file">INSTALAR - macOS.command</span> into the window and press Enter.</p></details>
+    <details><summary>Windows: “could not find the OpenEditFX folder”</summary>
+      <p>You ran it from inside the ZIP. Right-click the ZIP › <b>Extract All</b>, then run it from the extracted folder.</p></details>
+    <details><summary>Presets / Motion Presets don’t paste on Mac</summary>
+      <p>Allow Premiere in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</p></details>
+    <details><summary>Disk space</summary><p>About 13 GB with every pack included; a few MB without packs.</p></details>
+    <h2>Uninstall</h2>
+    <p>Double-click <span class="file">DESINSTALAR - Windows.bat</span> or <span class="file">DESINSTALAR - macOS.command</span>.</p>
+  </section>
+
+  <!-- ===================== ESPAÑOL ===================== -->
+  <section class="lang" id="es">
+    <h2>Instalar en 3 pasos</h2>
+    <ol class="steps">
+      <li><b class="t">Cierre Premiere Pro</b>
+        Guarde el proyecto y cierre el programa. (Si lo olvida, el instalador avisa y espera.)</li>
+      <li><b class="t">Haga doble clic en el instalador</b>
+        Está en esta carpeta, junto a la carpeta <code>OpenEditFX</code>.
+        <div class="os">
+          <div><small>Windows</small><span class="file">INSTALAR - Windows.bat</span><br>Si aparece “Windows protegió su PC”, haga clic en <b>Más información › Ejecutar de todas formas</b>.</div>
+          <div><small>macOS</small><span class="file">INSTALAR - macOS.command</span><br>La primera vez: <b>clic derecho › Abrir › Abrir</b>.</div>
+        </div>
+        <p>Una ventana muestra el progreso. La copia tarda unos minutos por los packs de contenido.</p>
+      </li>
+      <li><b class="t">Abra el panel en Premiere</b>
+        <span class="menu">Ventana › Extensiones › OpenEdit FX</span>
+        (en 2024/2025 el menú puede llamarse <span class="menu">Extensiones (heredadas)</span>).
+        <b>Sin serial ni activación</b>: todo está liberado.</li>
+    </ol>
+    <div class="note"><b>Lo que hace el instalador:</b> espera a que Premiere se cierre · ofrece eliminar el FX Master Premiere antiguo · copia el plugin a la carpeta de extensiones <b>de su usuario</b> (sin administrador) · habilita extensiones sin firmar (<code>PlayerDebugMode</code>) en todas las versiones de Premiere. Ya no hace falta descargar <code>Keys.reg</code> ni buscar la carpeta <code>CEP/extensions</code>.</div>
+
+    <h2>Problemas comunes</h2>
+    <details><summary>OpenEdit FX no aparece en el menú Extensiones</summary>
+      <ul><li>Cierre Premiere <b>por completo</b> y ábralo de nuevo.</li><li>Necesita Premiere Pro 2022 (22.0) o más reciente.</li><li>Ejecute el instalador otra vez — es seguro repetirlo.</li></ul></details>
+    <details><summary>Aparece en el menú, pero el panel queda en blanco</summary>
+      <p>Normalmente es el <code>PlayerDebugMode</code>. Ejecute el instalador otra vez y reinicie el equipo. Manual — Windows: <code>reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f</code> · macOS: <code>defaults write com.adobe.CSXS.12 PlayerDebugMode 1</code></p></details>
+    <details><summary>macOS: “desarrollador no identificado”</summary>
+      <p>Use <b>clic derecho › Abrir</b> la primera vez, o <b>Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente</b>.</p></details>
+    <details><summary>macOS: “permiso denegado” o el archivo se abre en un editor de texto</summary>
+      <p>El ZIP perdió el permiso de ejecución. Abra la <b>Terminal</b>, escriba <code>bash </code> (con espacio), arrastre <span class="file">INSTALAR - macOS.command</span> a la ventana y pulse Enter.</p></details>
+    <details><summary>Windows: “no encontré la carpeta OpenEditFX”</summary>
+      <p>Lo ejecutó desde dentro del ZIP. Clic derecho en el ZIP › <b>Extraer todo</b> y ejecútelo desde la carpeta extraída.</p></details>
+    <details><summary>Presets / Motion Presets no se pegan en Mac</summary>
+      <p>Permita Premiere en <b>Ajustes del Sistema › Privacidad y seguridad › Accesibilidad</b>.</p></details>
+    <details><summary>Espacio en disco</summary><p>Unos 13 GB con todos los packs; pocos MB sin ellos.</p></details>
+    <h2>Desinstalar</h2>
+    <p>Doble clic en <span class="file">DESINSTALAR - Windows.bat</span> o <span class="file">DESINSTALAR - macOS.command</span>.</p>
+  </section>
+
+  <footer>OpenEdit FX · código aberto sob licença MIT · open source under the MIT license · código abierto bajo licencia MIT</footer>
+</div>
+<script>
+  var bs = document.querySelectorAll('.tabs button');
+  function show(l) {
+    bs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
+    document.querySelectorAll('.lang').forEach(function (s) { s.classList.toggle('on', s.id === l); });
+  }
+  bs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-l')); location.hash = b.getAttribute('data-l'); }); });
+  var h = (location.hash || '').slice(1);
+  if (h === 'en' || h === 'es') show(h);
+  else if (!h && /^es/i.test(navigator.language)) show('es');
+  else if (!h && !/^pt/i.test(navigator.language)) show('en');
+</script>
+</body>
+</html>

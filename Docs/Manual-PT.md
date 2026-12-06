@@ -1,0 +1,445 @@
+# OpenEdit FX — Manual de uso
+
+**Versão 2.0 · gratuito e de código aberto (MIT)**
+
+Auto Edit, sincronização multicâmera, silêncios, cortes, legendas animadas, títulos, efeitos sonoros, presets e mixagem — dentro do Adobe Premiere Pro.
+
+Premiere Pro 2022 ou mais novo · Windows e macOS · Português, English, Español
+
+> **Em uma frase:** abra o painel, importe o SRT da transcrição do Premiere, escolha o template das legendas e clique em **Executar Auto Edit**. Cada ferramenta também funciona sozinha na sua aba.
+
+## Sumário
+
+0. Instalação
+1. Conhecendo o painel
+2. Auto Edit
+3. Auto Edit — configurações das etapas
+4. Sincronizar câmeras e áudio
+5. Remover silêncios
+6. Cortes (Auto Cut)
+7. Sound FX — biblioteca e SFX automático
+8. Transcrição
+9. Legendas — 4 passos
+10. Legendas — estilo, onde colocar e Re-transcrever
+11. Títulos animados
+12. Áudio — Auto Ducking e Normalizar
+13. Presets e transições
+14. Animação de texto
+15. Motion Presets
+16. Configurações
+17. Desfazer, segurança e dúvidas comuns
+
+---
+
+## 0. Instalação
+
+O OpenEdit FX **não tem serial, período de teste nem ativação**. Tudo vem liberado.
+
+1. Feche o Premiere Pro.
+2. Dê duplo clique em **`INSTALAR - Windows.bat`** (Windows) ou **`INSTALAR - macOS.command`** (macOS — na primeira vez, botão direito › Abrir).
+3. Abra o Premiere: **Janela › Extensões › OpenEdit FX**.
+
+O instalador espera o Premiere fechar, oferece remover o FX Master Premiere antigo, copia o plugin para a pasta do seu usuário e libera extensões não assinadas. Se algo der errado, veja o arquivo **COMO INSTALAR.html** › Problemas comuns.
+
+Para remover: **`DESINSTALAR - Windows.bat`** ou **`DESINSTALAR - macOS.command`**.
+
+---
+
+## 1. Conhecendo o painel
+
+Cabeçalho, abas, busca, rodapé e as funções que valem para todas as áreas.
+
+| Parte | Para que serve |
+|---|---|
+| Cabeçalho | Nome e versão, busca de ferramentas (digite “whoosh”, “legenda”, “zoom”…), botão de idioma PT / EN / ES, link para a página do projeto e Configurações (engrenagem). |
+| Abas | Todas, Favoritos, Auto Edit, Silêncios, Cortes, Sound FX, Legendas, Transcrição, Áudio, Sincronizar, Motion Presets, Animação de texto, Presets e transições e Configurações. Passe o mouse para ver o nome. |
+| Rodapé | Atalhos para Transcrever, Importar SRT e Legendas; à direita, a sequência ativa (resolução, fps, duração) e as trilhas que o plugin vai usar. |
+| Barra Desfazer | Aparece no topo de cada área depois de uma ação, com a hora e o botão Desfazer. Guarda as 5 últimas ações por área. |
+| Ícone ? | Ao lado de cada opção: explica o que ela faz. |
+
+**Todas e Favoritos.** A aba Todas mostra cada ferramenta num card com uma frase do que ela faz. A estrela ★ manda a ferramenta para Favoritos.
+
+**Idiomas, tema e tamanho.** O painel troca entre português, inglês e espanhol pelo botão do topo. Em Configurações há tema Escuro, Grafite e Claro. O layout se adapta à largura do painel: estreito vira uma coluna; largo mostra as opções lado a lado.
+
+---
+
+## 2. Auto Edit
+
+Faz a edição inteira de uma vez: sincroniza, corta, legenda, coloca títulos, zoom e mixa o áudio. Você escolhe as etapas.
+
+**Como usar**
+
+1. **Monte a sequência** com o vídeo e a voz (e, se tiver, câmeras extras, gravador e música).
+2. **Importe o SRT** da transcrição do Premiere (veja Transcrição) — necessário para vícios de linguagem, legendas e títulos.
+3. **Ligue as etapas** que quer na lista; as que têm configuração própria abrem um quadro logo abaixo.
+4. **Escolha o template** das legendas em *3. Estilo* (é o mesmo da aba Legendas) e o idioma do texto.
+5. **Clique em Executar Auto Edit** e confirme. A linha do tempo do progresso mostra cada etapa; no fim aparece um resumo.
+
+**As 10 etapas (nesta ordem)**
+
+| Etapa | O que faz |
+|---|---|
+| 1. Sincronizar câmeras e áudio | Roda antes de tudo, como uma fase separada — igual à aba Sincronizar. |
+| 2. Remover silêncios | Tira as pausas longas em todas as trilhas destravadas, mantendo tudo sincronizado. |
+| 3. Cortar vícios de linguagem | “ãh”, “é…”, “hum”, “tipo”, “né” e palavras repetidas (“eu eu”). Vai no mesmo corte dos silêncios. |
+| 4. Detectar cortes | Divide os clipes nas pausas da fala. |
+| 5. Corte multicâmera automático | Troca de câmera conforme quem está falando (desligado por padrão). |
+| 6. Auto Zoom | Zoom em alguns takes: rápido, médio ou suave. |
+| 7. Criar legendas | Legendas MOGRT com o template e estilo da aba Legendas. |
+| 8. Títulos animados | Frases de impacto em MAIÚSCULAS com o template de título. |
+| 9. Auto Ducking | Abaixa a música quando há fala. |
+| 10. Normalizar áudio | Deixa a fala num nível constante (desligado por padrão). |
+
+> **Dica:** antes de mexer na timeline o plugin pede confirmação e faz uma cópia da sequência na bin **OpenEdit FX Backups**. O botão Desfazer volta tudo de uma vez. Se uma etapa de acabamento falhar (por exemplo, sem template de legenda), ela fica vermelha e o Auto Edit continua; o resumo lista os avisos.
+
+---
+
+## 3. Auto Edit — configurações das etapas
+
+### Vícios de linguagem
+
+A transcrição acha a palavra e o áudio acha onde ela começa e termina: o corte vai de pausa a pausa. Só sai o que tem pausa clara dos dois lados, para não picotar a fala.
+
+| Opção | O que faz |
+|---|---|
+| Palavras e expressões | Lista por idioma (PT: tipo, né, ahn, ãh, hum, é…). Clique numa palavra para ligar/desligar, × para tirar, campo + para acrescentar, ↺ para voltar ao padrão. |
+| Hesitações | ah, eh, hum, hmm, mm, uh… (“a”, “e”, “um” e “há” nunca contam). |
+| Palavras repetidas | “eu eu”, “que que” — sai a primeira. |
+
+### Corte multicâmera automático
+
+Precisa das câmeras sincronizadas, uma por trilha de vídeo, e um microfone por pessoa, cada um na sua trilha de áudio. A cada 10 ms o plugin mede quem está falando (o vazamento de um microfone no outro não confunde).
+
+| Opção | O que faz |
+|---|---|
+| Pessoa 1, 2… (até 4) | Microfone (trilha de áudio) e câmera (trilha de vídeo) de cada pessoa. Já vem preenchido com as trilhas da timeline. |
+| Câmera geral | Plano aberto usado quando duas pessoas falam juntas. Opcional. |
+| Ritmo dos cortes | Calmo (plano mínimo 3 s), Normal (2 s) ou Rápido (1,2 s). Falas curtas (“sim”, “uhum”) não trocam a câmera. |
+| Variar com a câmera geral | Em falas longas, mostra a geral por alguns segundos no meio. |
+
+O corte entra 0,2 s antes de a pessoa começar a falar e o silêncio mantém o plano. Os planos fora do ar ficam **desativados** — nada é apagado: reative um pedaço na timeline para trocar o plano à mão.
+
+### Auto Zoom
+
+| Opção | O que faz |
+|---|---|
+| Velocidade | Rápido (punch de ~0,2 s), Médio (rampa de ~0,7 s) ou Suave (empurra devagar o take inteiro). |
+| Quantidade de zooms | Poucos, Médio ou Muitos. Nunca em dois takes seguidos; alterna aproximar e afastar. |
+| Formatos | Escala relativa à do clipe: funciona em horizontal, vertical, 1:1 e 4K. Clipe já animado não é tocado. |
+
+---
+
+## 4. Sincronizar câmeras e áudio
+
+Alinha várias câmeras e áudios externos (gravador, lapela, celular) pela forma de onda, com precisão abaixo de 1 milissegundo.
+
+1. **Coloque tudo na timeline** — câmeras e áudios em qualquer posição, de preferência cada câmera na sua trilha.
+2. **Clique em Analisar** (ou ligue *Usar só os clipes selecionados* para sincronizar só uma parte).
+3. **Confira a lista** — cada fonte mostra o deslocamento e a confiança (alta, média ou baixa). A referência é o áudio externo mais longo; clique no círculo de outra fonte para trocar.
+4. **Clique em Sincronizar** — os clipes são movidos (vídeo no quadro exato, áudio externo na amostra), sem mexer na referência.
+
+| Opção | O que faz |
+|---|---|
+| Usar só os clipes selecionados | Sincroniza só o que estiver selecionado na timeline. |
+| Desativar o áudio das câmeras | Quando há áudio externo, deixa o som das câmeras desligado. |
+
+**Como funciona:** o plugin compara os ataques sonoros de cada fonte, acha o atraso por correlação cruzada (segundos ou minutos de diferença) e faz o ajuste fino na própria forma de onda em 8 trechos. Uma fonte sem som em comum com a referência é alinhada em cadeia, por outra já sincronizada.
+
+**Depois, para editar em multicâmera:** selecione os clipes sincronizados › Clipe › Aninhar › botão direito na sequência aninhada › Multicâmera › Ativar. Ou deixe o Corte multicâmera automático do Auto Edit fazer as trocas.
+
+> **Atenção:** câmera que está só como vídeo na timeline precisa do ffmpeg para o plugin ler o áudio do arquivo.
+
+---
+
+## 5. Remover silêncios
+
+Detecta as pausas pelo volume do áudio e remove os trechos, fechando os buracos em todas as trilhas destravadas.
+
+1. **Escolha o trecho** (sequência inteira ou entre os pontos In e Out) e a trilha analisada.
+2. **Clique em Analisar** — a forma de onda mostra os silêncios em vermelho. Mexer nos ajustes recalcula na hora.
+3. **Clique em Remover** e confirme.
+
+| Opção | O que faz |
+|---|---|
+| Trilha analisada | Automático (voz) escolhe a trilha da fala. Com música de fundo, analise só a trilha da voz. |
+| Não cortar a música | A trilha de música continua inteira. Trilhas travadas também são preservadas. |
+| Backup automático | Duplica a sequência antes de qualquer alteração. |
+| Sensibilidade | 1 a 10. Mais alta encontra pausas mais suaves. |
+| Silêncio mínimo | Pausas menores que isso ficam. |
+| Limite de volume | Automático (entre o ruído e a fala) ou manual em dB. |
+| Margens de segurança | Milissegundos preservados antes e depois da fala. Aumente se as palavras estiverem sendo cortadas. |
+
+**Como funciona:** vídeo, voz, títulos e SFX andam juntos — o plugin corta nas bordas, apaga os pedaços de silêncio e puxa cada clipe para a esquerda pela soma dos trechos anteriores.
+
+---
+
+## 6. Cortes (Auto Cut)
+
+Encontra pontos de corte naturais e divide os clipes, sem apagar nada. Você confere a lista antes de aplicar.
+
+1. **Escolha onde cortar** — Pausas na fala, Fim de cada frase (SRT) ou Mudança de cena (vídeo).
+2. **Ajuste a precisão** e clique em Analisar cortes.
+3. **Desmarque** os cortes que não quer e clique em Aplicar.
+
+| Opção | O que faz |
+|---|---|
+| Sensibilidade | Mais alta encontra pausas mais suaves. |
+| Limite de cena | Mais baixo detecta mudanças menores na imagem (modo cena). |
+| Pausa mínima | Só corta em pausas maiores que isso. |
+| Clipe mínimo | Nunca cria clipes menores que isso. |
+| Margens | O corte fica dentro da pausa, respeitando essas margens. |
+
+> **Atenção:** Mudança de cena precisa do ffmpeg instalado. Fim de frase usa o SRT importado.
+
+---
+
+## 7. Sound FX — biblioteca e SFX automático
+
+### Biblioteca
+
+Lê os sons do pack do plugin (`packs/Sound Effects`) e as pastas que você adicionar. Na primeira vez varre tudo em segundo plano; depois só lê arquivos novos ou alterados. Dezenas de milhares de arquivos funcionam.
+
+| Opção | O que faz |
+|---|---|
+| Categorias automáticas | Whoosh, Hit, Impact, Rise, Transition, Bass drop, Click, Glitch, Pop, Swoosh, UI, Cinematic — pelo nome do arquivo e da pasta. Dá para trocar no seletor de cada som. |
+| ▶ / ★ / + | Tocar no painel, favoritar, colocar no playhead. |
+| Adicionar selecionados | Marque vários e eles entram em sequência, um após o outro. |
+| Limpar SFX | Remove só os sons que o plugin colocou. |
+
+### SFX automático
+
+| Gatilho / ajuste | Som escolhido |
+|---|---|
+| Cortes e transições | whoosh/swoosh começando um pouco antes do corte. |
+| Entrada de textos e títulos | click/pop — ou hit/glitch/whoosh conforme o nome do template. |
+| Palavras fortes na fala | hit/impact em números e palavras de ênfase. |
+| Espaço mínimo / volume | Distância entre sons e volume em dB. Os arquivos se alternam e os favoritos têm preferência. |
+
+Clique em **Preview** para ver a lista tempo → som (▶ para ouvir, ✕ para tirar) e depois em **Gerar SFX**. Os sons vão para a trilha **SFX** (nome configurável); se ela não existir, o plugin cria.
+
+---
+
+## 8. Transcrição
+
+O plugin usa a transcrição do próprio Premiere — gratuita, no seu computador, sem chave de API.
+
+1. **Abra o painel Texto** — menu Janela › Texto, aba Transcrição.
+2. **Clique em Transcrever sequência** — escolha o idioma e a trilha da voz.
+3. **Crie as legendas e exporte o SRT** — na aba Legendas, menu ••• › Exportar para arquivo SRT.
+4. **Importe o SRT aqui** — na aba Transcrição ou no botão Importar SRT do rodapé.
+
+O plugin transforma o SRT em texto com o tempo de cada palavra e usa isso para legendas, títulos animados, cortes por frase, vícios de linguagem e SFX em palavras fortes.
+
+| Opção | O que faz |
+|---|---|
+| Idioma do texto | Português, inglês ou espanhol: define as palavras fortes e a lista de vícios de linguagem. |
+| Copiar texto | Copia a transcrição inteira. |
+| Criar legendas | Leva direto para a aba Legendas. |
+
+> **Dica:** importe o SRT da sequência original, antes de remover silêncios. Depois dos cortes, o plugin ajusta os tempos sozinho. SRT de outros programas também funciona.
+
+---
+
+## 9. Legendas — 4 passos
+
+Legendas animadas com MOGRT: importe o texto, ajuste, escolha o visual e coloque na timeline.
+
+**1. Arquivo** — arraste ou escolha um `.srt`, `.vtt` ou `.csv`. Se já importou a transcrição, ela aparece aqui.
+
+**2. Texto**
+
+| Opção | O que faz |
+|---|---|
+| Manter como está / Reorganizar | Usa os blocos do arquivo ou refaz a divisão. |
+| Caracteres por legenda | Limite de letras por linha (o plugin também respeita a largura real do template). |
+| Linhas por legenda | 1 a 6, cada uma num campo de texto do template. |
+| Duração máx. / Pausa p/ dividir | Quebra blocos longos e separa nas pausas. |
+| Palavra por palavra | Uma palavra por legenda, no ritmo da fala (estilo TikTok/Reels). |
+| Remover pontuação / quebras, MAIÚSCULAS | Ajustes de texto. |
+
+Clique no texto da lista para corrigir; use “ / ” para quebrar a linha. Clique no tempo para ir até ele na timeline.
+
+**Como funciona:** nenhuma linha estoura a tela — o limite é calculado pela largura da composição do MOGRT, pelo tamanho da fonte e pela largura real das letras. Se uma linha ainda ficar larga, só aquele clipe é reduzido.
+
+---
+
+## 10. Legendas — estilo, onde colocar e Re-transcrever
+
+**3. Estilo**
+
+| Opção | O que faz |
+|---|---|
+| Biblioteca | Escolha o MOGRT (filtros por pasta e proporção 16:9 / 9:16 / 1:1, busca, − / + para o tamanho das prévias). O painel mostra os controles do próprio template: cores, tamanhos, caixa, alinhamento e fonte. |
+| Linha 1, 2… | Liga cada linha da legenda a um campo de texto do template. Apagar campos não usados deixa os outros vazios. |
+| Fonte | Lista as fontes instaladas. Troca só a fonte; o resto do design continua. Aviso quando a fonte do template não está instalada. |
+| Da timeline | Estilize um MOGRT no painel Gráficos essenciais, selecione o clipe e clique em Pegar estilo: todas as legendas saem iguais. |
+| Legenda nativa | Cria uma trilha de legendas do próprio Premiere. |
+
+**4. Onde colocar**
+
+| Opção | O que faz |
+|---|---|
+| Trilha de vídeo | Trilha nova ou existente. |
+| Perguntar antes de sobrescrever | Avisa se já houver clipes na trilha. |
+| Encaixar no quadro | Caber inteiro na tela, preencher a largura ou tamanho original — ajusta templates 4K, verticais ou quadrados à sua sequência. |
+
+Clique em **Adicionar N legendas**. Depois: *Atualizar estilo na trilha* reaplica o estilo atual mantendo o texto; *Copiar / Colar estilo* passa o visual de um MOGRT para os selecionados.
+
+### Re-transcrever legendas
+
+Troca as legendas que já estão na timeline por novas com o template escolhido agora — mesmos tempos, mesma trilha.
+
+1. **Escolha o novo template** no passo 3.
+2. **Escolha o texto** — Das legendas atuais (mantém correções feitas à mão) ou Da transcrição (refaz com as opções do passo 2).
+3. **Clique em Re-transcrever** e confirme.
+
+Só as legendas MOGRT da trilha escolhida são trocadas; outros clipes ficam. Se o arquivo do novo template não existir, nada é apagado.
+
+---
+
+## 11. Títulos animados
+
+Encontra as frases de maior impacto da fala e cria títulos em MAIÚSCULAS com o template escolhido. Fica no fim da aba Legendas (e é a etapa 8 do Auto Edit). O plugin pontua as frases por números, palavras de ênfase (“nunca”, “grátis”, “horas”…) e palavras longas.
+
+| Opção | O que faz |
+|---|---|
+| Template do título | O MOGRT usado nos títulos. |
+| Quantidade de títulos | Poucos (≈ 1 a cada 30 s), Médio (15 s) ou Muitos (8 s). |
+| Preview | Lista os títulos com o tempo antes de criar. |
+| Criar títulos | Coloca os títulos numa trilha livre. |
+
+> **Dica:** no SFX automático, templates com “glitch” no nome recebem som de glitch; “impact”, “bold” ou “hit” recebem hit; “fast”, “quick” ou “whip” recebem whoosh.
+
+---
+
+## 12. Áudio — Auto Ducking e Normalizar
+
+Trabalham só com keyframes e ganho dos clipes. Seus arquivos de áudio não são alterados.
+
+**Auto Ducking**
+
+| Opção | O que faz |
+|---|---|
+| Trilha de voz / música | Detectadas automaticamente, ou escolha à mão. |
+| Quanto abaixar | -6 a -18 dB. -12 dB funciona para a maioria das falas com música. |
+| Ataque / Retorno | Tempo para a música descer e voltar (ms). |
+
+*Analisar* mostra quantos trechos de voz foram encontrados; *Aplicar ducking* cria os keyframes de volume na música (pausas curtas são unidas para a música não “bombear”).
+
+**Normalizar**
+
+| Opção | O que faz |
+|---|---|
+| Trilha | A trilha da fala. |
+| Nível alvo da fala | -18 dB é um bom padrão para YouTube e redes. O pico fica sempre abaixo de -1 dB. |
+
+---
+
+## 13. Presets e transições
+
+Biblioteca dos packs de efeitos (transições, shakes, glitches, looks, sound design) com prévia em vídeo e som. Cole o pack inteiro em `packs/Presets/` e ele aparece sozinho, com filtros de Pack e Categoria, busca, favoritos e *Tocar todos*.
+
+| Opção | O que faz |
+|---|---|
+| Duplo clique | Aplica no playhead: o efeito entra em trilhas livres, sem cobrir o seu material, e é ajustado ao tamanho da sequência (vertical, quadrado, 4K). |
+| Botão direito | Aplicar (copiar e colar), aplicar como camada de ajuste, só importar, favoritar, mostrar na pasta. |
+| Ajustar ao quadro / Som | Liga o encaixe automático e o som do efeito. |
+
+> **Atenção:** a aplicação usa copiar/colar do Premiere (é o único jeito de trazer camada de ajuste, efeitos e keyframes intactos). Não mexa no teclado e no mouse durante os ~2 s. No macOS, permita o Premiere em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade.
+
+**Movimentos rápidos:** Zoom suave, Punch in, Punch out, Camera shake, Pan, Rotação, Speed ramp, Motion blur, Escala, Centralizar e Reset — com intensidade de 1 a 10, nos clipes selecionados.
+
+**Clonar estilo:** selecione o clipe A e clique em Copiar estilo; selecione os clipes B, C, D e clique em Colar estilo. Escolha o que levar: Movimento, Opacidade, Cor (Lumetri), Transformar e demais efeitos — com valores e keyframes.
+
+---
+
+## 14. Animação de texto
+
+Troca títulos e textos da timeline por versões animadas (Decode, Fade, Position, Scale, Skew, Tracking…).
+
+1. **Selecione os textos** na timeline (títulos/legendas MOGRT ou texto feito com a ferramenta Texto).
+2. **Passe o mouse nos cards** para ver a animação e clique para escolher.
+3. **Duplo clique ou Aplicar no texto selecionado** — cada texto é trocado pela animação, no mesmo lugar e com a mesma duração, levando o texto.
+
+| Opção | O que faz |
+|---|---|
+| Manter estilo do texto | Leva fonte, tamanho, cor e posição do texto original. |
+| Substituir o original | Desligado: a animação vai para uma trilha acima e o original fica desativado. |
+| No playhead | Insere a animação numa trilha nova, sem texto selecionado. |
+| − / + | Tamanho das prévias (fica salvo). |
+
+Os templates vêm de `packs/Text Animation/`: os `.mogrt` em `mogrt/` e as prévias em `Preview/<categoria>/`.
+
+---
+
+## 15. Motion Presets
+
+Animações de entrada e saída aplicadas nos clipes selecionados: 2D/3D Rotation, Blur, Flicker, Glitch, Position, Scale, Shake…
+
+1. **Selecione um ou mais clipes** de vídeo na timeline.
+2. **Escolha o modo** — Entrada, Saída ou Entrada + Saída.
+3. **Duplo clique no preset** (ou Aplicar nos clipes selecionados).
+
+A camada de ajuste animada é colada acima de cada clipe — no início (Entrada) ou terminando no fim dele (Saída) — e aparada para não passar do fim do clipe. Cada card tem selos IN/OUT; passar o mouse no selo mostra a prévia daquela variante.
+
+> **Dica:** os presets são lidos de `packs/Motion Presets/`: arquivos `_IN` e `_OUT` são entrada e saída; sem sufixo, entrada.
+
+---
+
+## 16. Configurações
+
+| Ajuste | O que faz |
+|---|---|
+| Idioma / Tema | Português, English, Español; Escuro, Grafite ou Claro. |
+| Backup automático | Duplica a sequência antes de qualquer alteração. |
+| Preview antes de aplicar | Mostra a lista de SFX antes de colocar na timeline. |
+| Confirmar alterações | Pergunta antes de modificar a timeline. |
+| Usar a pasta packs do plugin | Liga/desliga o conteúdo que vem com o plugin. |
+| Pastas de SFX / MOGRT extras | Suas pastas, em qualquer disco. |
+| Abrir pasta packs | Abre a pasta onde ficam os packs. |
+| Nome da trilha de SFX | Se não existir, o plugin cria no fim. |
+| Sensibilidade de áudio padrão | Valor inicial da sensibilidade nas análises de áudio. |
+| Caminho do ffmpeg | Detectado automaticamente; só é necessário para mudança de cena e áudio de câmeras só com vídeo. |
+| Projeto open source | *Página do projeto* e *Reportar problema* abrem o repositório no navegador. |
+| Suporte | Gera um relatório de erros (.txt) para anexar ao reportar um problema. |
+| Restaurar configurações | Volta tudo ao padrão (biblioteca e favoritos continuam). |
+
+**Pastas de packs** — o plugin encontra sozinho o conteúdo dentro da pasta `packs` da extensão:
+
+| Pasta | Conteúdo |
+|---|---|
+| `packs/Moght` | Templates MOGRT de legendas e títulos (um vídeo com o mesmo nome vira a prévia). |
+| `packs/Sound Effects` | Efeitos sonoros (.wav .mp3 .aif .aiff .m4a). |
+| `packs/Presets` | Packs de efeitos (.prproj + miniatura + prévia + som). |
+| `packs/Text Animation` | Animações de texto (mogrt + Preview). |
+| `packs/Motion Presets` | Animações de entrada e saída. |
+
+Os dados do plugin (configurações, índice da biblioteca, cache) ficam em `%APPDATA%\OpenEditFX` (Windows) ou `~/Library/Application Support/OpenEditFX` (macOS).
+
+---
+
+## 17. Desfazer, segurança e dúvidas comuns
+
+Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
+
+**Desfazer em cada área.** Toda ação que mexe na timeline mostra a barra Desfazer no topo da área, com a última ação e a hora (guarda as 5 últimas por área).
+
+- Se a ação **só acrescentou** clipes (SFX, legendas, títulos, presets), o Desfazer remove apenas esses clipes — o que você fez depois continua.
+- Se ela **cortou, moveu ou apagou** (silêncios, cortes, Auto Edit, ducking, estilo, Re-transcrever), o Desfazer volta a sequência para a cópia feita antes; a versão com a ação fica na bin **OpenEdit FX Backups**.
+- Tudo também fica no histórico do Premiere (Ctrl+Z / Cmd+Z).
+
+| Situação | O que fazer |
+|---|---|
+| Legendas não são criadas no Auto Edit | Escolha um template em Legendas › 3. Estilo. Sem template, a etapa é pulada com aviso. |
+| “Template 9:16 numa sequência 16:9” | O texto pode cortar nas laterais: escolha um template na mesma proporção da sequência. |
+| Fonte do template não instalada | Instale a fonte ou escolha outra no seletor de fonte do passo 3. |
+| Preset caiu no lugar errado | O plugin desfaz e tenta de novo sozinho. Se uma aplicação for interrompida, use Destravar trilhas. |
+| Mudança de cena não funciona | Instale o ffmpeg ou informe o caminho em Configurações. |
+| Sincronização com confiança baixa | Confira se as fontes gravaram o mesmo som; troque a referência para a fonte mais limpa. |
+| O painel não aparece / abre em branco | Veja **COMO INSTALAR.html** › Problemas comuns. |
+
+**Limites do Premiere.** O estilo da legenda nativa (fonte, cor) não é acessível por script — ajuste no painel Propriedades. A transcrição precisa ser feita no painel Texto e importada em SRT. O speed ramp aplica aceleração constante (1,5× a 2×). O script não cria a sequência multicâmera: o plugin alinha os clipes e você aninha com dois cliques.
+
+---
+
+*OpenEdit FX é software livre sob a licença MIT. Contribuições, traduções e relatos de bugs são bem-vindos no repositório do projeto.*

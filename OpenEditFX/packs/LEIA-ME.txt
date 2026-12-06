@@ -1,0 +1,48 @@
+OpenEdit FX — PASTA PACKS
+==========================
+
+Cole aqui o conteúdo que acompanha o plugin. Cada pasta é lida sozinha quando o
+painel abre (só arquivos novos são indexados). Não precisa apontar nada.
+
+Moght/            Templates MOGRT (.mogrt) da aba Legendas (legendas animadas e títulos).
+                  As subpastas viram os filtros por pasta: Landscape, Portrait, Square,
+                  Lower Thirds, Modern, Titles...
+
+Sound Effects/    Efeitos sonoros (.wav .mp3 .aif .m4a). Cada subpasta vira uma categoria:
+                  Hits, Whooshes, Glitches, Swipes, Rumble...
+
+Presets/          Packs de efeitos da aba Presets — Pack > Categoria > arquivos:
+                    Presets/01. FX MASTER STUDIO/01. CAMERA SHAKES/
+                        1._CAMERA SHAKE - Medium Intensity.prproj  (o efeito)
+                        1._CAMERA SHAKE - Medium Intensity.jpg     (miniatura)
+                        1._CAMERA SHAKE - Medium Intensity.mp4     (prévia)
+                        CAMERA SHAKES - Heavy - Layer 01.wav        (som do efeito)
+                  Packs só de áudio (música, sound design): cada .wav vira um item.
+
+Text Animation/   Animações de texto (aba Animação de texto):
+                    Text Animation/mogrt/Decode 1.mogrt           (o que é aplicado)
+                    Text Animation/Preview/Decode/Decode 1.webm   (só para ver)
+
+Motion Presets/   Animação de entrada/saída nos clipes (aba Motion Presets):
+                    Motion Presets/Blur/Blur 01/Blur 01_IN.prproj  + Blur 01_IN.gif
+                    Motion Presets/Blur/Blur 01/Blur 01_OUT.prproj + Blur 01_OUT.gif
+
+Também são aceitos os nomes antigos (sfx, mogrt, presets, textanim, motion).
+Arquivos .DS_Store, .pdf e pastas de auto-save do Premiere são ignorados.
+O usuário pode adicionar outras pastas do computador em cada aba, sem mexer aqui.
+
+---------------------------------------------------------------
+PACKS (EN): Moght = .mogrt templates, Sound Effects = SFX, Presets = effect packs
+(.prproj/.jpg/.mp4/.wav), Text Animation = text animation MOGRTs + previews,
+Motion Presets = in/out clip animations (.prproj + .gif).
+Subfolders become categories.
+PACKS (ES): Moght = plantillas .mogrt, Sound Effects = SFX, Presets = packs de efectos,
+Text Animation = animaciones de texto, Motion Presets = animaciones de entrada/salida.
+
+---------------------------------------------------------------
+LICENÇA DO CONTEÚDO / CONTENT LICENSE / LICENCIA DEL CONTENIDO
+O código do OpenEdit FX é MIT. Os arquivos desta pasta (MOGRT, sons, presets,
+prévias) podem ter licença própria dos autores originais. Ao redistribuir,
+confirme que você tem esse direito. O plugin funciona com esta pasta vazia.
+The OpenEdit FX code is MIT. Media in this folder may carry its own license.
+El código de OpenEdit FX es MIT. Los medios de esta carpeta pueden tener su propia licencia.

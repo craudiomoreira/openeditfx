@@ -1,0 +1,53 @@
+=====================================================================
+  OpenEdit FX 2.0 - plugin gratuito e de código aberto para Premiere Pro
+=====================================================================
+
+PORTUGUÊS
+---------
+Instalar em 3 passos (não precisa de serial, cadastro nem internet):
+
+  1. Feche o Premiere Pro.
+  2. Dê DUPLO CLIQUE em:
+       Windows ....  INSTALAR - Windows.bat
+       macOS ......  INSTALAR - macOS.command
+                     (1a vez: botão direito > Abrir > Abrir)
+  3. Abra o Premiere:  Janela > Extensões > OpenEdit FX
+
+Pronto. Guia com imagens e solução de problemas: COMO INSTALAR.html
+Manual de uso: pasta Docs/
+
+Importante: deixe a pasta "OpenEditFX" ao lado do instalador
+(descompacte o ZIP inteiro; não rode de dentro do ZIP).
+
+
+ENGLISH
+-------
+Install in 3 steps (no serial, no account, no internet):
+
+  1. Close Premiere Pro.
+  2. DOUBLE-CLICK:
+       Windows ....  INSTALAR - Windows.bat
+       macOS ......  INSTALAR - macOS.command
+                     (first time: right-click > Open > Open)
+  3. Open Premiere:  Window > Extensions > OpenEdit FX
+
+Full guide and troubleshooting: COMO INSTALAR.html  (tab "English")
+User guide: Docs/ folder
+
+
+ESPAÑOL
+-------
+Instalar en 3 pasos (sin serial, sin registro, sin internet):
+
+  1. Cierre Premiere Pro.
+  2. Haga DOBLE CLIC en:
+       Windows ....  INSTALAR - Windows.bat
+       macOS ......  INSTALAR - macOS.command
+                     (la 1a vez: clic derecho > Abrir > Abrir)
+  3. Abra Premiere:  Ventana > Extensiones > OpenEdit FX
+
+Guía completa y solución de problemas: COMO INSTALAR.html (pestaña "Español")
+Manual de uso: carpeta Docs/
+
+---------------------------------------------------------------------
+Licença / License / Licencia: MIT (veja o arquivo LICENSE)

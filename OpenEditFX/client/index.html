@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenEdit FX</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="hdr">
+      <div class="brand">
+        <span class="brand-mark" id="brandMark"></span>
+        <span class="brand-name">OpenEdit FX</span>
+        <span class="ver">v2.0.0</span>
+      </div>
+      <label class="search">
+        <span id="searchIcon"></span>
+        <input id="search" type="search" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="icon-btn" id="langBtn" data-tip-key="tip.language">PT</button>
+      <button class="icon-btn" id="storeBtn" data-tip-key="tip.store"></button>
+      <button class="icon-btn" id="settingsBtn" data-tip-key="nav.settings"></button>
+    </header>
+    <nav class="nav" id="nav"></nav>
+    <div class="undo-bar hidden" id="undoBar"></div>
+    <main class="main" id="main"></main>
+    <footer class="ftr">
+      <div class="ftr-b">
+        <button class="btn" id="fTranscribe"></button>
+        <button class="btn" id="fSrt"></button>
+        <button class="btn" id="fCaptions"></button>
+      </div>
+      <div class="ftr-a">
+        <span class="seqinfo grow" id="seqInfo"></span>
+        <button class="pill" id="trackPill" data-tip-key="tip.sfxTrack">TRACK</button>
+        <button class="pill" id="vPill" data-tip-key="tip.titleTrack">V1</button>
+      </div>
+    </footer>
+  </div>
+  <div class="toasts" id="toasts"></div>
+
+  <script src="lib/CSInterface.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ops.js"></script>
+  <script src="js/undo.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/autoedit.js"></script>
+  <script src="js/views/fillers.js"></script>
+  <script src="js/views/silence.js"></script>
+  <script src="js/views/cuts.js"></script>
+  <script src="js/views/sfx.js"></script>
+  <script src="js/views/captions.js"></script>
+  <script src="js/views/transcribe.js"></script>
+  <script src="js/views/audio.js"></script>
+  <script src="js/views/sync.js"></script>
+  <script src="js/views/multicam.js"></script>
+  <script src="js/views/presets.js"></script>
+  <script src="js/views/textanim.js"></script>
+  <script src="js/views/motion.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

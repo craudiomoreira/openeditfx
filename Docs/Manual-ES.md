@@ -1,0 +1,278 @@
+# OpenEdit FX — Manual de uso
+
+**Versión 2.0 · gratuito y de código abierto (MIT)**
+
+Auto Edit, sincronización multicámara, silencios, cortes, subtítulos animados, títulos, efectos de sonido, presets y mezcla — dentro de Adobe Premiere Pro.
+
+Premiere Pro 2022 o más reciente · Windows y macOS · Português, English, Español
+
+> **En una frase:** abra el panel, importe el SRT de la transcripción de Premiere, elija la plantilla de subtítulos y haga clic en **Ejecutar Auto Edit**. Cada herramienta también funciona sola en su pestaña.
+
+## Índice
+
+0. Instalación
+1. Conociendo el panel
+2. Auto Edit
+3. Auto Edit — ajustes de las etapas
+4. Sincronizar cámaras y audio
+5. Eliminar silencios
+6. Cortes (Auto Cut)
+7. Sound FX — biblioteca y SFX automático
+8. Transcripción
+9. Subtítulos — 4 pasos
+10. Subtítulos — estilo, ubicación y Re-transcribir
+11. Títulos animados
+12. Audio — Auto Ducking y Normalizar
+13. Presets y transiciones
+14. Animación de texto
+15. Motion Presets
+16. Configuración
+17. Deshacer, seguridad y dudas comunes
+
+---
+
+## 0. Instalación
+
+OpenEdit FX **no tiene serial, período de prueba ni activación**. Todo viene liberado.
+
+1. Cierre Premiere Pro.
+2. Haga doble clic en **`INSTALAR - Windows.bat`** (Windows) o **`INSTALAR - macOS.command`** (macOS — la primera vez: clic derecho › Abrir).
+3. Abra Premiere: **Ventana › Extensiones › OpenEdit FX**.
+
+El instalador espera a que Premiere se cierre, ofrece eliminar el FX Master Premiere antiguo, copia el plugin a la carpeta de su usuario y habilita extensiones sin firmar. Si algo falla, abra **COMO INSTALAR.html** (pestaña Español) › Problemas comunes.
+
+Para desinstalar: **`DESINSTALAR - Windows.bat`** o **`DESINSTALAR - macOS.command`**.
+
+---
+
+## 1. Conociendo el panel
+
+| Parte | Para qué sirve |
+|---|---|
+| Cabecera | Nombre y versión, búsqueda de herramientas (escriba “whoosh”, “subtítulo”, “zoom”…), botón de idioma PT / EN / ES, enlace a la página del proyecto y Configuración (engranaje). |
+| Pestañas | Todas, Favoritos, Auto Edit, Silencios, Cortes, Sound FX, Subtítulos, Transcripción, Audio, Sincronizar, Motion Presets, Animación de texto, Presets y transiciones, Configuración. |
+| Pie | Accesos a Transcribir, Importar SRT y Subtítulos; a la derecha, la secuencia activa y las pistas que usará el plugin. |
+| Barra Deshacer | Aparece arriba de cada área tras una acción, con la hora y el botón Deshacer. Guarda las 5 últimas por área. |
+| Icono ? | Junto a cada opción: explica qué hace. |
+
+El panel cambia entre portugués, inglés y español con el botón superior; en Configuración hay temas Oscuro, Grafito y Claro. El diseño se adapta al ancho del panel.
+
+---
+
+## 2. Auto Edit
+
+Hace toda la edición de una vez: sincroniza, corta, subtitula, añade títulos y zoom y mezcla el audio. Usted elige las etapas.
+
+1. **Arme la secuencia** con el video y la voz (y, si tiene, cámaras extra, grabador y música).
+2. **Importe el SRT** de la transcripción de Premiere — necesario para muletillas, subtítulos y títulos.
+3. **Active las etapas** que quiera; las que tienen ajustes abren un cuadro debajo.
+4. **Elija la plantilla** de subtítulos en *3. Estilo* y el idioma del texto.
+5. **Haga clic en Ejecutar Auto Edit** y confirme. Al final aparece un resumen.
+
+| Etapa | Qué hace |
+|---|---|
+| 1. Sincronizar cámaras y audio | Corre antes que todo, como fase separada — igual que la pestaña Sincronizar. |
+| 2. Eliminar silencios | Quita las pausas largas en todas las pistas desbloqueadas, manteniendo la sincronía. |
+| 3. Cortar muletillas | “eh”, “este”, “o sea”, “bueno” y palabras repetidas. Va en el mismo corte que los silencios. |
+| 4. Detectar cortes | Divide los clips en las pausas del habla. |
+| 5. Corte multicámara automático | Cambia de cámara según quién habla (desactivado por defecto). |
+| 6. Auto Zoom | Zoom en algunas tomas: rápido, medio o suave. |
+| 7. Crear subtítulos | Subtítulos MOGRT con la plantilla y el estilo de la pestaña Subtítulos. |
+| 8. Títulos animados | Frases de impacto en MAYÚSCULAS con la plantilla de título. |
+| 9. Auto Ducking | Baja la música cuando hay voz. |
+| 10. Normalizar audio | Deja la voz en un nivel constante (desactivado por defecto). |
+
+> **Consejo:** antes de tocar la línea de tiempo el plugin pide confirmación y copia la secuencia en el bin **OpenEdit FX Backups**. Deshacer revierte todo de una vez.
+
+---
+
+## 3. Auto Edit — ajustes de las etapas
+
+**Muletillas.** La transcripción encuentra la palabra y el audio encuentra dónde empieza y termina: el corte va de pausa a pausa. Solo sale lo que tiene una pausa clara a ambos lados.
+
+| Opción | Qué hace |
+|---|---|
+| Palabras y expresiones | Lista por idioma. Clic para activar/desactivar, × para quitar, + para añadir, ↺ para restaurar. |
+| Vacilaciones | ah, eh, hum, hmm, mm… |
+| Palabras repetidas | “yo yo”, “que que” — sale la primera. |
+
+**Corte multicámara automático.** Requiere las cámaras sincronizadas, una por pista de video, y un micrófono por persona en su propia pista de audio.
+
+| Opción | Qué hace |
+|---|---|
+| Persona 1, 2… (hasta 4) | Micrófono y cámara de cada persona. Ya viene rellenado con las pistas. |
+| Cámara general | Plano abierto cuando hablan dos a la vez. Opcional. |
+| Ritmo de los cortes | Calmo (plano mínimo 3 s), Normal (2 s) o Rápido (1,2 s). |
+| Variar con la cámara general | En intervenciones largas, muestra la general unos segundos. |
+
+Los planos fuera del aire quedan **desactivados**, nunca borrados.
+
+**Auto Zoom:** velocidad Rápida (~0,2 s), Media (~0,7 s) o Suave; cantidad Pocos, Medio o Muchos; escala relativa al clip, funciona en horizontal, vertical, 1:1 y 4K.
+
+---
+
+## 4. Sincronizar cámaras y audio
+
+Alinea varias cámaras y audios externos (grabador, solapa, celular) por la forma de onda, con precisión inferior a 1 ms.
+
+1. **Ponga todo en la línea de tiempo**, idealmente cada cámara en su pista.
+2. **Haga clic en Analizar** (o active *Usar solo los clips seleccionados*).
+3. **Revise la lista** — desplazamiento y confianza (alta, media, baja) de cada fuente. Haga clic en el círculo de otra fuente para cambiar la referencia.
+4. **Haga clic en Sincronizar** — los clips se mueven sin tocar la referencia.
+
+Después, para editar en multicámara: seleccione los clips › Clip › Anidar › clic derecho en la secuencia anidada › Multicámara › Activar.
+
+> **Atención:** una cámara que está solo como video necesita ffmpeg para leer el audio del archivo.
+
+---
+
+## 5. Eliminar silencios
+
+1. **Elija el tramo** (secuencia entera o entre In y Out) y la pista analizada.
+2. **Haga clic en Analizar** — la forma de onda muestra los silencios en rojo.
+3. **Haga clic en Eliminar** y confirme.
+
+| Opción | Qué hace |
+|---|---|
+| Pista analizada | Automático (voz) elige la pista del habla. |
+| No cortar la música | La pista de música queda entera. Las pistas bloqueadas también. |
+| Copia de seguridad automática | Duplica la secuencia antes de cualquier cambio. |
+| Sensibilidad | 1 a 10. Más alta encuentra pausas más suaves. |
+| Silencio mínimo | Las pausas menores se quedan. |
+| Umbral de volumen | Automático o manual en dB. |
+| Márgenes de seguridad | Milisegundos preservados antes y después del habla. |
+
+---
+
+## 6. Cortes (Auto Cut)
+
+Encuentra puntos de corte naturales y divide los clips, sin borrar nada.
+
+1. **Elija dónde cortar** — Pausas del habla, Fin de cada frase (SRT) o Cambio de escena (video).
+2. **Ajuste la precisión** y haga clic en Analizar cortes.
+3. **Desmarque** los que no quiera y haga clic en Aplicar.
+
+> **Atención:** Cambio de escena necesita ffmpeg. Fin de frase usa el SRT importado.
+
+---
+
+## 7. Sound FX — biblioteca y SFX automático
+
+**Biblioteca.** Lee el pack del plugin (`packs/Sound Effects`) y las carpetas que usted añada. Categorías automáticas (Whoosh, Hit, Impact, Rise, Transition, Bass drop, Click, Glitch, Pop, Swoosh, UI, Cinematic) por el nombre del archivo y de la carpeta. ▶ reproduce, ★ marca favorito, + coloca en el cabezal. *Limpiar SFX* quita solo los sonidos que colocó el plugin.
+
+**SFX automático.**
+
+| Disparador | Sonido elegido |
+|---|---|
+| Cortes y transiciones | whoosh/swoosh empezando un poco antes del corte. |
+| Entrada de textos y títulos | click/pop — o hit/glitch/whoosh según el nombre de la plantilla. |
+| Palabras fuertes | hit/impact en números y palabras de énfasis. |
+
+Haga clic en **Preview** para ver la lista tiempo → sonido y luego en **Generar SFX**. Los sonidos van a la pista **SFX**.
+
+---
+
+## 8. Transcripción
+
+El plugin usa la transcripción del propio Premiere — gratuita, en su computadora, sin clave de API.
+
+1. **Abra el panel Texto** — Ventana › Texto, pestaña Transcripción.
+2. **Haga clic en Transcribir secuencia.**
+3. **Cree los subtítulos y exporte el SRT** — pestaña Subtítulos, menú ••• › Exportar a archivo SRT.
+4. **Importe el SRT aquí** — pestaña Transcripción o botón Importar SRT del pie.
+
+> **Consejo:** importe el SRT de la secuencia original, antes de eliminar silencios. El plugin reajusta los tiempos solo.
+
+---
+
+## 9. Subtítulos — 4 pasos
+
+**1. Archivo** — arrastre o elija un `.srt`, `.vtt` o `.csv`.
+
+**2. Texto**
+
+| Opción | Qué hace |
+|---|---|
+| Mantener / Reorganizar | Usa los bloques del archivo o rehace la división. |
+| Caracteres por subtítulo | Límite por línea (también respeta el ancho real de la plantilla). |
+| Líneas por subtítulo | 1 a 6, cada una en un campo de texto de la plantilla. |
+| Palabra por palabra | Una palabra por subtítulo (estilo TikTok/Reels). |
+| Quitar puntuación, MAYÚSCULAS | Ajustes de texto. |
+
+Ninguna línea se sale de la pantalla: el límite se calcula con el ancho de la composición del MOGRT y el ancho real de las letras.
+
+---
+
+## 10. Subtítulos — estilo, ubicación y Re-transcribir
+
+**3. Estilo:** Biblioteca de MOGRT (filtros por carpeta y proporción 16:9 / 9:16 / 1:1) con los controles de la plantilla; selector de fuente; *Desde la línea de tiempo* (tomar el estilo de un MOGRT ya estilizado); *Subtítulo nativo* de Premiere.
+
+**4. Ubicación:** pista nueva o existente, preguntar antes de sobrescribir, encajar en el cuadro.
+
+Haga clic en **Añadir N subtítulos**. *Actualizar estilo en la pista* reaplica el estilo manteniendo el texto.
+
+**Re-transcribir** cambia los subtítulos de la línea de tiempo por la plantilla elegida ahora — mismos tiempos, misma pista.
+
+---
+
+## 11. Títulos animados
+
+Encuentra las frases de mayor impacto y crea títulos en MAYÚSCULAS. Cantidad: Pocos (≈ 1 cada 30 s), Medio (15 s) o Muchos (8 s). *Preview* lista los títulos antes de crearlos.
+
+---
+
+## 12. Audio — Auto Ducking y Normalizar
+
+Solo keyframes y ganancia de clips; sus archivos no se modifican.
+
+- **Auto Ducking:** pistas de voz y música (automáticas o a mano), cuánto bajar (-6 a -18 dB; -12 dB sirve para casi todo), ataque y retorno.
+- **Normalizar:** nivel objetivo de la voz (-18 dB es un buen estándar); el pico queda siempre por debajo de -1 dB.
+
+---
+
+## 13. Presets y transiciones
+
+Biblioteca de packs de efectos con vista previa en video y sonido. Pegue el pack entero en `packs/Presets/` y aparece solo. Doble clic aplica en el cabezal, en pistas libres y ajustado al tamaño de la secuencia; clic derecho ofrece más opciones.
+
+> **Atención:** usa copiar/pegar de Premiere. No toque teclado ni mouse durante ~2 s. En macOS, permita Premiere en Ajustes del Sistema › Privacidad y seguridad › Accesibilidad.
+
+**Movimientos rápidos** (zoom, punch, shake, pan, rotación, speed ramp, motion blur…) con intensidad 1 a 10, y **Clonar estilo** entre clips.
+
+---
+
+## 14. Animación de texto
+
+Cambia títulos y textos de la línea de tiempo por versiones animadas (Decode, Fade, Position, Scale, Skew, Tracking…). Seleccione los textos, pase el mouse sobre las tarjetas y haga doble clic. Opciones: mantener estilo del texto, reemplazar el original, insertar en el cabezal. Plantillas en `packs/Text Animation/`.
+
+---
+
+## 15. Motion Presets
+
+Animaciones de entrada y salida en los clips seleccionados (2D/3D Rotation, Blur, Flicker, Glitch, Position, Scale, Shake…). Elija Entrada, Salida o Entrada + Salida y haga doble clic en el preset. Se leen de `packs/Motion Presets/` (sufijos `_IN` / `_OUT`).
+
+---
+
+## 16. Configuración
+
+Idioma y tema · copia de seguridad automática · preview antes de aplicar · confirmar cambios · usar la carpeta packs · carpetas extra de SFX/MOGRT · nombre de la pista de SFX · ruta de ffmpeg · **Proyecto de código abierto** (página del proyecto y reportar un problema) · **Soporte** (genera un informe de errores .txt) · restaurar configuración.
+
+Los datos del plugin están en `%APPDATA%\OpenEditFX` (Windows) o `~/Library/Application Support/OpenEditFX` (macOS).
+
+---
+
+## 17. Deshacer, seguridad y dudas comunes
+
+Nada es definitivo y ningún medio original se modifica. Cada acción muestra la barra Deshacer (5 últimas por área). Las acciones que solo añaden clips se deshacen quitando esos clips; las que cortan restauran la copia anterior, y la versión editada queda en el bin **OpenEdit FX Backups**. También todo queda en el historial de Premiere (Ctrl+Z / Cmd+Z).
+
+| Situación | Qué hacer |
+|---|---|
+| No se crean subtítulos en Auto Edit | Elija una plantilla en Subtítulos › 3. Estilo. |
+| Plantilla 9:16 en secuencia 16:9 | Elija una plantilla con la misma proporción. |
+| Fuente de la plantilla no instalada | Instálela o elija otra en el paso 3. |
+| El preset cayó en el lugar equivocado | El plugin deshace y reintenta. Si se interrumpe, use Desbloquear pistas. |
+| Cambio de escena no funciona | Instale ffmpeg o indique la ruta en Configuración. |
+| El panel no aparece / queda en blanco | Vea **COMO INSTALAR.html** › Problemas comunes. |
+
+---
+
+*OpenEdit FX es software libre bajo la licencia MIT. Contribuciones, traducciones e informes de errores son bienvenidos.*
