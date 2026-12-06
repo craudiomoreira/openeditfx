@@ -1,6 +1,5 @@
 /*
- * CSInterface mínimo (subconjunto da biblioteca oficial da Adobe usado pelo OpenEdit FX).
- * Se preferir, substitua pelo CSInterface.js oficial (github.com/Adobe-CEP/CEP-Resources) — a API é compatível.
+ * CSInterface mínimo do OpenEdit FX: só as chamadas da API CEP que o painel usa.
  */
 (function (g) {
   var SystemPath = { USER_DATA: 'userData', COMMON_FILES: 'commonFiles', MY_DOCUMENTS: 'myDocuments', APPLICATION: 'application', EXTENSION: 'extension', HOST_APPLICATION: 'hostApplication' };

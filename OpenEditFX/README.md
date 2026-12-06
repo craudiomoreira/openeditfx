@@ -18,12 +18,10 @@ Painel para Premiere Pro (Windows e macOS) que faz **Auto Edit**: remove silênc
 6. [Configuração no macOS](#6-configuração-no-macos)
 7. [Pasta de SFX](#7-pasta-de-sfx)
 8. [Pasta de MOGRT](#8-pasta-de-mogrt) · [Pasta de Presets](#8b-pasta-de-presets) · [Animação de texto](#8c-animação-de-texto) · [Motion Presets](#8d-motion-presets)
-9. [Build e testes](#9-build-e-testes)
-10. [Empacotamento final (ZXP assinado)](#10-empacotamento-final-zxp-assinado)
-11. [Transcrição (nativa do Premiere + SRT)](#11-transcrição)
-12. [Como cada ferramenta funciona](#12-como-cada-ferramenta-funciona)
-13. [Limitações conhecidas](#13-limitações-conhecidas)
-14. [Estrutura de arquivos](#14-estrutura-de-arquivos)
+9. [Transcrição (nativa do Premiere + SRT)](#9-transcrição)
+10. [Como cada ferramenta funciona](#10-como-cada-ferramenta-funciona)
+11. [Limitações conhecidas](#11-limitações-conhecidas)
+12. [Estrutura de arquivos](#12-estrutura-de-arquivos)
 
 ---
 
@@ -51,13 +49,9 @@ Na raiz do pacote (uma pasta acima desta):
 
 O instalador espera o Premiere fechar, copia esta pasta para o diretório de extensões **do usuário** (sem administrador) e liga o `PlayerDebugMode` para CSXS 9–15. Não há serial nem ativação. Guia completo: `COMO INSTALAR.html` na raiz.
 
-### ZXP assinado
-
-Se você gerar um `.zxp` assinado (seção 10), ele pode ser instalado com o [ZXP Installer (aescripts)](https://aescripts.com/learn/zxp-installer/) sem precisar de `PlayerDebugMode`.
-
 ### Manual
 
-Copie esta pasta (sem `tests`, `tools`) para:
+Copie esta pasta para:
 
 | Sistema | Pasta |
 |---|---|
@@ -101,7 +95,7 @@ O arquivo `.debug` na raiz abre a porta **8098** para o DevTools do Chrome:
 
 Para depurar o ExtendScript direto, use o **ExtendScript Debugger** do VS Code apontando para o Premiere e rode `FE.call("seqInfo","{}")`.
 
-O `.debug` **não** vai para o pacote final (o `tools/build.js` remove).
+O `.debug` é só para desenvolvimento: o instalador não o copia.
 
 ---
 
@@ -263,45 +257,7 @@ packs/Motion Presets/
 
 ---
 
-## 9. Build e testes
-
-Requer Node 18+ no computador de desenvolvimento (o Premiere usa o Node embutido dele; não precisa instalar nada para o usuário final).
-
-```bash
-npm test            # motor Node (áudio, biblioteca, MOGRT, SRT, plano de SFX) + ExtendScript num Premiere simulado
-npm run test:ui     # interface completa num Chromium + Premiere simulado (precisa de playwright e ffmpeg)
-npm run build       # gera dist/OpenEditFX-1.0.0.zip
-```
-
-O que os testes cobrem:
-- **engine.test.js** — WAV 16/24/32-bit e float, AIFF, MP3 e M4A (duração), detecção de silêncio/pausas/voz, normalização, varredura incremental, classificação manual, favoritos, leitura de `.mogrt` com ZIP aninhado, transcrição a partir do SRT do Premiere, remapeamento da transcrição depois de cortar, blocos de legenda, títulos, SRT ida e volta, plano de SFX, mix por clipes e localização do preset WAV do Premiere.
-- **host-mock.test.js** — `removeRanges` mantendo vídeo e voz sincronizados (nos dois comportamentos possíveis do `move()`), trilhas travadas, música protegida, razor, pontos de edição, trilha de SFX, keyframes de ducking, ganho, transições, erros amigáveis e caminhos com acento.
-- **ui/harness.js** — abre o painel real, roda Silêncios, Cortes, Biblioteca, SFX automático, Transcrição, Legendas, Áudio, Presets, Animação de texto, Motion Presets, Favoritos, Busca, Auto Edit completo, os 3 idiomas, tema claro e painel estreito, falhando em qualquer erro de JavaScript.
-
----
-
-## 10. Empacotamento final (ZXP assinado)
-
-Para distribuir sem pedir PlayerDebugMode, assine o pacote (opcional — o instalador da raiz já resolve o PlayerDebugMode):
-
-1. Baixe o **ZXPSignCmd** em [Adobe-CEP/CEP-Resources › ZXPSignCMD](https://github.com/Adobe-CEP/CEP-Resources/tree/master/ZXPSignCMD).
-2. Crie um certificado (uma vez só):
-   ```bash
-   ZXPSignCmd -selfSignedCert BR SP "OpenEdit FX" "OpenEdit FX" SUA_SENHA cert.p12
-   ```
-3. Gere o ZXP:
-   ```bash
-   node tools/build.js --zxp /caminho/ZXPSignCmd --cert cert.p12 --pass SUA_SENHA
-   ```
-   Saída: `dist/OpenEditFX-1.0.0.zxp` (com carimbo de tempo).
-
-Antes de empacotar:
-- coloque os sons em `packs/Sound Effects` e os templates em `packs/Moght`;
-- atualize a versão em `package.json`, `CSXS/manifest.xml` e no cabeçalho do painel (`client/index.html`).
-
----
-
-## 11. Transcrição
+## 9. Transcrição
 
 O plugin **não** usa serviços externos nem chaves de API. A transcrição é a do próprio Premiere Pro (versão 23 ou mais nova), que roda no computador do usuário, sem custo:
 
@@ -315,7 +271,7 @@ Importe o SRT **da sequência original, antes de remover silêncios**: o Auto Ed
 
 ---
 
-## 12. Como cada ferramenta funciona
+## 10. Como cada ferramenta funciona
 
 **Análise de áudio.** O plugin renderiza o áudio da timeline com o preset WAV do próprio Premiere (`exportAsMediaDirect`, só a trilha escolhida — as outras ficam mudas durante o render e voltam ao estado anterior). Se o preset não for encontrado, monta o mix a partir dos arquivos de origem (WAV direto; outros formatos com ffmpeg). O envelope RMS é calculado em janelas de 10 ms, em blocos, sem travar o painel.
 
@@ -372,7 +328,7 @@ A referência padrão é o áudio externo mais longo (ou a fonte mais longa); d�
 
 ---
 
-## 13. Limitações conhecidas
+## 11. Limitações conhecidas
 
 São limites da API de scripting do Premiere, não do plugin:
 
@@ -387,7 +343,7 @@ São limites da API de scripting do Premiere, não do plugin:
 
 ---
 
-## 14. Estrutura de arquivos
+## 12. Estrutura de arquivos
 
 ```
 OpenEditFX/
@@ -408,8 +364,6 @@ OpenEditFX/
 ├─ locales/  pt-BR.json  en-US.json  es-ES.json
 ├─ data/presets/defaults.json configurações padrão
 ├─ packs/Moght  packs/Sound Effects  packs/Presets  packs/Text Animation  packs/Motion Presets   conteúdo (nomes antigos sfx/mogrt/presets/textanim/motion também valem)
-├─ tests/                     testes (não vão no pacote)
-└─ tools/build.js             gera ZIP / ZXP
 ```
 
 ### Adicionar um idioma
@@ -419,4 +373,4 @@ Copie `locales/en-US.json`, traduza os valores e registre o código em `client/j
 
 ## Licença
 
-Código sob licença MIT (arquivo `LICENSE` na raiz do pacote). O conteúdo de `packs/` pode ter licença própria dos autores originais.
+Código sob licença MIT (arquivo `LICENSE` na raiz do pacote). O plugin não inclui conteúdo de mídia: a pasta `packs/` vem vazia e cada usuário adiciona os próprios arquivos.

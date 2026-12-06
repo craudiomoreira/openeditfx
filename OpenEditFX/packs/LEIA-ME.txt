@@ -1,7 +1,7 @@
 OpenEdit FX — PASTA PACKS
 ==========================
 
-Cole aqui o conteúdo que acompanha o plugin. Cada pasta é lida sozinha quando o
+Cole aqui o seu conteúdo (templates, sons, presets). Cada pasta é lida sozinha quando o
 painel abre (só arquivos novos são indexados). Não precisa apontar nada.
 
 Moght/            Templates MOGRT (.mogrt) da aba Legendas (legendas animadas e títulos).
@@ -40,9 +40,6 @@ PACKS (ES): Moght = plantillas .mogrt, Sound Effects = SFX, Presets = packs de e
 Text Animation = animaciones de texto, Motion Presets = animaciones de entrada/salida.
 
 ---------------------------------------------------------------
-LICENÇA DO CONTEÚDO / CONTENT LICENSE / LICENCIA DEL CONTENIDO
-O código do OpenEdit FX é MIT. Os arquivos desta pasta (MOGRT, sons, presets,
-prévias) podem ter licença própria dos autores originais. Ao redistribuir,
-confirme que você tem esse direito. O plugin funciona com esta pasta vazia.
-The OpenEdit FX code is MIT. Media in this folder may carry its own license.
-El código de OpenEdit FX es MIT. Los medios de esta carpeta pueden tener su propia licencia.
+O plugin vem sem conteúdo de mídia e funciona com esta pasta vazia.
+The plugin ships without media content and works with this folder empty.
+El plugin viene sin contenido multimedia y funciona con esta carpeta vacía.

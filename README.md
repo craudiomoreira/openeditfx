@@ -75,9 +75,9 @@ defaults write com.adobe.CSXS.12 PlayerDebugMode 1
 
 Contribuições são bem-vindas — veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Sobre o conteúdo dos packs
+## Conteúdo (MOGRT, SFX, presets)
 
-O código está sob MIT. Os arquivos de mídia em `OpenEditFX/packs/` (templates MOGRT, efeitos sonoros, presets e prévias) podem ter licença própria dos autores originais. Antes de publicar o repositório, confirme que você tem direito de redistribuir cada pack — ou publique o código sem os packs e distribua o conteúdo à parte. O plugin funciona com a pasta `packs/` vazia: o usuário adiciona as próprias pastas em cada aba.
+O plugin não inclui conteúdo de mídia. A pasta `OpenEditFX/packs/` vem vazia: adicione seus próprios templates, sons e presets direto nela ou pelo botão **Adicionar pasta** de cada aba.
 
 ## Licença
 

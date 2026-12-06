@@ -22,6 +22,4 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 Note: this license covers the source code (CSXS/, client/, host/, node/,
-locales/, data/) and the documentation. Media content inside packs/
-(MOGRT templates, sound effects, presets, previews) may be subject to its
-own license from its original authors - see packs/LEIA-ME.txt.
+locales/, data/) and the documentation. No media content is included.
