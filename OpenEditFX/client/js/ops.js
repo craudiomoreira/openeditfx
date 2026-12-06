@@ -216,6 +216,19 @@ var Ops = (function () {
     };
   }
 
+  /* Template feito no After Effects sem o After Effects instalado: o Premiere abriria um aviso por clipe */
+  function aeGuard(p) {
+    if (Engine && Engine.mogrtNeedsAe && Engine.mogrtNeedsAe(p)) { var e = new Error('NEEDS_AE'); e.code = 'NEEDS_AE'; throw e; }
+  }
+
+  /* Nome e cargo (lower third) na agulha */
+  function createLowerThird(o) {
+    if (!o || !o.mogrt) { var e = new Error('NO_LT_MOGRT'); e.code = 'NO_LT_MOGRT'; return Promise.reject(e); }
+    if (!String(o.name || '').trim()) { var e2 = new Error('NO_LT_NAME'); e2.code = 'NO_LT_NAME'; return Promise.reject(e2); }
+    try { aeGuard(o.mogrt); } catch (eA) { return Promise.reject(eA); }
+    return Host.call('placeLowerThird', { mogrt: o.mogrt, dur: o.dur, name: o.name, role: o.role, nameField: o.nameField, roleField: o.roleField, fit: S.v.capFit || 'fit' });
+  }
+
   function createCaptions(blocks, ctl, opts) {
     opts = opts || {};
     ctl && ctl.msg(t('step.captions') + ' (' + blocks.length + ')');
@@ -236,6 +249,7 @@ var Ops = (function () {
     // proporção: template 9:16 numa sequência 16:9 corta o texto -> usa a versão certa do mesmo template
     var fit = templateFit(st.mogrt);
     var mogrt = resolveAspect(st);
+    try { aeGuard(mogrt); } catch (eA) { return Promise.reject(eA); }
     var CH = 20, placed = 0, track = opts.track != null ? opts.track : (S.v.capTrack != null ? S.v.capTrack : -1);
     var from = blocks[0].start, to = blocks[blocks.length - 1].end;
     var chain = Promise.resolve();
@@ -262,6 +276,7 @@ var Ops = (function () {
 
   function createTitles(transcript, ctl) {
     if (!S.v.titleMogrt) { var e = new Error('NO_TITLE_MOGRT'); e.code = 'NO_TITLE_MOGRT'; return Promise.reject(e); }
+    try { aeGuard(S.v.titleMogrt); } catch (eA) { return Promise.reject(eA); }
     var items = Engine.titles(transcript, S.v.titleDensity);
     ctl && ctl.msg(t('step.titles') + ' (' + items.length + ')');
     if (!items.length) return Promise.resolve({ placed: 0, items: [] });
@@ -305,7 +320,7 @@ var Ops = (function () {
     return Host.call('duck', { track: musicTrack, segments: voiceSegs, amountDb: S.v.duckAmount, attack: S.v.duckAttack, release: S.v.duckRelease });
   }
 
-  return { captionHighlight: captionHighlight, CAP_POS: CAP_POS, posAspectOf: posAspectOf, captionPosition: captionPosition, wavPreset: wavPreset, templateFit: templateFit, textWidth: textWidth, seq: seq, guess: guess, resolveTrack: resolveTrack, renderAudio: renderAudio, analyze: analyze, backupIfNeeded: backupIfNeeded, removeRanges: removeRanges, importSrt: importSrt, needTranscript: needTranscript, captionOpts: captionOpts, captionBlocks: captionBlocks, captionStyle: captionStyle, createCaptions: createCaptions, createTitles: createTitles, sfxEvents: sfxEvents, sfxPlan: sfxPlan, placeSfx: placeSfx, duck: duck, needEngine: needEngine };
+  return { captionHighlight: captionHighlight, CAP_POS: CAP_POS, posAspectOf: posAspectOf, captionPosition: captionPosition, wavPreset: wavPreset, templateFit: templateFit, textWidth: textWidth, seq: seq, guess: guess, resolveTrack: resolveTrack, renderAudio: renderAudio, analyze: analyze, backupIfNeeded: backupIfNeeded, removeRanges: removeRanges, importSrt: importSrt, needTranscript: needTranscript, captionOpts: captionOpts, captionBlocks: captionBlocks, captionStyle: captionStyle, createCaptions: createCaptions, createTitles: createTitles, createLowerThird: createLowerThird, aeGuard: aeGuard, sfxEvents: sfxEvents, sfxPlan: sfxPlan, placeSfx: placeSfx, duck: duck, needEngine: needEngine };
 })();
 
 /* Bibliotecas (SFX / MOGRT) em memória + varredura incremental */

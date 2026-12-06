@@ -57,6 +57,8 @@ Para desinstalar: **`DESINSTALAR - Windows.bat`** o **`DESINSTALAR - macOS.comma
 | Barra Deshacer | Aparece arriba de cada área tras una acción, con la hora y el botón Deshacer. Guarda las 5 últimas por área. |
 | Icono ? | Junto a cada opción: explica qué hace. |
 
+![Inicio: cada tarjeta es una herramienta. La ★ la guarda en Favoritos. Arriba, las pestañas; abajo, la secuencia abierta.](img/es/01-inicio.png)
+
 El panel cambia entre portugués, inglés y español con el botón superior; en Configuración hay temas Oscuro, Grafito y Claro. El diseño se adapta al ancho del panel.
 
 ---
@@ -64,6 +66,8 @@ El panel cambia entre portugués, inglés y español con el botón superior; en 
 ## 2. Auto Edit
 
 Hace toda la edición de una vez: sincroniza, corta, subtitula, añade títulos y zoom y mezcla el audio. Usted elige las etapas.
+
+![Auto Edit: active o desactive cada etapa y ejecute todo de una vez.](img/es/06-auto-edit.png)
 
 1. **Arme la secuencia** con el video y la voz (y, si tiene, cámaras extra, grabador y música).
 2. **Importe el SRT** de la transcripción de Premiere — necesario para muletillas, subtítulos y títulos.
@@ -134,6 +138,8 @@ Después, para editar en multicámara: seleccione los clips › Clip › Anidar 
 2. **Haga clic en Analizar** — la forma de onda muestra los silencios en rojo.
 3. **Haga clic en Eliminar** y confirme.
 
+![Eliminar silencios: elija la pista de voz, analice y revise antes de aplicar.](img/es/08-silencios.png)
+
 | Opción | Qué hace |
 |---|---|
 | Pista analizada | Automático (voz) elige la pista del habla. |
@@ -178,6 +184,8 @@ Haga clic en **Preview** para ver la lista tiempo → sonido y luego en **Genera
 
 El plugin usa la transcripción del propio Premiere — gratuita, en su computadora, sin clave de API.
 
+![Transcripción: los pasos de Premiere aparecen en el panel. Las palabras destacadas son las “fuertes”, usadas en títulos y SFX.](img/es/07-transcricao.png)
+
 1. **Abra el panel Texto** — Ventana › Texto, pestaña Transcripción.
 2. **Haga clic en Transcribir secuencia.**
 3. **Cree los subtítulos y exporte el SRT** — pestaña Subtítulos, menú ••• › Exportar a archivo SRT.
@@ -190,6 +198,8 @@ El plugin usa la transcripción del propio Premiere — gratuita, en su computad
 ## 9. Subtítulos — 4 pasos
 
 **1. Archivo** — arrastre o elija un `.srt`, `.vtt` o `.csv`.
+
+![Pestaña Subtítulos: cada paso es una sección que se abre y se cierra.](img/es/02-legendas-arquivo.png)
 
 **2. Texto**
 
@@ -208,6 +218,8 @@ Ninguna línea se sale de la pantalla: el límite se calcula con el ancho de la 
 ## 10. Subtítulos — estilo, ubicación y Re-transcribir
 
 **3. Estilo:** Biblioteca de MOGRT (filtros por carpeta y proporción 16:9 / 9:16 / 1:1) con los controles de la plantilla; selector de fuente; *Desde la línea de tiempo* (tomar el estilo de un MOGRT ya estilizado); *Subtítulo nativo* de Premiere.
+
+![Paso 3. Estilo: la biblioteca de plantillas. La etiqueta AE marca las hechas en After Effects; los filtros separan las que funcionan sin él.](img/es/03-legendas-estilo.png)
 
 **4. Ubicación:** pista nueva o existente, preguntar antes de sobrescribir, encajar en el cuadro.
 
@@ -239,11 +251,26 @@ Una prueba de principio a fin con **una sola plantilla**, para entender el camin
 
 > **¿"Este archivo SRT está vacío o mal formado"?** Soltó un `.mogrt` (el aspecto) en el campo 1. El campo 1 solo acepta texto: `.srt`, `.vtt` o `.csv`.
 
+### ¿Qué plantilla funciona? (etiqueta AE)
+
+Algunas plantillas `.mogrt` se hacen en **Premiere** y otras en **After Effects**. El plugin lo detecta y lo muestra en la biblioteca:
+
+| Lo que ve | Qué significa |
+|---|---|
+| **Sin etiqueta** | Hecha en Premiere. Siempre funciona. |
+| Etiqueta **AE** morada | Hecha en After Effects y After Effects está instalado: funciona. |
+| Etiqueta **AE** roja | Hecha en After Effects, pero **no** está instalado: Premiere mostrará un error. |
+| Filtros **Todas / Funciona sin After Effects / Necesita After Effects** | Aparecen encima de la búsqueda cuando hay plantillas de After Effects. |
+
+> **Seguridad:** con una plantilla de etiqueta roja el plugin no empieza; avisa antes, en lugar de dejar que Premiere abra un error por subtítulo.
+
 ---
 
 ## 11. Títulos animados
 
 Encuentra las frases de mayor impacto y crea títulos en MAYÚSCULAS. Cantidad: Pocos (≈ 1 cada 30 s), Medio (15 s) o Muchos (8 s). *Preview* lista los títulos antes de crearlos.
+
+![Títulos animados está al final de la pestaña Subtítulos.](img/es/05-titulos-animados.png)
 
 ---
 
@@ -281,6 +308,8 @@ Animaciones de entrada y salida en los clips seleccionados (2D/3D Rotation, Blur
 ## 16. Configuración
 
 Idioma y tema · copia de seguridad automática · preview antes de aplicar · confirmar cambios · usar la carpeta packs · carpetas extra de SFX/MOGRT · nombre de la pista de SFX · ruta de ffmpeg · **Proyecto de código abierto** (página del proyecto y reportar un problema) · **Soporte** (genera un informe de errores .txt) · restaurar configuración.
+
+![Configuración: idioma, tema, carpetas de plantillas y sonidos, enlaces del proyecto.](img/es/09-configuracoes.png)
 
 Los datos del plugin están en `%APPDATA%\OpenEditFX` (Windows) o `~/Library/Application Support/OpenEditFX` (macOS).
 
@@ -333,17 +362,30 @@ Nada es definitivo y ningún medio original se modifica. Cada acción muestra la
 
 Sin After Effects, Premiere muestra **“Error al importar la plantilla de animación… instale After Effects”**. Instale After Effects o use plantillas hechas en Premiere (busque **“Premiere Pro”** y **“No plugins required”**).
 
+> **Versión correcta:** After Effects debe ser del **mismo año** que Premiere (Premiere 2026 → After Effects 2026, Premiere 2027 → After Effects 2027).
+
 > **¿El aviso no se cierra?** Suelen ser varios avisos seguidos: Premiere coloca un subtítulo a la vez y cada intento lo abre de nuevo. Pulse **Enter** varias veces. Si no termina, cierre Premiere desde el **Administrador de tareas** (Ctrl+Shift+Esc). Lo no guardado se pierde, pero Premiere guarda copias en la carpeta **Adobe Premiere Pro Auto-Save**, en Documentos.
 
 ### Nombre y cargo de quien habla (lower third)
 
-1. Lleve el cabezal al **inicio del habla** de la persona.
-2. Abra **Ventana › Gráficos esenciales**, pestaña **Examinar**, y busque **lower third** (o use una plantilla de su pack).
-3. Arrástrela a una pista **encima del video** (V2 o V3).
-4. Seleccione el clip y, en la pestaña **Editar**, escriba el **nombre** y el **cargo**.
-5. Déjelo **de 4 a 6 segundos**.
+La franja con el nombre y el cargo de quien habla, en la parte de abajo, se llama **lower third**. OpenEdit FX tiene una herramienta para eso: **pestaña Subtítulos › Nombre y cargo (lower third)**, al final.
 
-> **Subtítulos** = todo lo hablado. **Títulos animados** = solo frases destacadas. **Lower third** = quién habla.
+![Nombre y cargo: elija la plantilla, escriba nombre y cargo y haga clic en Insertar en el cabezal.](img/es/04-nome-e-cargo.png)
+
+**Antes de empezar:** necesita una plantilla de franja (`.mogrt`) en la biblioteca. Añada su carpeta en el paso **3. Estilo** (botón **+**).
+
+1. **Plantilla de la franja:** elija una. Las que empiezan con **★** parecen franjas de nombre. **[AE]** = hecha en After Effects.
+2. **Campo del nombre** / **Campo del cargo:** el plugin elige los dos primeros campos de texto. Cámbielos si hace falta. Con un solo campo, elija “(ninguno)” en el cargo: van juntos en dos líneas.
+3. Escriba el **Nombre** y el **Cargo o descripción**.
+4. **Tiempo en pantalla:** de 4 a 6 segundos es lo habitual.
+5. En la línea de tiempo, lleve el **cabezal** al momento en que la persona **empieza a hablar**.
+6. Haga clic en **Insertar en el cabezal**. La franja va a la primera pista de video libre **encima** del video (V2, V3…).
+
+**Personas guardadas:** **Guardar persona** la añade a la lista; un clic rellena los campos la próxima vez. **×** la quita.
+
+> **¿Se equivocó?** Use Deshacer del panel o Ctrl+Z. Para cambiar el texto después, seleccione el clip y use el panel **Gráficos esenciales**.
+
+**Sin el plugin:** **Ventana › Gráficos esenciales**, pestaña **Examinar**, busque “lower third”, arrástrela encima del video y escriba en la pestaña **Editar**.
 
 ### Créditos al final
 

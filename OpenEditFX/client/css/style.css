@@ -523,6 +523,13 @@ textarea.input { height: auto; min-height: 60px; padding: 7px 9px; resize: verti
 .fp-styles .chip { height: 22px; font-size: 10.5px; }
 .mg-warn { position: absolute; right: 5px; bottom: 5px; width: 18px; height: 18px; border-radius: 50%; background: #e0a100; color: #1a1200; display: grid; place-items: center; z-index: 1; }
 .mg-warn svg { width: 11px; height: 11px; }
+.mg-ae { position: absolute; left: 5px; bottom: 22px; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: #3d2a6e; color: #d9c8ff; z-index: 1; letter-spacing: .03em; }
+.mg-ae.bad { background: #6e2a2a; color: #ffd0d0; }
+.lt-people { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.lt-people .chip { max-width: 100%; }
+.lt-people .chip small { opacity: .7; margin-left: 4px; }
+.lt-people .chip .x { margin-left: 6px; opacity: .6; }
+.lt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 /* ---------- sincronizar ---------- */
 .sy-list { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin-top: 8px; }

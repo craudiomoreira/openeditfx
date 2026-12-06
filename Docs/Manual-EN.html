@@ -9,6 +9,9 @@ th { background: #fff4dc; text-align: left; } th, td { border: 1px solid #ddd; p
 tr { page-break-inside: avoid; } td:first-child { font-weight: 600; width: 32%; }
 blockquote { margin: 10px 0; padding: 8px 12px; background: #fff8e8; border-left: 4px solid #FFAA00; border-radius: 0 6px 6px 0; }
 code { font-family: Consolas, Menlo, monospace; background: #f1f1f4; padding: 1px 5px; border-radius: 4px; font-size: 9.5pt; }
+figure { margin: 14px auto 18px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 340px; width: 100%; border: 1px solid #d6d6dc; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+figcaption { font-size: 9.5pt; color: #555; margin: 6px auto 0; max-width: 520px; font-style: italic; }
 hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 </style></head><body>
 <h1>OpenEdit FX — User Guide</h1>
@@ -27,11 +30,13 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>1. Getting to know the panel</h2>
 <table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody><tr><td>Header</td><td>Name and version, tool search (type “whoosh”, “caption”, “zoom”…), PT / EN / ES language button, link to the project page and Settings (gear).</td></tr><tr><td>Tabs</td><td>All, Favorites, Auto Edit, Silences, Cuts, Sound FX, Captions, Transcript, Audio, Sync, Motion Presets, Text animation, Presets and transitions, Settings. Hover to see the name.</td></tr><tr><td>Footer</td><td>Shortcuts to Transcribe, Import SRT and Captions; on the right, the active sequence (resolution, fps, duration) and the tracks the plugin will use.</td></tr><tr><td>Undo bar</td><td>Appears at the top of each area after an action, with the time and an Undo button. Keeps the last 5 actions per area.</td></tr><tr><td>? icon</td><td>Next to each option: explains what it does.</td></tr></tbody></table>
+<figure><img src="img/en/01-inicio.png" alt="Home: each card is a tool. The ★ adds it to Favorites. Tabs on top; the footer shows the open sequence."><figcaption>Home: each card is a tool. The ★ adds it to Favorites. Tabs on top; the footer shows the open sequence.</figcaption></figure>
 <p><b>All and Favorites.</b> The All tab shows each tool on a card with a one-line description. The ★ star sends a tool to Favorites.</p>
 <p><b>Language, theme and size.</b> Switch between Portuguese, English and Spanish with the header button. Settings offers Dark, Graphite and Light themes. The layout adapts to the panel width.</p>
 <hr>
 <h2>2. Auto Edit</h2>
 <p>Does the whole edit at once: syncs, cuts, captions, adds titles and zoom, and mixes the audio. You choose the steps.</p>
+<figure><img src="img/en/06-auto-edit.png" alt="Auto Edit: turn each step on or off and run everything at once."><figcaption>Auto Edit: turn each step on or off and run everything at once.</figcaption></figure>
 <ol start="1"><li><b>Build the sequence</b> with the video and voice (plus extra cameras, recorder and music if you have them).</li><li><b>Import the SRT</b> from Premiere's transcript (see Transcript) — needed for filler words, captions and titles.</li><li><b>Turn on the steps</b> you want; steps with settings open a box below.</li><li><b>Choose the caption template</b> in <i>3. Style</i> (same as the Captions tab) and the text language.</li><li><b>Click Run Auto Edit</b> and confirm. The progress timeline shows each step; a summary appears at the end.</li></ol>
 <table><thead><tr><th>Step</th><th>What it does</th></tr></thead><tbody><tr><td>1. Sync cameras and audio</td><td>Runs first, as a separate phase — same as the Sync tab.</td></tr><tr><td>2. Remove silences</td><td>Removes long pauses on every unlocked track, keeping everything in sync.</td></tr><tr><td>3. Cut filler words</td><td>“uh”, “um”, “like”, “you know” and repeated words (“I I”). Done in the same cut as silences.</td></tr><tr><td>4. Detect cuts</td><td>Splits clips at speech pauses.</td></tr><tr><td>5. Automatic multicam cut</td><td>Switches camera according to who is speaking (off by default).</td></tr><tr><td>6. Auto Zoom</td><td>Zooms on some takes: fast, medium or smooth.</td></tr><tr><td>7. Create captions</td><td>MOGRT captions with the Captions tab template and style.</td></tr><tr><td>8. Animated titles</td><td>High-impact phrases in UPPERCASE with the title template.</td></tr><tr><td>9. Auto Ducking</td><td>Lowers the music under speech.</td></tr><tr><td>10. Normalize audio</td><td>Keeps speech at a constant level (off by default).</td></tr></tbody></table>
 <blockquote><b>Tip:</b> before touching the timeline the plugin asks for confirmation and copies the sequence to the <b>OpenEdit FX Backups</b> bin. Undo reverts everything at once. If a finishing step fails (e.g. no caption template) it turns red and Auto Edit continues; the summary lists the warnings.</blockquote>
@@ -57,6 +62,7 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>5. Remove silences</h2>
 <ol start="1"><li><b>Choose the range</b> (whole sequence or between In and Out) and the analyzed track.</li><li><b>Click Analyze</b> — the waveform shows silences in red. Changing settings recalculates instantly.</li><li><b>Click Remove</b> and confirm.</li></ol>
+<figure><img src="img/en/08-silencios.png" alt="Remove silences: pick the voice track, analyze and review before applying."><figcaption>Remove silences: pick the voice track, analyze and review before applying.</figcaption></figure>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Analyzed track</td><td>Automatic (voice) picks the speech track. With background music, analyze only the voice track.</td></tr><tr><td>Don't cut the music</td><td>The music track stays whole. Locked tracks are preserved too.</td></tr><tr><td>Auto backup</td><td>Duplicates the sequence before any change.</td></tr><tr><td>Sensitivity</td><td>1 to 10. Higher finds softer pauses.</td></tr><tr><td>Minimum silence</td><td>Shorter pauses are kept.</td></tr><tr><td>Volume threshold</td><td>Automatic (between noise and speech) or manual in dB.</td></tr><tr><td>Safety margins</td><td>Milliseconds kept before and after speech. Raise it if words get clipped.</td></tr></tbody></table>
 <p><b>How it works:</b> video, voice, titles and SFX move together — the plugin razors the edges, deletes the silent pieces and pulls each clip left by the sum of the previous gaps.</p>
 <hr>
@@ -75,12 +81,14 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>8. Transcript</h2>
 <p>The plugin uses Premiere's own transcript — free, on your computer, no API key.</p>
+<figure><img src="img/en/07-transcricao.png" alt="Transcript: the Premiere steps are shown right in the panel. Highlighted words are the “strong” ones used for titles and SFX."><figcaption>Transcript: the Premiere steps are shown right in the panel. Highlighted words are the “strong” ones used for titles and SFX.</figcaption></figure>
 <ol start="1"><li><b>Open the Text panel</b> — Window › Text, Transcript tab.</li><li><b>Click Transcribe sequence</b> — pick the language and the voice track.</li><li><b>Create captions and export the SRT</b> — Captions tab, ••• menu › Export to SRT file.</li><li><b>Import the SRT here</b> — Transcript tab or the Import SRT footer button.</li></ol>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Text language</td><td>Portuguese, English or Spanish: defines strong words and the filler-word list.</td></tr><tr><td>Copy text</td><td>Copies the full transcript.</td></tr><tr><td>Create captions</td><td>Jumps to the Captions tab.</td></tr></tbody></table>
 <blockquote><b>Tip:</b> import the SRT of the original sequence, before removing silences. After the cuts, the plugin remaps the times by itself.</blockquote>
 <hr>
 <h2>9. Captions — 4 steps</h2>
 <p><b>1. File</b> — drag or choose an <code>.srt</code>, <code>.vtt</code> or <code>.csv</code>.</p>
+<figure><img src="img/en/02-legendas-arquivo.png" alt="Captions tab: each step is a section that opens and closes; the summary on the right shows what is set."><figcaption>Captions tab: each step is a section that opens and closes; the summary on the right shows what is set.</figcaption></figure>
 <p><b>2. Text</b></p>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Keep as is / Rearrange</td><td>Uses the file's blocks or re-splits them.</td></tr><tr><td>Characters per caption</td><td>Letters per line (the real template width is also respected).</td></tr><tr><td>Lines per caption</td><td>1 to 6, each in a template text field.</td></tr><tr><td>Max duration / Split pause</td><td>Breaks long blocks and splits at pauses.</td></tr><tr><td>Word by word</td><td>One word per caption, at speech rhythm (TikTok/Reels style).</td></tr><tr><td>Remove punctuation / breaks, UPPERCASE</td><td>Text adjustments.</td></tr></tbody></table>
 <p>Click a line's text to fix it; use “ / ” to break the line. Click the time to jump there.</p>
@@ -88,6 +96,7 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>10. Captions — style, placement and Re-transcribe</h2>
 <p><b>3. Style</b></p>
+<figure><img src="img/en/03-legendas-estilo.png" alt="Step 3. Style: the template library. The AE tag marks templates made in After Effects; the filters above separate the ones that work without it."><figcaption>Step 3. Style: the template library. The AE tag marks templates made in After Effects; the filters above separate the ones that work without it.</figcaption></figure>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Library</td><td>Choose the MOGRT (folder and 16:9 / 9:16 / 1:1 filters, search, − / + preview size). The panel shows the template's own controls.</td></tr><tr><td>Line 1, 2…</td><td>Links each caption line to a template text field.</td></tr><tr><td>Font</td><td>Lists installed fonts. Changes only the font. Warns when the template font is missing.</td></tr><tr><td>From timeline</td><td>Style a MOGRT in Essential Graphics, select it and click Grab style.</td></tr><tr><td>Native captions</td><td>Creates a Premiere caption track.</td></tr></tbody></table>
 <p><b>4. Placement</b></p>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Video track</td><td>New or existing track.</td></tr><tr><td>Ask before overwriting</td><td>Warns if the track already has clips.</td></tr><tr><td>Fit to frame</td><td>Fit, fill width or original size — adapts 4K, vertical or square templates.</td></tr></tbody></table>
@@ -102,9 +111,14 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <ol start="1"><li><b>1. Captions file:</b> drop <code>my-video.srt</code>. The list of lines appears.</li><li><b>3. Style:</b> click the <b>+</b> button (Add folder), next to the search box, and pick <code>D:\Captions test</code>. Only your template shows up: click it.</li><li><b>4. Placement:</b> leave <b>New track</b>.</li><li>Click <b>Add N captions</b>. The captions land on the timeline, already animated.</li></ol>
 <blockquote><b>Don't like it?</b> Use the panel's Undo. To try another look, put another <code>.mogrt</code> in the folder, pick it in step 3 and click <b>Re-transcribe</b>: text and timing stay, only the look changes.</blockquote>
 <blockquote><b>"This SRT file is empty or malformed"?</b> You dropped a <code>.mogrt</code> (the look) into field 1. Field 1 only takes text: <code>.srt</code>, <code>.vtt</code> or <code>.csv</code>.</blockquote>
+<h3>Which template works? (AE tag)</h3>
+<p>Some <code>.mogrt</code> templates are made in <b>Premiere</b>, others in <b>After Effects</b>. The plugin detects it and shows it in the library:</p>
+<table><thead><tr><th>What you see</th><th>Meaning</th></tr></thead><tbody><tr><td><b>No tag</b></td><td>Made in Premiere. Always works.</td></tr><tr><td>Purple <b>AE</b> tag</td><td>Made in After Effects, and After Effects is installed: works.</td></tr><tr><td>Red <b>AE</b> tag</td><td>Made in After Effects, but it is <b>not</b> installed: Premiere will show an error. Pick another or install After Effects.</td></tr><tr><td><b>All / Works without After Effects / Needs After Effects</b> filters</td><td>Shown above the search when there are After Effects templates.</td></tr></tbody></table>
+<blockquote><b>Safety:</b> with a red-tagged template the plugin won't start; it warns you first instead of letting Premiere open one error per caption.</blockquote>
 <hr>
 <h2>11. Animated titles</h2>
 <p>Finds the most impactful phrases and creates UPPERCASE titles with the chosen template (end of the Captions tab; Auto Edit step 8).</p>
+<figure><img src="img/en/05-titulos-animados.png" alt="Animated titles is at the end of the Captions tab."><figcaption>Animated titles is at the end of the Captions tab.</figcaption></figure>
 <table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td>Title template</td><td>The MOGRT used for titles.</td></tr><tr><td>Number of titles</td><td>Few (≈ 1 every 30 s), Medium (15 s) or Many (8 s).</td></tr><tr><td>Preview</td><td>Lists titles with times before creating.</td></tr><tr><td>Create titles</td><td>Places titles on a free track.</td></tr></tbody></table>
 <hr>
 <h2>12. Audio — Auto Ducking and Normalize</h2>
@@ -129,6 +143,7 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>16. Settings</h2>
 <table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Language / Theme</td><td>Português, English, Español; Dark, Graphite or Light.</td></tr><tr><td>Auto backup</td><td>Duplicates the sequence before any change.</td></tr><tr><td>Preview before applying</td><td>Shows the SFX list before placing.</td></tr><tr><td>Confirm changes</td><td>Asks before modifying the timeline.</td></tr><tr><td>Use the plugin packs folder</td><td>Toggles the bundled content.</td></tr><tr><td>Extra SFX / MOGRT folders</td><td>Your folders, on any drive.</td></tr><tr><td>SFX track name</td><td>Created at the end if missing.</td></tr><tr><td>ffmpeg path</td><td>Auto-detected; only needed for scene change and video-only camera audio.</td></tr><tr><td>Open-source project</td><td><i>Project page</i> and <i>Report a bug</i> open the repository.</td></tr><tr><td>Support</td><td>Creates an error report (.txt) to attach to bug reports.</td></tr><tr><td>Reset settings</td><td>Back to defaults (library and favorites stay).</td></tr></tbody></table>
+<figure><img src="img/en/09-configuracoes.png" alt="Settings: language, theme, template and sound folders, project links."><figcaption>Settings: language, theme, template and sound folders, project links.</figcaption></figure>
 <p>Plugin data lives in <code>%APPDATA%\OpenEditFX</code> (Windows) or <code>~/Library/Application Support/OpenEditFX</code> (macOS).</p>
 <hr>
 <h2>17. Undo, safety and FAQ</h2>
@@ -141,10 +156,16 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <p><b>No.</b> OpenEdit FX runs only inside <b>Premiere Pro</b>. It does use <code>.mogrt</code> templates made in After Effects, with one condition:</p>
 <table><thead><tr><th>Template type</th><th>Works in Premiere?</th></tr></thead><tbody><tr><td>Made in <b>Premiere</b></td><td>Yes, nothing extra.</td></tr><tr><td>Made in <b>After Effects</b></td><td>Only with <b>After Effects installed</b> on the same computer (no need to open it). Premiere uses it behind the scenes to render the animation.</td></tr></tbody></table>
 <p>Without After Effects, Premiere shows <b>“Error importing the Motion Graphics template… install After Effects”</b>. This happens with any such template, with or without the plugin. Either install After Effects or use templates made in Premiere (look for <b>“Premiere Pro”</b> and <b>“No plugins required”</b>).</p>
+<blockquote><b>Matching version:</b> After Effects must be the <b>same year</b> as Premiere (Premiere 2026 → After Effects 2026, Premiere 2027 → After Effects 2027).</blockquote>
 <blockquote><b>The error won't close?</b> It is usually many dialogs in a row: Premiere places one caption at a time and each attempt opens it again. Press <b>Enter</b> repeatedly. If it never ends, quit Premiere from <b>Task Manager</b> (Ctrl+Shift+Esc). Unsaved work is lost, but Premiere keeps copies in the <b>Adobe Premiere Pro Auto-Save</b> folder under Documents.</blockquote>
 <h3>Speaker name and title (lower third)</h3>
-<ol start="1"><li>Move the playhead to where the person <b>starts speaking</b>.</li><li>Open <b>Window › Essential Graphics</b>, <b>Browse</b> tab, and search <b>lower third</b> (or use a template from your pack).</li><li>Drag it to a track <b>above the video</b> (V2 or V3).</li><li>Select the clip and, in the <b>Edit</b> tab, type the <b>name</b> and <b>title</b>.</li><li>Keep it <b>4 to 6 seconds</b> on screen.</li></ol>
-<blockquote><b>Captions</b> = the full speech. <b>Animated titles</b> = highlight phrases only. <b>Lower third</b> = who is speaking.</blockquote>
+<p>The bar with the speaker’s name and title at the bottom of the screen is a <b>lower third</b>. OpenEdit FX has a tool for it: <b>Captions tab › Name and title (lower third)</b>, at the end of the tab.</p>
+<figure><img src="img/en/04-nome-e-cargo.png" alt="Name and title: pick the template, type name and title, click Insert at playhead."><figcaption>Name and title: pick the template, type name and title, click Insert at playhead.</figcaption></figure>
+<p><b>Before you start:</b> you need a lower third template (<code>.mogrt</code>) in the library. Add its folder in step <b>3. Style</b> (<b>+</b> button).</p>
+<ol start="1"><li><b>Lower third template:</b> pick one. Items starting with <b>★</b> look like name bars. <b>[AE]</b> = made in After Effects.</li><li><b>Name field</b> / <b>Title field:</b> the plugin picks the template’s first two text fields. Swap them if needed. With a single field, choose “(none)” for the title: both go together on two lines.</li><li>Type the <b>Name</b> and <b>Title or description</b>.</li><li><b>Time on screen:</b> 4 to 6 seconds is typical.</li><li>In Premiere’s timeline, move the <b>playhead</b> to where the person <b>starts speaking</b>.</li><li>Click <b>Insert at playhead</b>. The bar goes on the first free video track <b>above</b> the video (V2, V3…).</li></ol>
+<p><b>Saved people:</b> <b>Save person</b> adds them to the list; one click fills the fields next time. <b>×</b> removes them.</p>
+<blockquote><b>Mistake?</b> Use the panel’s Undo or Ctrl+Z. To edit the text later, select the clip and use Premiere’s <b>Essential Graphics</b> panel.</blockquote>
+<p><b>Without the plugin:</b> <b>Window › Essential Graphics</b>, <b>Browse</b> tab, search “lower third”, drag it above the video and type in the <b>Edit</b> tab.</p>
 <h3>End credits</h3>
 <ol start="1"><li>Go to the <b>end of the timeline</b>.</li><li>Use the <b>Type</b> tool (<b>T</b>), click the screen and type the credits, <b>one per line</b>.</li><li>In <b>Essential Graphics</b>, click an empty area of the layer list and check <b>Roll</b>.</li><li><b>Stretch the text clip</b> to make it roll slower.</li></ol>
 <hr>

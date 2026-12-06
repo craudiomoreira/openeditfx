@@ -443,3 +443,24 @@ FE.removeCaptionClips = function (a) {
   }
   return { removed: n };
 };
+
+/*
+ * Nome e cargo (lower third) na agulha da timeline.
+ * a: { mogrt, dur, name, role, nameField, roleField, fit }
+ * Usa a primeira trilha de video livre a partir da V2 (cria uma se precisar).
+ */
+FE.placeLowerThird = function (a) {
+  var s = FE.seq();
+  if (!s) throw FE.Err('NO_SEQUENCE');
+  var t0 = Number(s.getPlayerPosition().seconds);
+  var dur = Math.max(1, Number(a.dur) || 5);
+  var vIdx = FE.freeVideoTrack(1, t0, t0 + dur);
+  var name = String(a.name || ''), role = String(a.role || '');
+  var r = FE.placeCaptions({
+    mogrt: a.mogrt, track: vIdx, checkBusy: false, clearUnused: true, fit: a.fit || 'fit',
+    lineProps: [a.nameField || '', a.roleField || ''],
+    items: [{ start: t0, end: t0 + dur, text: name + (role ? ' - ' + role : ''), lines: role ? [name, role] : [name] }]
+  });
+  r.start = t0;
+  return r;
+};

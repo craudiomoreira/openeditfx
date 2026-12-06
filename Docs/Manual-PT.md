@@ -51,6 +51,8 @@ Para remover: **`DESINSTALAR - Windows.bat`** ou **`DESINSTALAR - macOS.command`
 
 Cabeçalho, abas, busca, rodapé e as funções que valem para todas as áreas.
 
+![Tela inicial: cada card é uma ferramenta. A estrela ★ guarda nos Favoritos. Em cima ficam as abas; embaixo, o rodapé com a sequência aberta.](img/pt/01-inicio.png)
+
 | Parte | Para que serve |
 |---|---|
 | Cabeçalho | Nome e versão, busca de ferramentas (digite “whoosh”, “legenda”, “zoom”…), botão de idioma PT / EN / ES, link para a página do projeto e Configurações (engrenagem). |
@@ -68,6 +70,8 @@ Cabeçalho, abas, busca, rodapé e as funções que valem para todas as áreas.
 ## 2. Auto Edit
 
 Faz a edição inteira de uma vez: sincroniza, corta, legenda, coloca títulos, zoom e mixa o áudio. Você escolhe as etapas.
+
+![Auto Edit: ligue ou desligue cada etapa e rode tudo de uma vez.](img/pt/06-auto-edit.png)
 
 **Como usar**
 
@@ -157,6 +161,8 @@ Alinha várias câmeras e áudios externos (gravador, lapela, celular) pela form
 
 Detecta as pausas pelo volume do áudio e remove os trechos, fechando os buracos em todas as trilhas destravadas.
 
+![Remover silêncios: escolha a trilha da voz, analise e confira antes de aplicar.](img/pt/08-silencios.png)
+
 1. **Escolha o trecho** (sequência inteira ou entre os pontos In e Out) e a trilha analisada.
 2. **Clique em Analisar** — a forma de onda mostra os silêncios em vermelho. Mexer nos ajustes recalcula na hora.
 3. **Clique em Remover** e confirme.
@@ -225,6 +231,8 @@ Clique em **Preview** para ver a lista tempo → som (▶ para ouvir, ✕ para t
 
 O plugin usa a transcrição do próprio Premiere — gratuita, no seu computador, sem chave de API.
 
+![Transcrição: o passo a passo do Premiere aparece no próprio painel. As palavras destacadas são as “fortes”, usadas em títulos e SFX.](img/pt/07-transcricao.png)
+
 1. **Abra o painel Texto** — menu Janela › Texto, aba Transcrição.
 2. **Clique em Transcrever sequência** — escolha o idioma e a trilha da voz.
 3. **Crie as legendas e exporte o SRT** — na aba Legendas, menu ••• › Exportar para arquivo SRT.
@@ -245,6 +253,8 @@ O plugin transforma o SRT em texto com o tempo de cada palavra e usa isso para l
 ## 9. Legendas — 4 passos
 
 Legendas animadas com MOGRT: importe o texto, ajuste, escolha o visual e coloque na timeline.
+
+![Aba Legendas: cada passo é uma faixa que abre e fecha. O resumo à direita mostra o que já foi escolhido.](img/pt/02-legendas-arquivo.png)
 
 **1. Arquivo** — arraste ou escolha um `.srt`, `.vtt` ou `.csv`. Se já importou a transcrição, ela aparece aqui.
 
@@ -269,6 +279,8 @@ Clique no texto da lista para corrigir; use “ / ” para quebrar a linha. Cliq
 
 **3. Estilo**
 
+![Passo 3. Estilo: a biblioteca de templates. O selo AE marca os templates feitos no After Effects; os filtros logo acima separam os que funcionam sem ele.](img/pt/03-legendas-estilo.png)
+
 | Opção | O que faz |
 |---|---|
 | Biblioteca | Escolha o MOGRT (filtros por pasta e proporção 16:9 / 9:16 / 1:1, busca, − / + para o tamanho das prévias). O painel mostra os controles do próprio template: cores, tamanhos, caixa, alinhamento e fonte. |
@@ -286,6 +298,19 @@ Clique no texto da lista para corrigir; use “ / ” para quebrar a linha. Cliq
 | Encaixar no quadro | Caber inteiro na tela, preencher a largura ou tamanho original — ajusta templates 4K, verticais ou quadrados à sua sequência. |
 
 Clique em **Adicionar N legendas**. Depois: *Atualizar estilo na trilha* reaplica o estilo atual mantendo o texto; *Copiar / Colar estilo* passa o visual de um MOGRT para os selecionados.
+
+### Qual template funciona? (selo AE)
+
+Alguns templates `.mogrt` são feitos no **Premiere** e outros no **After Effects** (outro programa da Adobe). O plugin descobre isso sozinho e mostra na biblioteca:
+
+| O que você vê | O que significa |
+|---|---|
+| Card **sem selo** | Feito no Premiere. Funciona sempre. |
+| Selo **AE** roxo | Feito no After Effects, e o After Effects está instalado: funciona. |
+| Selo **AE** vermelho | Feito no After Effects, mas ele **não** está instalado: o Premiere vai mostrar um erro. Escolha outro ou instale o After Effects. |
+| Filtros **Todos / Funciona sem After Effects / Precisa do After Effects** | Aparecem acima da busca quando há templates do After Effects. Clique em “Funciona sem After Effects” para ver só os que não dependem dele. |
+
+> **Segurança:** se você escolher um template com selo vermelho e clicar em Adicionar, o plugin **não** começa: ele avisa antes, em vez de deixar o Premiere abrir um aviso de erro para cada legenda.
 
 ### Re-transcrever legendas
 
@@ -326,6 +351,8 @@ Um teste do começo ao fim, com **um template só**, para entender o caminho. Pa
 ## 11. Títulos animados
 
 Encontra as frases de maior impacto da fala e cria títulos em MAIÚSCULAS com o template escolhido. Fica no fim da aba Legendas (e é a etapa 8 do Auto Edit). O plugin pontua as frases por números, palavras de ênfase (“nunca”, “grátis”, “horas”…) e palavras longas.
+
+![Títulos animados fica no fim da aba Legendas.](img/pt/05-titulos-animados.png)
 
 | Opção | O que faz |
 |---|---|
@@ -430,6 +457,8 @@ A camada de ajuste animada é colada acima de cada clipe — no início (Entrada
 | Suporte | Gera um relatório de erros (.txt) para anexar ao reportar um problema. |
 | Restaurar configurações | Volta tudo ao padrão (biblioteca e favoritos continuam). |
 
+![Configurações: idioma, tema, pastas de templates e sons, e os links do projeto.](img/pt/09-configuracoes.png)
+
 **Pastas de packs** — o plugin encontra sozinho o conteúdo dentro da pasta `packs` da extensão:
 
 | Pasta | Conteúdo |
@@ -517,21 +546,34 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 
 Sem o After Effects, o Premiere mostra o aviso **“Erro ao importar o modelo de animações… instale o After Effects”**. Isso acontece com qualquer template desse tipo, com ou sem o plugin.
 
+> **Versão certa:** o After Effects precisa ser do **mesmo ano** do Premiere. Premiere 2026 usa o After Effects 2026; Premiere 2027 usa o After Effects 2027. Se você tem outro ano, o aviso continua.
+
 **Duas saídas:** instale o After Effects pela Creative Cloud (se o seu plano inclui) **ou** use templates feitos no Premiere. Nos sites de templates, prefira os que dizem **“Premiere Pro”** e **“No plugins required”** e não citam “After Effects required”.
 
 > **O aviso não fecha?** Quase sempre são vários avisos seguidos: o Premiere tenta colocar uma legenda de cada vez e cada tentativa abre o aviso de novo. Aperte **Enter** (ou clique em OK) várias vezes até parar. Se não acabar, feche o Premiere pelo **Gerenciador de Tarefas** (Ctrl+Shift+Esc › Adobe Premiere Pro › Finalizar tarefa). O que não estava salvo se perde, mas o Premiere guarda cópias na pasta **Adobe Premiere Pro Auto-Save**, dentro de Documentos.
 
 ### Nome e cargo de quem fala (lower third)
 
-A tarja com nome e cargo na parte de baixo da tela se chama **lower third** (“terço inferior”). O OpenEdit FX não tem uma ferramenta própria para isso; o jeito mais simples é pelo próprio Premiere:
+A tarja com o nome e o cargo de quem fala, na parte de baixo da tela, se chama **lower third** (“terço inferior”). O OpenEdit FX tem uma ferramenta só para isso: **aba Legendas › Nome e cargo (lower third)**, no fim da aba.
 
-1. Leve a agulha da timeline até o **começo da fala** da pessoa.
-2. Abra **Janela › Gráficos essenciais**, aba **Procurar**, e busque **lower third** (ou use um template do seu pack, se tiver uma pasta “Lower Thirds”).
-3. Arraste o template para uma trilha **acima do vídeo** (V2 ou V3), no ponto da fala.
-4. Clique no clipe e, na aba **Editar** do painel Gráficos essenciais, digite o **nome** e o **cargo**.
-5. Deixe de **4 a 6 segundos** na tela. Para a próxima pessoa, copie o clipe (Ctrl+C / Ctrl+V) e troque o texto.
+![Nome e cargo: escolha o template, digite nome e cargo e clique em Inserir na agulha.](img/pt/04-nome-e-cargo.png)
 
-> **Diferença:** **Legendas** = a fala inteira, do começo ao fim. **Títulos animados** = só as frases de destaque. **Lower third** = quem está falando.
+**Antes de começar:** você precisa de um template de tarja (`.mogrt`) na biblioteca. Muitos packs trazem uma pasta “Lower Thirds”. Adicione a pasta no passo **3. Estilo** (botão **+**).
+
+**Passo a passo**
+
+1. **Template da tarja:** abra a lista e escolha. Os que têm **★** no começo parecem tarjas de nome (a pasta ou o nome têm “lower”, “third”, “tarja” ou “nome”). Os marcados **[AE]** foram feitos no After Effects.
+2. **Campo do nome** e **Campo do cargo:** o plugin já escolhe sozinho os dois primeiros campos de texto do template. Se o nome cair no lugar do cargo, troque aqui. Se o template tiver um campo só, escolha “(nenhum)” no cargo: nome e cargo vão juntos, em duas linhas.
+3. **Nome** e **Cargo ou descrição:** digite. Ex.: “Ana Souza” e “Diretora de Marketing”.
+4. **Tempo na tela:** quantos segundos a tarja fica visível. De 4 a 6 segundos é o normal.
+5. Na timeline do Premiere, **leve a agulha** (a linha azul vertical) até o momento em que a pessoa **começa a falar**.
+6. Clique em **Inserir na agulha**. A tarja entra na primeira trilha de vídeo livre **acima** do vídeo (V2, V3…), sem cobrir nada.
+
+**Pessoas salvas:** clique em **Salvar pessoa** e ela vai para a lista. Na próxima vez, um clique no nome preenche os campos. O **×** tira da lista. Assim, num vídeo com várias falas da mesma pessoa, é só mover a agulha, clicar no nome e em Inserir.
+
+> **Errou?** Use o botão Desfazer do painel, ou Ctrl+Z no Premiere. Para mudar o texto depois, clique na tarja na timeline e edite no painel **Gráficos essenciais** do Premiere.
+
+**Sem o plugin (pelo Premiere):** abra **Janela › Gráficos essenciais**, aba **Procurar**, busque “lower third”, arraste para uma trilha acima do vídeo e digite o texto na aba **Editar**.
 
 ### Créditos no final do vídeo
 

@@ -128,7 +128,27 @@ const E = {
   setDuration(p, d) { const f = this.db.data.sfx[p]; if (f && !f.duration) { f.duration = d; this.db.save(); } },
 
   /* ---------- MOGRT ---------- */
+  /* After Effects instalado? Templates feitos nele só abrem no Premiere com ele no computador */
+  aeInstalled() {
+    if (this._ae !== undefined) return this._ae;
+    let ok = false;
+    try {
+      if (process.platform === 'win32') {
+        const pf = path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Adobe');
+        ok = fs.readdirSync(pf).some(d => /^adobe after effects/i.test(d));
+      } else ok = fs.readdirSync('/Applications').some(d => /^adobe after effects/i.test(d));
+    } catch (e) {}
+    this._ae = ok; return ok;
+  },
+  isAeMogrt(f) { return !!f && (/aefx|after ?effects/i.test(f.author || '') || (!f.author && f.app === 'ae')); },
+  /* true quando o template precisa do After Effects e ele não está instalado */
+  mogrtNeedsAe(p) {
+    if (!p || this.aeInstalled()) return false;
+    const key = Object.keys(this.db.data.mogrt).find(k => path.resolve(k).toLowerCase() === path.resolve(p).toLowerCase());
+    return key ? this.isAeMogrt(this.db.data.mogrt[key]) : false;
+  },
   async scanMogrt(onProgress, signal) {
+    this._ae = undefined;   // reconfere a cada varredura (o usuário pode ter instalado o After Effects)
     const r = await scanner.scanMogrt(this.mogrtRoots(), this.db.data.mogrt, mogrt, path.join(this.cacheDir, 'mogrt'), { onProgress, signal });
     this.db.data.mogrt = r.files; this.db.data.scans.mogrt = Date.now(); this.db.save();
     return { total: r.total, added: r.added, removed: r.removed };
@@ -136,7 +156,7 @@ const E = {
   mogrtList() {
     const fav = this.db.data.favorites;
     const roots = this.mogrtRoots().map(r => path.resolve(r).toLowerCase());
-    return Object.values(this.db.data.mogrt).filter(f => roots.indexOf(path.resolve(f.root || '').toLowerCase()) >= 0).map(f => Object.assign({}, f, { favorite: !!fav['mogrt:' + f.path] }));
+    return Object.values(this.db.data.mogrt).filter(f => roots.indexOf(path.resolve(f.root || '').toLowerCase()) >= 0).map(f => Object.assign({}, f, { favorite: !!fav['mogrt:' + f.path], ae: this.isAeMogrt(f) }));
   },
   setMogrtCategory(p, cat) { const f = this.db.data.mogrt[p]; if (f) { f.category = cat; f.manual = true; this.db.save(); } return f; },
 

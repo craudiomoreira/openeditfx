@@ -43,6 +43,7 @@ var ICONS = {
   mogrt: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/><path d="m15 16 2-3 2 3"/>',
   transition: '<rect x="2" y="6" width="9" height="12" rx="1.5"/><rect x="13" y="6" width="9" height="12" rx="1.5"/><path d="M9 12h6"/>',
   title: '<path d="M5 6h14M12 6v13"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
   sync: '<path d="M3 8h11M3 8l3-3M3 8l3 3"/><path d="M21 16H10M21 16l-3-3M21 16l-3 3"/><path d="M17 5v6M7 13v6" stroke-dasharray="1.5 2"/>',
   bag: '<path d="M6 7h12l1 13H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',

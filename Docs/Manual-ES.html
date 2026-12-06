@@ -9,6 +9,9 @@ th { background: #fff4dc; text-align: left; } th, td { border: 1px solid #ddd; p
 tr { page-break-inside: avoid; } td:first-child { font-weight: 600; width: 32%; }
 blockquote { margin: 10px 0; padding: 8px 12px; background: #fff8e8; border-left: 4px solid #FFAA00; border-radius: 0 6px 6px 0; }
 code { font-family: Consolas, Menlo, monospace; background: #f1f1f4; padding: 1px 5px; border-radius: 4px; font-size: 9.5pt; }
+figure { margin: 14px auto 18px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 340px; width: 100%; border: 1px solid #d6d6dc; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+figcaption { font-size: 9.5pt; color: #555; margin: 6px auto 0; max-width: 520px; font-style: italic; }
 hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 </style></head><body>
 <h1>OpenEdit FX — Manual de uso</h1>
@@ -27,10 +30,12 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>1. Conociendo el panel</h2>
 <table><thead><tr><th>Parte</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Cabecera</td><td>Nombre y versión, búsqueda de herramientas (escriba “whoosh”, “subtítulo”, “zoom”…), botón de idioma PT / EN / ES, enlace a la página del proyecto y Configuración (engranaje).</td></tr><tr><td>Pestañas</td><td>Todas, Favoritos, Auto Edit, Silencios, Cortes, Sound FX, Subtítulos, Transcripción, Audio, Sincronizar, Motion Presets, Animación de texto, Presets y transiciones, Configuración.</td></tr><tr><td>Pie</td><td>Accesos a Transcribir, Importar SRT y Subtítulos; a la derecha, la secuencia activa y las pistas que usará el plugin.</td></tr><tr><td>Barra Deshacer</td><td>Aparece arriba de cada área tras una acción, con la hora y el botón Deshacer. Guarda las 5 últimas por área.</td></tr><tr><td>Icono ?</td><td>Junto a cada opción: explica qué hace.</td></tr></tbody></table>
+<figure><img src="img/es/01-inicio.png" alt="Inicio: cada tarjeta es una herramienta. La ★ la guarda en Favoritos. Arriba, las pestañas; abajo, la secuencia abierta."><figcaption>Inicio: cada tarjeta es una herramienta. La ★ la guarda en Favoritos. Arriba, las pestañas; abajo, la secuencia abierta.</figcaption></figure>
 <p>El panel cambia entre portugués, inglés y español con el botón superior; en Configuración hay temas Oscuro, Grafito y Claro. El diseño se adapta al ancho del panel.</p>
 <hr>
 <h2>2. Auto Edit</h2>
 <p>Hace toda la edición de una vez: sincroniza, corta, subtitula, añade títulos y zoom y mezcla el audio. Usted elige las etapas.</p>
+<figure><img src="img/es/06-auto-edit.png" alt="Auto Edit: active o desactive cada etapa y ejecute todo de una vez."><figcaption>Auto Edit: active o desactive cada etapa y ejecute todo de una vez.</figcaption></figure>
 <ol start="1"><li><b>Arme la secuencia</b> con el video y la voz (y, si tiene, cámaras extra, grabador y música).</li><li><b>Importe el SRT</b> de la transcripción de Premiere — necesario para muletillas, subtítulos y títulos.</li><li><b>Active las etapas</b> que quiera; las que tienen ajustes abren un cuadro debajo.</li><li><b>Elija la plantilla</b> de subtítulos en <i>3. Estilo</i> y el idioma del texto.</li><li><b>Haga clic en Ejecutar Auto Edit</b> y confirme. Al final aparece un resumen.</li></ol>
 <table><thead><tr><th>Etapa</th><th>Qué hace</th></tr></thead><tbody><tr><td>1. Sincronizar cámaras y audio</td><td>Corre antes que todo, como fase separada — igual que la pestaña Sincronizar.</td></tr><tr><td>2. Eliminar silencios</td><td>Quita las pausas largas en todas las pistas desbloqueadas, manteniendo la sincronía.</td></tr><tr><td>3. Cortar muletillas</td><td>“eh”, “este”, “o sea”, “bueno” y palabras repetidas. Va en el mismo corte que los silencios.</td></tr><tr><td>4. Detectar cortes</td><td>Divide los clips en las pausas del habla.</td></tr><tr><td>5. Corte multicámara automático</td><td>Cambia de cámara según quién habla (desactivado por defecto).</td></tr><tr><td>6. Auto Zoom</td><td>Zoom en algunas tomas: rápido, medio o suave.</td></tr><tr><td>7. Crear subtítulos</td><td>Subtítulos MOGRT con la plantilla y el estilo de la pestaña Subtítulos.</td></tr><tr><td>8. Títulos animados</td><td>Frases de impacto en MAYÚSCULAS con la plantilla de título.</td></tr><tr><td>9. Auto Ducking</td><td>Baja la música cuando hay voz.</td></tr><tr><td>10. Normalizar audio</td><td>Deja la voz en un nivel constante (desactivado por defecto).</td></tr></tbody></table>
 <blockquote><b>Consejo:</b> antes de tocar la línea de tiempo el plugin pide confirmación y copia la secuencia en el bin <b>OpenEdit FX Backups</b>. Deshacer revierte todo de una vez.</blockquote>
@@ -51,6 +56,7 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>5. Eliminar silencios</h2>
 <ol start="1"><li><b>Elija el tramo</b> (secuencia entera o entre In y Out) y la pista analizada.</li><li><b>Haga clic en Analizar</b> — la forma de onda muestra los silencios en rojo.</li><li><b>Haga clic en Eliminar</b> y confirme.</li></ol>
+<figure><img src="img/es/08-silencios.png" alt="Eliminar silencios: elija la pista de voz, analice y revise antes de aplicar."><figcaption>Eliminar silencios: elija la pista de voz, analice y revise antes de aplicar.</figcaption></figure>
 <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody><tr><td>Pista analizada</td><td>Automático (voz) elige la pista del habla.</td></tr><tr><td>No cortar la música</td><td>La pista de música queda entera. Las pistas bloqueadas también.</td></tr><tr><td>Copia de seguridad automática</td><td>Duplica la secuencia antes de cualquier cambio.</td></tr><tr><td>Sensibilidad</td><td>1 a 10. Más alta encuentra pausas más suaves.</td></tr><tr><td>Silencio mínimo</td><td>Las pausas menores se quedan.</td></tr><tr><td>Umbral de volumen</td><td>Automático o manual en dB.</td></tr><tr><td>Márgenes de seguridad</td><td>Milisegundos preservados antes y después del habla.</td></tr></tbody></table>
 <hr>
 <h2>6. Cortes (Auto Cut)</h2>
@@ -66,17 +72,20 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>8. Transcripción</h2>
 <p>El plugin usa la transcripción del propio Premiere — gratuita, en su computadora, sin clave de API.</p>
+<figure><img src="img/es/07-transcricao.png" alt="Transcripción: los pasos de Premiere aparecen en el panel. Las palabras destacadas son las “fuertes”, usadas en títulos y SFX."><figcaption>Transcripción: los pasos de Premiere aparecen en el panel. Las palabras destacadas son las “fuertes”, usadas en títulos y SFX.</figcaption></figure>
 <ol start="1"><li><b>Abra el panel Texto</b> — Ventana › Texto, pestaña Transcripción.</li><li><b>Haga clic en Transcribir secuencia.</b></li><li><b>Cree los subtítulos y exporte el SRT</b> — pestaña Subtítulos, menú ••• › Exportar a archivo SRT.</li><li><b>Importe el SRT aquí</b> — pestaña Transcripción o botón Importar SRT del pie.</li></ol>
 <blockquote><b>Consejo:</b> importe el SRT de la secuencia original, antes de eliminar silencios. El plugin reajusta los tiempos solo.</blockquote>
 <hr>
 <h2>9. Subtítulos — 4 pasos</h2>
 <p><b>1. Archivo</b> — arrastre o elija un <code>.srt</code>, <code>.vtt</code> o <code>.csv</code>.</p>
+<figure><img src="img/es/02-legendas-arquivo.png" alt="Pestaña Subtítulos: cada paso es una sección que se abre y se cierra."><figcaption>Pestaña Subtítulos: cada paso es una sección que se abre y se cierra.</figcaption></figure>
 <p><b>2. Texto</b></p>
 <table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody><tr><td>Mantener / Reorganizar</td><td>Usa los bloques del archivo o rehace la división.</td></tr><tr><td>Caracteres por subtítulo</td><td>Límite por línea (también respeta el ancho real de la plantilla).</td></tr><tr><td>Líneas por subtítulo</td><td>1 a 6, cada una en un campo de texto de la plantilla.</td></tr><tr><td>Palabra por palabra</td><td>Una palabra por subtítulo (estilo TikTok/Reels).</td></tr><tr><td>Quitar puntuación, MAYÚSCULAS</td><td>Ajustes de texto.</td></tr></tbody></table>
 <p>Ninguna línea se sale de la pantalla: el límite se calcula con el ancho de la composición del MOGRT y el ancho real de las letras.</p>
 <hr>
 <h2>10. Subtítulos — estilo, ubicación y Re-transcribir</h2>
 <p><b>3. Estilo:</b> Biblioteca de MOGRT (filtros por carpeta y proporción 16:9 / 9:16 / 1:1) con los controles de la plantilla; selector de fuente; <i>Desde la línea de tiempo</i> (tomar el estilo de un MOGRT ya estilizado); <i>Subtítulo nativo</i> de Premiere.</p>
+<figure><img src="img/es/03-legendas-estilo.png" alt="Paso 3. Estilo: la biblioteca de plantillas. La etiqueta AE marca las hechas en After Effects; los filtros separan las que funcionan sin él."><figcaption>Paso 3. Estilo: la biblioteca de plantillas. La etiqueta AE marca las hechas en After Effects; los filtros separan las que funcionan sin él.</figcaption></figure>
 <p><b>4. Ubicación:</b> pista nueva o existente, preguntar antes de sobrescribir, encajar en el cuadro.</p>
 <p>Haga clic en <b>Añadir N subtítulos</b>. <i>Actualizar estilo en la pista</i> reaplica el estilo manteniendo el texto.</p>
 <p><b>Re-transcribir</b> cambia los subtítulos de la línea de tiempo por la plantilla elegida ahora — mismos tiempos, misma pista.</p>
@@ -89,9 +98,14 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <ol start="1"><li><b>1. Archivo de subtítulos:</b> arrastre <code>mi-video.srt</code>. Aparece la lista de frases.</li><li><b>3. Estilo:</b> haga clic en el botón <b>+</b> (Añadir carpeta), junto a la búsqueda, y elija <code>D:\Subtitulos prueba</code>. Solo aparece su plantilla: haga clic en ella.</li><li><b>4. Dónde colocar:</b> deje <b>Pista nueva</b>.</li><li>Haga clic en <b>Añadir N subtítulos</b>. Entran en la línea de tiempo ya animados.</li></ol>
 <blockquote><b>¿No le gusta?</b> Use Deshacer del panel. Para probar otro aspecto, ponga otro <code>.mogrt</code> en la carpeta, elíjalo en el paso 3 y haga clic en <b>Re-transcribir</b>: el texto y los tiempos se mantienen.</blockquote>
 <blockquote><b>¿"Este archivo SRT está vacío o mal formado"?</b> Soltó un <code>.mogrt</code> (el aspecto) en el campo 1. El campo 1 solo acepta texto: <code>.srt</code>, <code>.vtt</code> o <code>.csv</code>.</blockquote>
+<h3>¿Qué plantilla funciona? (etiqueta AE)</h3>
+<p>Algunas plantillas <code>.mogrt</code> se hacen en <b>Premiere</b> y otras en <b>After Effects</b>. El plugin lo detecta y lo muestra en la biblioteca:</p>
+<table><thead><tr><th>Lo que ve</th><th>Qué significa</th></tr></thead><tbody><tr><td><b>Sin etiqueta</b></td><td>Hecha en Premiere. Siempre funciona.</td></tr><tr><td>Etiqueta <b>AE</b> morada</td><td>Hecha en After Effects y After Effects está instalado: funciona.</td></tr><tr><td>Etiqueta <b>AE</b> roja</td><td>Hecha en After Effects, pero <b>no</b> está instalado: Premiere mostrará un error.</td></tr><tr><td>Filtros <b>Todas / Funciona sin After Effects / Necesita After Effects</b></td><td>Aparecen encima de la búsqueda cuando hay plantillas de After Effects.</td></tr></tbody></table>
+<blockquote><b>Seguridad:</b> con una plantilla de etiqueta roja el plugin no empieza; avisa antes, en lugar de dejar que Premiere abra un error por subtítulo.</blockquote>
 <hr>
 <h2>11. Títulos animados</h2>
 <p>Encuentra las frases de mayor impacto y crea títulos en MAYÚSCULAS. Cantidad: Pocos (≈ 1 cada 30 s), Medio (15 s) o Muchos (8 s). <i>Preview</i> lista los títulos antes de crearlos.</p>
+<figure><img src="img/es/05-titulos-animados.png" alt="Títulos animados está al final de la pestaña Subtítulos."><figcaption>Títulos animados está al final de la pestaña Subtítulos.</figcaption></figure>
 <hr>
 <h2>12. Audio — Auto Ducking y Normalizar</h2>
 <p>Solo keyframes y ganancia de clips; sus archivos no se modifican.</p>
@@ -110,6 +124,7 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <hr>
 <h2>16. Configuración</h2>
 <p>Idioma y tema · copia de seguridad automática · preview antes de aplicar · confirmar cambios · usar la carpeta packs · carpetas extra de SFX/MOGRT · nombre de la pista de SFX · ruta de ffmpeg · <b>Proyecto de código abierto</b> (página del proyecto y reportar un problema) · <b>Soporte</b> (genera un informe de errores .txt) · restaurar configuración.</p>
+<figure><img src="img/es/09-configuracoes.png" alt="Configuración: idioma, tema, carpetas de plantillas y sonidos, enlaces del proyecto."><figcaption>Configuración: idioma, tema, carpetas de plantillas y sonidos, enlaces del proyecto.</figcaption></figure>
 <p>Los datos del plugin están en <code>%APPDATA%\OpenEditFX</code> (Windows) o <code>~/Library/Application Support/OpenEditFX</code> (macOS).</p>
 <hr>
 <h2>17. Deshacer, seguridad y dudas comunes</h2>
@@ -122,10 +137,16 @@ hr { border: 0; border-top: 1px solid #e3e3e8; margin: 18px 0; }
 <p><b>No.</b> OpenEdit FX funciona solo dentro de <b>Premiere Pro</b>. Sí usa plantillas <code>.mogrt</code> hechas en After Effects, con una condición:</p>
 <table><thead><tr><th>Tipo de plantilla</th><th>¿Funciona en Premiere?</th></tr></thead><tbody><tr><td>Hecha en <b>Premiere</b></td><td>Sí, sin nada extra.</td></tr><tr><td>Hecha en <b>After Effects</b></td><td>Solo con <b>After Effects instalado</b> en el mismo equipo (no hace falta abrirlo).</td></tr></tbody></table>
 <p>Sin After Effects, Premiere muestra <b>“Error al importar la plantilla de animación… instale After Effects”</b>. Instale After Effects o use plantillas hechas en Premiere (busque <b>“Premiere Pro”</b> y <b>“No plugins required”</b>).</p>
+<blockquote><b>Versión correcta:</b> After Effects debe ser del <b>mismo año</b> que Premiere (Premiere 2026 → After Effects 2026, Premiere 2027 → After Effects 2027).</blockquote>
 <blockquote><b>¿El aviso no se cierra?</b> Suelen ser varios avisos seguidos: Premiere coloca un subtítulo a la vez y cada intento lo abre de nuevo. Pulse <b>Enter</b> varias veces. Si no termina, cierre Premiere desde el <b>Administrador de tareas</b> (Ctrl+Shift+Esc). Lo no guardado se pierde, pero Premiere guarda copias en la carpeta <b>Adobe Premiere Pro Auto-Save</b>, en Documentos.</blockquote>
 <h3>Nombre y cargo de quien habla (lower third)</h3>
-<ol start="1"><li>Lleve el cabezal al <b>inicio del habla</b> de la persona.</li><li>Abra <b>Ventana › Gráficos esenciales</b>, pestaña <b>Examinar</b>, y busque <b>lower third</b> (o use una plantilla de su pack).</li><li>Arrástrela a una pista <b>encima del video</b> (V2 o V3).</li><li>Seleccione el clip y, en la pestaña <b>Editar</b>, escriba el <b>nombre</b> y el <b>cargo</b>.</li><li>Déjelo <b>de 4 a 6 segundos</b>.</li></ol>
-<blockquote><b>Subtítulos</b> = todo lo hablado. <b>Títulos animados</b> = solo frases destacadas. <b>Lower third</b> = quién habla.</blockquote>
+<p>La franja con el nombre y el cargo de quien habla, en la parte de abajo, se llama <b>lower third</b>. OpenEdit FX tiene una herramienta para eso: <b>pestaña Subtítulos › Nombre y cargo (lower third)</b>, al final.</p>
+<figure><img src="img/es/04-nome-e-cargo.png" alt="Nombre y cargo: elija la plantilla, escriba nombre y cargo y haga clic en Insertar en el cabezal."><figcaption>Nombre y cargo: elija la plantilla, escriba nombre y cargo y haga clic en Insertar en el cabezal.</figcaption></figure>
+<p><b>Antes de empezar:</b> necesita una plantilla de franja (<code>.mogrt</code>) en la biblioteca. Añada su carpeta en el paso <b>3. Estilo</b> (botón <b>+</b>).</p>
+<ol start="1"><li><b>Plantilla de la franja:</b> elija una. Las que empiezan con <b>★</b> parecen franjas de nombre. <b>[AE]</b> = hecha en After Effects.</li><li><b>Campo del nombre</b> / <b>Campo del cargo:</b> el plugin elige los dos primeros campos de texto. Cámbielos si hace falta. Con un solo campo, elija “(ninguno)” en el cargo: van juntos en dos líneas.</li><li>Escriba el <b>Nombre</b> y el <b>Cargo o descripción</b>.</li><li><b>Tiempo en pantalla:</b> de 4 a 6 segundos es lo habitual.</li><li>En la línea de tiempo, lleve el <b>cabezal</b> al momento en que la persona <b>empieza a hablar</b>.</li><li>Haga clic en <b>Insertar en el cabezal</b>. La franja va a la primera pista de video libre <b>encima</b> del video (V2, V3…).</li></ol>
+<p><b>Personas guardadas:</b> <b>Guardar persona</b> la añade a la lista; un clic rellena los campos la próxima vez. <b>×</b> la quita.</p>
+<blockquote><b>¿Se equivocó?</b> Use Deshacer del panel o Ctrl+Z. Para cambiar el texto después, seleccione el clip y use el panel <b>Gráficos esenciales</b>.</blockquote>
+<p><b>Sin el plugin:</b> <b>Ventana › Gráficos esenciales</b>, pestaña <b>Examinar</b>, busque “lower third”, arrástrela encima del video y escriba en la pestaña <b>Editar</b>.</p>
 <h3>Créditos al final</h3>
 <ol start="1"><li>Vaya al <b>final de la línea de tiempo</b>.</li><li>Use la herramienta <b>Texto</b> (<b>T</b>) y escriba los créditos, <b>uno por línea</b>.</li><li>En <b>Gráficos esenciales</b>, haga clic en un área vacía de la lista de capas y marque <b>Desplazar</b>.</li><li><b>Estire el clip de texto</b> para que se desplace más despacio.</li></ol>
 <hr>

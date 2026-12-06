@@ -57,6 +57,8 @@ To remove: **`DESINSTALAR - Windows.bat`** or **`DESINSTALAR - macOS.command`**.
 | Undo bar | Appears at the top of each area after an action, with the time and an Undo button. Keeps the last 5 actions per area. |
 | ? icon | Next to each option: explains what it does. |
 
+![Home: each card is a tool. The ★ adds it to Favorites. Tabs on top; the footer shows the open sequence.](img/en/01-inicio.png)
+
 **All and Favorites.** The All tab shows each tool on a card with a one-line description. The ★ star sends a tool to Favorites.
 
 **Language, theme and size.** Switch between Portuguese, English and Spanish with the header button. Settings offers Dark, Graphite and Light themes. The layout adapts to the panel width.
@@ -66,6 +68,8 @@ To remove: **`DESINSTALAR - Windows.bat`** or **`DESINSTALAR - macOS.command`**.
 ## 2. Auto Edit
 
 Does the whole edit at once: syncs, cuts, captions, adds titles and zoom, and mixes the audio. You choose the steps.
+
+![Auto Edit: turn each step on or off and run everything at once.](img/en/06-auto-edit.png)
 
 1. **Build the sequence** with the video and voice (plus extra cameras, recorder and music if you have them).
 2. **Import the SRT** from Premiere's transcript (see Transcript) — needed for filler words, captions and titles.
@@ -153,6 +157,8 @@ Aligns several cameras and external audio (recorder, lav, phone) by waveform, wi
 2. **Click Analyze** — the waveform shows silences in red. Changing settings recalculates instantly.
 3. **Click Remove** and confirm.
 
+![Remove silences: pick the voice track, analyze and review before applying.](img/en/08-silencios.png)
+
 | Option | What it does |
 |---|---|
 | Analyzed track | Automatic (voice) picks the speech track. With background music, analyze only the voice track. |
@@ -215,6 +221,8 @@ Click **Preview** to see the time → sound list, then **Generate SFX**. Sounds 
 
 The plugin uses Premiere's own transcript — free, on your computer, no API key.
 
+![Transcript: the Premiere steps are shown right in the panel. Highlighted words are the “strong” ones used for titles and SFX.](img/en/07-transcricao.png)
+
 1. **Open the Text panel** — Window › Text, Transcript tab.
 2. **Click Transcribe sequence** — pick the language and the voice track.
 3. **Create captions and export the SRT** — Captions tab, ••• menu › Export to SRT file.
@@ -233,6 +241,8 @@ The plugin uses Premiere's own transcript — free, on your computer, no API key
 ## 9. Captions — 4 steps
 
 **1. File** — drag or choose an `.srt`, `.vtt` or `.csv`.
+
+![Captions tab: each step is a section that opens and closes; the summary on the right shows what is set.](img/en/02-legendas-arquivo.png)
 
 **2. Text**
 
@@ -254,6 +264,8 @@ Click a line's text to fix it; use “ / ” to break the line. Click the time t
 ## 10. Captions — style, placement and Re-transcribe
 
 **3. Style**
+
+![Step 3. Style: the template library. The AE tag marks templates made in After Effects; the filters above separate the ones that work without it.](img/en/03-legendas-estilo.png)
 
 | Option | What it does |
 |---|---|
@@ -299,11 +311,26 @@ An end-to-end test with **a single template**, to learn the path. You need two t
 
 > **"This SRT file is empty or malformed"?** You dropped a `.mogrt` (the look) into field 1. Field 1 only takes text: `.srt`, `.vtt` or `.csv`.
 
+### Which template works? (AE tag)
+
+Some `.mogrt` templates are made in **Premiere**, others in **After Effects**. The plugin detects it and shows it in the library:
+
+| What you see | Meaning |
+|---|---|
+| **No tag** | Made in Premiere. Always works. |
+| Purple **AE** tag | Made in After Effects, and After Effects is installed: works. |
+| Red **AE** tag | Made in After Effects, but it is **not** installed: Premiere will show an error. Pick another or install After Effects. |
+| **All / Works without After Effects / Needs After Effects** filters | Shown above the search when there are After Effects templates. |
+
+> **Safety:** with a red-tagged template the plugin won't start; it warns you first instead of letting Premiere open one error per caption.
+
 ---
 
 ## 11. Animated titles
 
 Finds the most impactful phrases and creates UPPERCASE titles with the chosen template (end of the Captions tab; Auto Edit step 8).
+
+![Animated titles is at the end of the Captions tab.](img/en/05-titulos-animados.png)
 
 | Option | What it does |
 |---|---|
@@ -385,6 +412,8 @@ In/out animations for selected clips: 2D/3D Rotation, Blur, Flicker, Glitch, Pos
 | Support | Creates an error report (.txt) to attach to bug reports. |
 | Reset settings | Back to defaults (library and favorites stay). |
 
+![Settings: language, theme, template and sound folders, project links.](img/en/09-configuracoes.png)
+
 Plugin data lives in `%APPDATA%\OpenEditFX` (Windows) or `~/Library/Application Support/OpenEditFX` (macOS).
 
 ---
@@ -437,17 +466,30 @@ Nothing the plugin does is permanent, and no original media is changed. Every ti
 
 Without After Effects, Premiere shows **“Error importing the Motion Graphics template… install After Effects”**. This happens with any such template, with or without the plugin. Either install After Effects or use templates made in Premiere (look for **“Premiere Pro”** and **“No plugins required”**).
 
+> **Matching version:** After Effects must be the **same year** as Premiere (Premiere 2026 → After Effects 2026, Premiere 2027 → After Effects 2027).
+
 > **The error won't close?** It is usually many dialogs in a row: Premiere places one caption at a time and each attempt opens it again. Press **Enter** repeatedly. If it never ends, quit Premiere from **Task Manager** (Ctrl+Shift+Esc). Unsaved work is lost, but Premiere keeps copies in the **Adobe Premiere Pro Auto-Save** folder under Documents.
 
 ### Speaker name and title (lower third)
 
-1. Move the playhead to where the person **starts speaking**.
-2. Open **Window › Essential Graphics**, **Browse** tab, and search **lower third** (or use a template from your pack).
-3. Drag it to a track **above the video** (V2 or V3).
-4. Select the clip and, in the **Edit** tab, type the **name** and **title**.
-5. Keep it **4 to 6 seconds** on screen.
+The bar with the speaker’s name and title at the bottom of the screen is a **lower third**. OpenEdit FX has a tool for it: **Captions tab › Name and title (lower third)**, at the end of the tab.
 
-> **Captions** = the full speech. **Animated titles** = highlight phrases only. **Lower third** = who is speaking.
+![Name and title: pick the template, type name and title, click Insert at playhead.](img/en/04-nome-e-cargo.png)
+
+**Before you start:** you need a lower third template (`.mogrt`) in the library. Add its folder in step **3. Style** (**+** button).
+
+1. **Lower third template:** pick one. Items starting with **★** look like name bars. **[AE]** = made in After Effects.
+2. **Name field** / **Title field:** the plugin picks the template’s first two text fields. Swap them if needed. With a single field, choose “(none)” for the title: both go together on two lines.
+3. Type the **Name** and **Title or description**.
+4. **Time on screen:** 4 to 6 seconds is typical.
+5. In Premiere’s timeline, move the **playhead** to where the person **starts speaking**.
+6. Click **Insert at playhead**. The bar goes on the first free video track **above** the video (V2, V3…).
+
+**Saved people:** **Save person** adds them to the list; one click fills the fields next time. **×** removes them.
+
+> **Mistake?** Use the panel’s Undo or Ctrl+Z. To edit the text later, select the clip and use Premiere’s **Essential Graphics** panel.
+
+**Without the plugin:** **Window › Essential Graphics**, **Browse** tab, search “lower third”, drag it above the video and type in the **Edit** tab.
 
 ### End credits
 

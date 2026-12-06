@@ -17,6 +17,7 @@ Views.captions = {
     var badge = st.mogrt === f.path && st.source === 'library' ? t('mg.badge.caption') : S.v.titleMogrt === f.path ? t('mg.badge.title') : '';
     return '<div class="mg' + (Views.captions.msel === f.path ? ' on' : '') + '" data-path="' + esc(f.path) + '" title="' + esc(f.rel || f.name) + '">' + starBtn('mogrt', f.path) +
       (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') +
+      (f.ae ? '<span class="mg-ae' + (Engine && Engine.aeInstalled && Engine.aeInstalled() ? '' : ' bad') + '" data-tip="' + esc(t(Engine && Engine.aeInstalled && Engine.aeInstalled() ? 'mg.aeOk' : 'mg.aeMissing')) + '">AE</span>' : '') +
       (lazy === true && Views.captions.missingFonts(f).length ? '<span class="mg-warn" data-tip="' + esc(t('cap.fontMissingShort', { fonts: Views.captions.missingFonts(f).join(', ') })) + '">' + icon('info') + '</span>' : '') +
       '<div class="th" ' + th + '>' + (f.thumb ? '' : icon('mogrt')) + (f.video ? '<span class="mg-play">' + icon('play') + '</span>' : '') + '</div><div class="mn">' + esc(f.title || f.name) + '</div></div>';
   },
@@ -64,7 +65,8 @@ Views.captions = {
         '<button class="btn" id="capCopy" data-tip-key="cap.copy.tip">' + icon('copy') + esc(t('clone.copy')) + '</button>' +
         '<button class="btn" id="capPaste" data-tip-key="cap.paste.tip">' + icon('paste') + esc(t('clone.paste')) + '</button></div>' +
       '<div id="capRe"></div>' +
-      this.titlesCard();
+      this.titlesCard() +
+      this.acc('lt', 'user', t('lt.title'), '<div id="ltBox"></div>');
     this.renderFile(root); this.renderText(root); this.renderStyle(root); this.renderWhere(root);
     if (!root._acc) {
       root._acc = true;
@@ -81,11 +83,104 @@ Views.captions = {
     $('#capPaste', root).onclick = function () { self.update(root, true); };
     this.renderRe(root);
     this.bindTitles(root);
+    this.renderLt(root);
     this.refreshCount(root);
     if (sub === 'srt') setTimeout(function () { self.pickFile(root); }, 50);
     if (sub === 'mogrt') setTimeout(function () { var l = $('#capStyle', root); if (l) l.scrollIntoView({ behavior: 'smooth' }); }, 50);
   },
-  onLibrary: function (kind) { if (kind === 'mogrt') { var r = $('#main .view'); if (r && $('#capStyle', r)) this.renderStyle(r); } },
+  onLibrary: function (kind) { if (kind === 'mogrt') { var r = $('#main .view'); if (r && $('#capStyle', r)) { this.renderStyle(r); this.renderLt(r); } } },
+
+  /* chips "Todos / Funciona sem After Effects / Precisa do After Effects" (só aparece se houver templates do AE) */
+  originChips: function () {
+    var nAe = Lib.mogrt.filter(function (m) { return m.ae; }).length;
+    if (!nAe) { this.morigin = 'all'; return ''; }
+    var o = this.morigin || 'all', aeOk = Engine && Engine.aeInstalled && Engine.aeInstalled();
+    var chip = function (v, label, n) { return '<button class="chip' + (o === v ? ' on' : '') + '" data-mo="' + v + '">' + esc(label) + '<span class="c">' + n + '</span></button>'; };
+    return '<div class="chips" style="margin-bottom:6px">' + chip('all', t('mg.originAll'), Lib.mogrt.length) + chip('pr', t('mg.originPr'), Lib.mogrt.length - nAe) + chip('ae', t('mg.originAe'), nAe) + '</div>' +
+      (aeOk ? '' : '<div class="note warn" style="margin-bottom:8px">' + icon('info') + '<span>' + esc(t('mg.aeNote', { n: nAe })) + '</span></div>');
+  },
+
+  /* ---------------- NOME E CARGO (lower third) ---------------- */
+  lt: function () { return Object.assign({ mogrt: '', nameField: '', roleField: '', name: '', role: '', dur: 5 }, S.v.lt || {}); },
+  setLt: function (patch) { var v = Object.assign(this.lt(), patch); S.set({ lt: v }); return v; },
+  /* templates com cara de lower third primeiro (pasta ou nome com lower/third/tarja/nome/name) */
+  ltTemplates: function () {
+    var re = /lower|third|tarja|nome|name|cargo|l3/i;
+    return Lib.mogrt.slice().sort(function (a, b) {
+      var sa = re.test((a.folder || '') + ' ' + a.name) ? 0 : 1, sb = re.test((b.folder || '') + ' ' + b.name) ? 0 : 1;
+      return sa - sb || String(a.title || a.name).localeCompare(String(b.title || b.name), undefined, { numeric: true });
+    });
+  },
+  renderLt: function (root) {
+    var self = this, box = $('#ltBox', root);
+    if (!box) return;
+    var lt = this.lt(), people = S.v.ltPeople || [];
+    var m = Lib.mogrt.find(function (x) { return x.path === lt.mogrt; });
+    if (lt.mogrt && !m) { lt = this.setLt({ mogrt: '', nameField: '', roleField: '' }); }
+    var re = /lower|third|tarja|nome|name|cargo|l3/i;
+    var opts = [['', Lib.mogrt.length ? t('lt.choose') : t('lt.noTemplates')]].concat(this.ltTemplates().map(function (x) {
+      return [x.path, (re.test((x.folder || '') + ' ' + x.name) ? '★ ' : '') + (x.title || x.name) + (x.folder ? ' — ' + x.folder : '') + (x.ae ? '  [AE]' : '')];
+    }));
+    var fields = (m && m.textFields) || [];
+    var fOpts = [['', t('lt.noField')]].concat(fields.map(function (f) { return [f, f]; }));
+    var needsAe = !!(m && Engine && Engine.mogrtNeedsAe && Engine.mogrtNeedsAe(m.path));
+    box.innerHTML =
+      '<div class="hint" style="margin-bottom:8px">' + esc(t('lt.hint')) + '</div>' +
+      W.field(t('lt.template'), W.select('ltMogrt', opts, lt.mogrt), t('lt.templateHint')) +
+      (needsAe ? '<div class="note warn" style="margin:-2px 0 8px">' + icon('info') + '<span>' + esc(t('err.NEEDS_AE')) + '</span></div>' : '') +
+      (m ? '<div class="lt-row">' + W.field(t('lt.nameField'), W.select('ltNameField', fOpts, lt.nameField)) + W.field(t('lt.roleField'), W.select('ltRoleField', fOpts, lt.roleField)) + '</div>' +
+        (fields.length ? '' : '<div class="hint" style="margin:-4px 0 8px">' + esc(t('lt.noFieldsHint')) + '</div>') : '') +
+      (people.length ? W.field(t('lt.people'), '<div class="lt-people">' + people.map(function (pp, i) {
+        return '<button class="chip" data-ltp="' + i + '" data-tip="' + esc(t('lt.peopleTip')) + '">' + esc(pp.name) + (pp.role ? '<small>' + esc(pp.role) + '</small>' : '') + '<span class="x" data-ltx="' + i + '" data-tip="' + esc(t('lt.removeTip')) + '">×</span></button>';
+      }).join('') + '</div>') : '') +
+      W.field(t('lt.name'), '<input class="input" id="ltName" maxlength="80" value="' + esc(lt.name) + '" placeholder="' + esc(t('lt.namePh')) + '">') +
+      W.field(t('lt.role'), '<input class="input" id="ltRole" maxlength="120" value="' + esc(lt.role) + '" placeholder="' + esc(t('lt.rolePh')) + '">') +
+      W.field(t('lt.dur'), W.stepper('ltDur', lt.dur, 's', 1, 1), t('lt.durHint')) +
+      '<div class="btns" style="margin-top:10px"><button class="btn" id="ltSave">' + icon('star') + esc(t('lt.save')) + '</button>' +
+      '<button class="btn outline" id="ltGo" data-busy-lock' + (needsAe ? ' disabled' : '') + '>' + icon('user') + esc(t('lt.insert')) + '</button></div>' +
+      '<div class="hint" style="margin-top:6px">' + esc(t('lt.insertHint')) + '</div>';
+
+    $('#ltMogrt', box).onchange = function () {
+      var nm = Lib.mogrt.find(function (x) { return x.path === this.value; }, this);
+      var tf = (nm && nm.textFields) || [];
+      self.setLt({ mogrt: this.value, nameField: tf[0] || '', roleField: tf[1] || '' });
+      self.renderLt(root);
+    };
+    if ($('#ltNameField', box)) $('#ltNameField', box).onchange = function () { self.setLt({ nameField: this.value }); };
+    if ($('#ltRoleField', box)) $('#ltRoleField', box).onchange = function () { self.setLt({ roleField: this.value }); };
+    $('#ltName', box).oninput = function () { self.setLt({ name: this.value }); };
+    $('#ltRole', box).oninput = function () { self.setLt({ role: this.value }); };
+    W.bindSteppers(box, function (id, v) { if (id === 'ltDur') self.setLt({ dur: Math.max(1, Math.min(60, v || 5)) }); });
+    $$('[data-ltp]', box).forEach(function (b) {
+      b.onclick = function (e) {
+        var i = Number(b.getAttribute('data-ltp')), list = (S.v.ltPeople || []).slice();
+        if (e.target.closest('[data-ltx]')) { list.splice(i, 1); S.set({ ltPeople: list }); self.renderLt(root); return; }
+        var pp = list[i]; if (!pp) return;
+        self.setLt({ name: pp.name, role: pp.role || '' }); self.renderLt(root);
+      };
+    });
+    $('#ltSave', box).onclick = function () {
+      var cur = self.lt(), nm = String(cur.name || '').trim();
+      if (!nm) { toast('warn', t('err.NO_LT_NAME')); return; }
+      var list = (S.v.ltPeople || []).filter(function (pp) { return pp.name.toLowerCase() !== nm.toLowerCase(); });
+      list.unshift({ name: nm, role: String(cur.role || '').trim() });
+      S.set({ ltPeople: list.slice(0, 30) });
+      toast('ok', t('lt.saved', { name: nm }));
+      self.renderLt(root);
+    };
+    $('#ltGo', box).onclick = function () {
+      var cur = self.lt();
+      confirmModify().then(function (go) {
+        if (!go) return;
+        task(root, 'capProg', function (ctl) {
+          ctl && ctl.msg && ctl.msg(t('lt.inserting'));
+          return Undo.wrap('captions', function () { return Ops.createLowerThird(cur); }, { label: t('undo.lt') }).then(function () {
+            toast('ok', t('lt.done', { name: cur.name }));
+          });
+        });
+      });
+    };
+  },
 
   /* ---------------- 1. ARQUIVO ---------------- */
   renderFile: function (root) {
@@ -215,6 +310,8 @@ Views.captions = {
       if (self.mfolder !== 'all' && gOf(m).toLowerCase() !== self.mfolder) return false;
       if (self.msub && sOf(m) !== self.msub) return false;
       if (self.mq && (m.name + ' ' + (m.title || '') + ' ' + m.folder).toLowerCase().indexOf(self.mq) < 0) return false;
+      if (self.morigin === 'pr' && m.ae) return false;
+      if (self.morigin === 'ae' && !m.ae) return false;
       return true;
     });
     this.mpage = this.mpage || 60;
@@ -223,6 +320,7 @@ Views.captions = {
       '<div class="chips folders" style="margin-bottom:6px"><button class="chip' + (self.mfolder === 'all' ? ' on' : '') + '" data-mf="all">' + icon('grid') + esc(t('lib.all')) + '<span class="c">' + Lib.mogrt.length + '</span></button>' +
         order.map(function (k) { return '<button class="chip' + (self.mfolder === k ? ' on' : '') + '" data-mf="' + esc(k) + '"' + (groups[k].extra ? ' data-tip="' + esc(groups[k].extra) + '"' : '') + '>' + icon('folder') + esc(groups[k].label) + '<span class="c">' + groups[k].n + '</span>' + (groups[k].extra ? '<span class="x" data-mrm="' + esc(groups[k].extra) + '" data-tip-key="mg.removeFolder">×</span>' : '') + '</button>'; }).join('') + '</div>' +
       (subs.length ? '<div class="chips subfolders" style="margin:0 0 8px 14px"><button class="chip' + (!self.msub ? ' on' : '') + '" data-ms="">' + esc(t('lib.all')) + '</button>' + subs.map(function (sb) { return '<button class="chip' + (self.msub === sb ? ' on' : '') + '" data-ms="' + esc(sb) + '">' + esc(sb) + '<span class="c">' + g.subs[sb] + '</span></button>'; }).join('') + '</div>' : '') +
+      this.originChips() +
       '<div class="row" style="margin-bottom:8px"><label class="search grow">' + icon('search') + '<input id="mgQ" type="search" placeholder="' + esc(t('mg.searchPh')) + '" value="' + esc(this.mq) + '"></label>' +
         '<button class="btn" id="mgAdd" data-tip-key="lib.addFolder">' + icon('plus') + '</button><button class="btn" id="mgScan" data-tip-key="lib.rescan">' + icon('refresh') + '</button>' + W.sizeCtl('mgSize') + '</div>' +
       (list.length ? '<div class="mgrid" id="mgGrid">' + list.slice(0, this.mpage).map(function (m) { return self.mogrtCard(m, true); }).join('') +
@@ -230,6 +328,7 @@ Views.captions = {
       '<div id="capParams"></div>';
     $$('[data-mf]', body).forEach(function (b) { b.onclick = function () { self.mfolder = b.getAttribute('data-mf'); self.msub = ''; self.mpage = 60; S.set({ capFolder: self.mfolder }); self.renderLibraryStyle(root, body); }; });
     $$('[data-ms]', body).forEach(function (b) { b.onclick = function () { self.msub = b.getAttribute('data-ms'); self.mpage = 60; self.renderLibraryStyle(root, body); }; });
+    $$('[data-mo]', body).forEach(function (b) { b.onclick = function () { self.morigin = b.getAttribute('data-mo'); self.mpage = 60; self.renderLibraryStyle(root, body); }; });
     if ($('#mgMore', body)) $('#mgMore', body).onclick = function () { var top = $('#mgGrid', body).scrollTop; self.mpage += 120; self.renderLibraryStyle(root, body); var gr = $('#mgGrid', body); if (gr) gr.scrollTop = top; };
     W.bindSize(body, 'mgSize', 'mogrtSize', 'mgGrid', 118);
     // miniaturas só quando o card aparece
