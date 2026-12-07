@@ -100,6 +100,65 @@ Views.captions = {
       (aeOk ? '' : '<div class="note warn" style="margin-bottom:8px">' + icon('info') + '<span>' + esc(t('mg.aeNote', { n: nAe })) + '</span></div>');
   },
 
+  /* ---------- fontes que faltam: aviso na biblioteca + instalar ---------- */
+  missingAll: function () {
+    var self = this, fonts = {}, paths = [];
+    Lib.mogrt.forEach(function (m) { var mf = self.missingFonts(m); if (mf.length) { paths.push(m.path); mf.forEach(function (f) { fonts[f] = 1; }); } });
+    return { fonts: Object.keys(fonts), paths: paths };
+  },
+  fontsNote: function () {
+    var a = this.missingAll();
+    if (!a.fonts.length) return '';
+    return '<div class="note warn" style="margin-bottom:8px">' + icon('info') + '<span>' + esc(t('font.libNote', { n: a.fonts.length, m: a.paths.length })) +
+      '<br><button class="btn sm" style="margin-top:6px" data-fontfix="all">' + icon('download') + esc(t('font.fixAll', { n: a.fonts.length })) + '</button></span></div>';
+  },
+  fontFix: function (btn) {
+    var self = this, mode = btn.getAttribute('data-fontfix'), ps = [], paths = [];
+    if (mode === 'all') { var a = this.missingAll(); ps = a.fonts; paths = a.paths; }
+    else {
+      var m = Lib.mogrt.find(function (x) { return x.path === btn.getAttribute('data-path'); });
+      if (!m) return;
+      ps = this.missingFonts(m); paths = [m.path];
+    }
+    if (!ps.length || !Engine || !Engine.installFonts) return;
+    confirmBox(t('font.confirmTitle'), t('font.confirm', { fonts: ps.join(', ') }), t('font.install')).then(function (go) {
+      if (!go) return;
+      var label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = t('font.working');
+      Engine.installFonts(ps, paths, true).then(function (r) {
+        btn.disabled = false; btn.innerHTML = label;
+        self.fontResult(r, ps);
+      }, function (e) { btn.disabled = false; btn.innerHTML = label; toast('err', t('font.fail'), String(e && e.message || e).slice(0, 140)); });
+    });
+  },
+  fontResult: function (r, ps) {
+    var still = ps.filter(function (f) { return !Engine.fontInstalled(f); });
+    var ok = (r.results || []).filter(function (x) { return x.how && still.indexOf(x.ps) < 0; });
+    var odd = (r.results || []).filter(function (x) { return x.how && still.indexOf(x.ps) >= 0; });
+    var how = function (x) { return x.how === 'pack' ? t('font.fromPack') : t('font.fromGoogle'); };
+    var list = function (arr, f) { return '<ul style="margin:4px 0 10px;padding-left:18px">' + arr.map(f).join('') + '</ul>'; };
+    var html = '<h4>' + esc(t('font.resultTitle')) + '</h4><div style="max-height:60vh;overflow:auto">';
+    if (ok.length) html += '<p><b>' + esc(t('font.okN', { n: ok.length })) + '</b></p>' + list(ok, function (x) { return '<li>' + esc(x.ps) + ' <small style="opacity:.7">(' + esc(how(x)) + ')</small></li>'; }) +
+      '<div class="note" style="margin-bottom:10px">' + icon('info') + '<span>' + esc(t('font.restart')) + '</span></div>';
+    if (odd.length) html += '<p><b>' + esc(t('font.oddN', { n: odd.length })) + '</b></p><p class="hint">' + esc(t('font.oddHint')) + '</p>' + list(odd, function (x) { return '<li>' + esc(x.ps) + '</li>'; });
+    var notFound = still.filter(function (f) { return !odd.some(function (x) { return x.ps === f; }); });
+    if (notFound.length) {
+      html += '<p><b>' + esc(t('font.missN', { n: notFound.length })) + '</b></p>' + list(notFound, function (f) {
+        return '<li>' + esc(f) + ' <a href="#" data-url="https://www.google.com/search?q=' + encodeURIComponent(String(f).replace(/-/g, ' ') + ' font') + '">' + esc(t('font.search')) + '</a></li>';
+      }) + '<p class="hint">' + esc(t('font.missHint')) + '</p>';
+    }
+    if ((r.links || []).length) html += '<p><b>' + esc(t('font.links')) + '</b></p>' + list(r.links, function (l) { return '<li><a href="#" data-url="' + esc(l.url) + '">' + esc(l.name) + '</a></li>'; });
+    html += '</div><div class="btns"><button class="btn primary" data-a="1">' + esc(t('font.close')) + '</button></div>';
+    var mm = h('<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>');
+    document.body.appendChild(mm);
+    var close = function () { mm.remove(); var v = $('#main .view'); if (v && $('#capStyle', v)) Views.captions.renderStyle(v); };
+    mm.addEventListener('click', function (e) {
+      var u = e.target.closest('[data-url]');
+      if (u) { e.preventDefault(); Links.open(u.getAttribute('data-url')); return; }
+      if (e.target.getAttribute('data-a') !== null || e.target === mm) close();
+    });
+  },
+
   /* ---------------- NOME E CARGO (lower third) ---------------- */
   lt: function () { return Object.assign({ mogrt: '', nameField: '', roleField: '', name: '', role: '', dur: 5, position: 'auto' }, S.v.lt || {}); },
   setLt: function (patch) { var v = Object.assign(this.lt(), patch); S.set({ lt: v }); return v; },
@@ -409,6 +468,7 @@ Views.captions = {
         order.map(function (k) { return '<button class="chip' + (self.mfolder === k ? ' on' : '') + '" data-mf="' + esc(k) + '"' + (groups[k].extra ? ' data-tip="' + esc(groups[k].extra) + '"' : '') + '>' + icon('folder') + esc(groups[k].label) + '<span class="c">' + groups[k].n + '</span>' + (groups[k].extra ? '<span class="x" data-mrm="' + esc(groups[k].extra) + '" data-tip-key="mg.removeFolder">×</span>' : '') + '</button>'; }).join('') + '</div>' +
       (subs.length ? '<div class="chips subfolders" style="margin:0 0 8px 14px"><button class="chip' + (!self.msub ? ' on' : '') + '" data-ms="">' + esc(t('lib.all')) + '</button>' + subs.map(function (sb) { return '<button class="chip' + (self.msub === sb ? ' on' : '') + '" data-ms="' + esc(sb) + '">' + esc(sb) + '<span class="c">' + g.subs[sb] + '</span></button>'; }).join('') + '</div>' : '') +
       this.originChips() +
+      this.fontsNote() +
       '<div class="row" style="margin-bottom:8px"><label class="search grow">' + icon('search') + '<input id="mgQ" type="search" placeholder="' + esc(t('mg.searchPh')) + '" value="' + esc(this.mq) + '"></label>' +
         '<button class="btn" id="mgAdd" data-tip-key="lib.addFolder">' + icon('plus') + '</button><button class="btn" id="mgScan" data-tip-key="lib.rescan">' + icon('refresh') + '</button>' + W.sizeCtl('mgSize') + '</div>' +
       (list.length ? '<div class="mgrid" id="mgGrid">' + list.slice(0, this.mpage).map(function (m) { return self.mogrtCard(m, true); }).join('') +
@@ -539,7 +599,8 @@ Views.captions = {
   fontBlock: function (m, font, st) {
     var cur = st.font || '', def = font ? font.font : '', miss = this.missingFonts(m), self = this;
     var html = '';
-    if (miss.length) html += '<div class="note warn">' + icon('info') + '<span>' + esc(t('cap.fontMissing', { fonts: miss.join(', ') })) + '</span></div>';
+    if (miss.length) html += '<div class="note warn">' + icon('info') + '<span>' + esc(t('cap.fontMissing', { fonts: miss.join(', ') })) +
+      '<br><button class="btn sm" style="margin-top:6px" data-fontfix="tpl" data-path="' + esc(m.path) + '">' + icon('download') + esc(t('font.fix')) + '</button></span></div>';
     if (cur && Engine && Engine.fontInstalled && !Engine.fontInstalled(cur)) html += '<div class="note warn">' + icon('info') + '<span>' + esc(t('cap.fontMissingPick', { font: cur })) + '</span></div>';
     if (!font) return html;
     if (!font.fontEditable) return html + '<div class="hint">' + esc(t('cap.fontLocked')) + '</div>';
@@ -927,3 +988,9 @@ Views.captions = {
     };
   }
 };
+
+/* botões "Instalar fontes" (aviso do template e da biblioteca) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-fontfix]');
+  if (b && !b.disabled) { e.preventDefault(); e.stopPropagation(); Views.captions.fontFix(b); }
+});

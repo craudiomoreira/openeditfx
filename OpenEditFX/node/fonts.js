@@ -108,4 +108,182 @@ function list(cacheFile) {
   return fonts;
 }
 
-module.exports = { list, readFontFile, fontDirs };
+
+/* ======================= instalar fontes que faltam ======================= */
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/* pasta de fontes do usuário (sem administrador) */
+function userFontDir() {
+  if (process.platform === 'win32') return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Microsoft', 'Windows', 'Fonts');
+  if (process.platform === 'darwin') return path.join(os.homedir(), 'Library', 'Fonts');
+  return path.join(os.homedir(), '.local', 'share', 'fonts');
+}
+
+/* a fonte "ps" está neste arquivo? (nome PostScript, ou família+estilo, ou fonte variável da mesma família) */
+function fileHas(names, ps, file) {
+  const k = norm(ps), fam = norm(String(ps).split('-')[0]);
+  const variable = /\[/.test(path.basename(file || ''));
+  return names.some(n => norm(n.ps) === k || norm(n.family + n.style) === k || norm(n.full) === k ||
+    (variable && norm(n.family) === fam) || (norm(n.family) === k));
+}
+
+/* procura arquivos de fonte perto dos templates (pasta do template e até 3 pastas acima) */
+function findInPacks(psList, nearPaths) {
+  const dirs = [], seen = {};
+  (nearPaths || []).forEach(p => {
+    let d = path.dirname(p);
+    const stop = [os.homedir(), path.dirname(os.homedir())].map(x => x.toLowerCase());
+    for (let i = 0; i < 3 && d && !seen[d]; i++) {
+      if (stop.includes(d.toLowerCase()) || path.dirname(d) === d) break;
+      seen[d] = 1; dirs.push(d); d = path.dirname(d);
+    }
+  });
+  const files = [];
+  const walkF = (dir, depth) => {
+    let list = []; try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+    for (const e of list) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { if (depth < 3 && !/^(node_modules|\.git)$/i.test(e.name)) walkF(p, depth + 1); }
+      else if (EXT.includes(path.extname(e.name).toLowerCase())) files.push(p);
+      if (files.length > 2000) return;
+    }
+  };
+  // a pasta de Downloads inteira é grande demais: nela olha só 1 nível
+  dirs.forEach(d => walkF(d, /[\\/](downloads|desktop|documents|área de trabalho|documentos)$/i.test(d) ? 2 : 0));
+  const out = {};
+  const uniq = [...new Set(files)];
+  for (const f of uniq) {
+    const names = readFontFile(f);
+    psList.forEach(ps => { if (!out[ps] && fileHas(names, ps, f)) out[ps] = f; });
+  }
+  return out;
+}
+
+/* links de fontes em "Font links.txt", "readme.txt"... da pasta do template */
+function fontLinks(nearPaths) {
+  const out = [], seen = {};
+  (nearPaths || []).forEach(p => {
+    let d = path.dirname(p);
+    for (let i = 0; i < 3; i++) {
+      let list = []; try { list = fs.readdirSync(d); } catch (e) { break; }
+      list.filter(n => /\.(txt|url|md)$/i.test(n) && /font|fonte|read ?me|leia/i.test(n)).forEach(n => {
+        let txt = ''; try { txt = fs.readFileSync(path.join(d, n), 'utf8').slice(0, 20000); } catch (e) { return; }
+        txt.split(/\r?\n/).forEach(line => {
+          const m = line.match(/https?:\/\/[^\s"'<>]+/); if (!m || seen[m[0]]) return;
+          seen[m[0]] = 1;
+          const name = line.slice(0, m.index).replace(/[-:=|\t]+\s*$/, '').trim() || m[0];
+          out.push({ name: name.slice(0, 60), url: m[0], file: path.join(d, n) });
+        });
+      });
+      const up = path.dirname(d); if (up === d) break; d = up;
+    }
+  });
+  return out.slice(0, 40);
+}
+
+/* instala um arquivo de fonte só para o usuário */
+function installFile(file) {
+  const dir = userFontDir();
+  fs.mkdirSync(dir, { recursive: true });
+  const dst = path.join(dir, path.basename(file));
+  if (path.resolve(dst).toLowerCase() !== path.resolve(file).toLowerCase()) fs.copyFileSync(file, dst);
+  if (process.platform === 'win32') {
+    const n = readFontFile(dst)[0];
+    const label = (n ? (n.full || (n.family + ' ' + n.style)) : path.basename(dst, path.extname(dst))) + (/\.otf$/i.test(dst) ? ' (OpenType)' : ' (TrueType)');
+    require('child_process').execFileSync('reg', ['add', 'HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts', '/v', label, '/t', 'REG_SZ', '/d', dst, '/f'], { windowsHide: true, stdio: 'ignore' });
+    // avisa os programas abertos (o Premiere só vê depois de reiniciar)
+    try {
+      require('child_process').execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command',
+        "Add-Type -Namespace W -Name F -MemberDefinition '[DllImport(\"gdi32.dll\")] public static extern int AddFontResource(string f);'; [W.F]::AddFontResource('" + dst.replace(/'/g, "''") + "') | Out-Null"], { windowsHide: true }, () => {});
+    } catch (e) {}
+  }
+  return dst;
+}
+
+/* ---- Google Fonts (repositório oficial google/fonts no GitHub) ---- */
+function getUrl(url, asBuffer, hops) {
+  const https = require('https');
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'OpenEditFX', 'Accept': asBuffer ? '*/*' : 'application/vnd.github+json' }, timeout: 20000 }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && (hops || 0) < 5) { res.resume(); return resolve(getUrl(res.headers.location, asBuffer, (hops || 0) + 1)); }
+      const chunks = []; res.on('data', c => chunks.push(c));
+      res.on('end', () => { const b = Buffer.concat(chunks); res.statusCode === 200 ? resolve(asBuffer ? b : JSON.parse(b.toString('utf8'))) : reject(Object.assign(new Error('HTTP ' + res.statusCode), { status: res.statusCode })); });
+    });
+    req.on('timeout', () => req.destroy(new Error('TIMEOUT')));
+    req.on('error', reject);
+  });
+}
+/* "IBMPlexMono-Regular" -> ["IBM Plex Mono"]; "TitanOne" -> ["Titan One"] */
+function googleNames(ps) {
+  const base = String(ps).split('-')[0];
+  const sp = s => s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/([a-zA-Z])(\d)/g, '$1 $2').trim();
+  const strip = base.replace(/(Regular|Bold|Black|Light|Thin|Medium|SemiBold|ExtraBold|Italic|MT|Std|Pro)+$/i, '') || base;
+  return [...new Set([sp(base), sp(strip)])].filter(Boolean);
+}
+/* peso e itálico pelo nome PostScript ("Fredoka-Bold" -> 700) */
+function styleOf(ps) {
+  const st = String(ps).split('-')[1] || String(ps);
+  const W = [['extralight|ultralight', 200], ['semibold|demibold', 600], ['extrabold|ultrabold', 800], ['thin|hairline', 100], ['light', 300], ['medium', 500], ['black|heavy', 900], ['bold', 700]];
+  let w = 400;
+  for (const [re, v] of W) if (new RegExp(re, 'i').test(st)) { w = v; break; }
+  return { w, italic: /italic|oblique/i.test(st) };
+}
+/*
+ * Google Fonts pela API pública de CSS (sem limite de consultas): devolve arquivos .ttf
+ * do peso pedido + Regular e Bold da família. Fonte desconhecida -> [].
+ */
+async function fromGoogle(ps, tmpDir) {
+  const { w, italic } = styleOf(ps);
+  const want = [...new Set([w + (italic ? 'italic' : ''), '400', '700'])].join(',');
+  for (const fam of googleNames(ps)) {
+    let css;
+    try { css = (await getUrl('https://fonts.googleapis.com/css?family=' + encodeURIComponent(fam).replace(/%20/g, '+') + ':' + want, true)).toString('utf8'); }
+    catch (e) { if (e.status === 400 || e.status === 404) continue; throw e; }
+    const faces = [];
+    css.replace(/@font-face\s*{([^}]*)}/g, (m, body) => {
+      const u = body.match(/url\((https:[^)]+)\)/), wt = body.match(/font-weight:\s*(\d+)/), it = /font-style:\s*italic/.test(body);
+      if (u) faces.push({ url: u[1], w: wt ? wt[1] : '400', it });
+      return m;
+    });
+    if (!faces.length) continue;
+    const out = path.join(tmpDir, 'gfonts');
+    fs.mkdirSync(out, { recursive: true });
+    const got = [];
+    for (const f of faces) {
+      const ext = /\.otf(\?|$)/i.test(f.url) ? '.otf' : '.ttf';
+      const p = path.join(out, fam.replace(/\s+/g, '') + '-' + f.w + (f.it ? 'italic' : '') + ext);
+      fs.writeFileSync(p, await getUrl(f.url, true));
+      got.push(p);
+    }
+    return got;
+  }
+  return [];
+}
+
+/*
+ * Instala as fontes que faltam. Para cada nome PostScript:
+ *   1) arquivo de fonte no pack (perto do template)  2) Google Fonts (se online)
+ * -> { results: [{ ps, how: 'pack'|'google'|null, files }], links, installed }
+ */
+async function installMissing(psList, nearPaths, opts) {
+  opts = opts || {};
+  const results = [], todo = [...new Set((psList || []).filter(Boolean))];
+  const local = findInPacks(todo, nearPaths);
+  const done = {};
+  for (const ps of todo) {
+    if (local[ps]) {
+      try { if (!done[local[ps]]) done[local[ps]] = installFile(local[ps]); results.push({ ps, how: 'pack', files: [done[local[ps]]] }); continue; }
+      catch (e) { results.push({ ps, how: null, error: String(e.message || e) }); continue; }
+    }
+    if (opts.online) {
+      try {
+        const files = await fromGoogle(ps, opts.tmpDir || os.tmpdir());
+        if (files.length) { const inst = files.map(installFile); results.push({ ps, how: 'google', files: inst }); continue; }
+      } catch (e) { results.push({ ps, how: null, error: String(e.message || e) }); continue; }
+    }
+    results.push({ ps, how: null });
+  }
+  return { results, links: fontLinks(nearPaths), installed: results.filter(r => r.how).length };
+}
+
+module.exports = { fromGoogle, googleNames, styleOf, list, readFontFile, fontDirs, installMissing, findInPacks, fontLinks, installFile, userFontDir };

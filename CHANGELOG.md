@@ -9,6 +9,7 @@ Plugin gratuito e de código aberto (MIT) para Adobe Premiere Pro 2022 ou mais n
 - Legendas animadas com MOGRT (SRT, VTT, CSV ou transcrição), títulos animados, biblioteca e SFX automático.
 - Nome e cargo (lower third): tarja com o nome de quem fala, inserida na agulha, com lista de pessoas salvas.
 - Selo **AE** e filtro na biblioteca para templates feitos no After Effects; o plugin avisa antes de usar um deles sem o After Effects instalado.
+- Instalar fontes: acha a fonte que falta no pack ou no Google Fonts e instala só para o usuário, sem senha.
 - Presets, transições, Motion Presets e animação de texto a partir dos packs que você adicionar.
 - Auto Ducking e Normalizar áudio.
 - Interface em Português, English e Español.

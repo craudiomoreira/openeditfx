@@ -324,6 +324,28 @@ Some `.mogrt` templates are made in **Premiere**, others in **After Effects**. T
 
 > **Safety:** with a red-tagged template the plugin won't start; it warns you first instead of letting Premiere open one error per caption.
 
+### Missing font: install with one click
+
+Each template uses one or more **fonts**. If a font isn't installed, Premiere replaces it and the look changes. OpenEdit FX warns you and fixes it:
+
+![Missing fonts note in the library, with the Install button.](img/en/10-fontes.png)
+
+- **In the library:** a yellow note shows how many fonts are missing, with **Install the N missing fonts**.
+- **On the chosen template:** the “Template font not installed” warning has an **Install fonts** button.
+- **On cards:** the yellow **(i)** icon marks templates with missing fonts.
+
+**What happens when you click:**
+
+1. The plugin lists the fonts it will look for and asks you to confirm.
+2. It looks **inside the pack** first (many packs ship `.ttf`/`.otf` files in a “Fonts” folder).
+3. Anything not in the pack is looked up on **Google Fonts**, Google’s free font library (needs internet).
+4. Installs **for your user only**, no admin password.
+5. Shows the result: installed fonts, the ones not found (with a web search link) and the font links that came with the pack.
+
+> **Important:** after installing, **close and reopen Premiere**. It only sees new fonts after restarting.
+
+> **Font not found?** Many template fonts are paid or personal use only. Download from the font’s site, double-click the `.ttf` or `.otf` file and click **Install**, or pick another font in the template’s **Font** field.
+
 ---
 
 ## 11. Animated titles
@@ -426,7 +448,7 @@ Nothing the plugin does is permanent, and no original media is changed. Every ti
 |---|---|
 | Captions not created in Auto Edit | Choose a template in Captions › 3. Style. |
 | 9:16 template in a 16:9 sequence | Choose a template with the sequence's aspect ratio. |
-| Template font not installed | Install it or pick another font in step 3. |
+| Template font not installed | Click **Install fonts** in the warning (step 3) and restart Premiere. If not found, install it manually or pick another font. |
 | Preset landed in the wrong place | The plugin undoes and retries. If interrupted, use Unlock tracks. |
 | Scene change doesn't work | Install ffmpeg or set its path in Settings. |
 | Low sync confidence | Check that sources recorded the same sound; pick the cleanest as reference. |

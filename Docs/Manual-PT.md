@@ -312,6 +312,28 @@ Alguns templates `.mogrt` são feitos no **Premiere** e outros no **After Effect
 
 > **Segurança:** se você escolher um template com selo vermelho e clicar em Adicionar, o plugin **não** começa: ele avisa antes, em vez de deixar o Premiere abrir um aviso de erro para cada legenda.
 
+### Fonte que falta: instalar com um clique
+
+Cada template usa uma ou mais **fontes** (o tipo de letra). Se a fonte não estiver instalada no seu computador, o Premiere troca por outra e o visual fica diferente do da prévia. O OpenEdit FX avisa e resolve isso para você:
+
+![Aviso de fontes que faltam na biblioteca, com o botão Instalar.](img/pt/10-fontes.png)
+
+- **Na biblioteca:** um aviso amarelo mostra quantas fontes faltam e o botão **Instalar as N fontes que faltam**.
+- **No template escolhido:** o aviso “Fonte do template não instalada” tem o botão **Instalar fontes**.
+- **Nos cards:** o ícone **(i)** amarelo marca os templates com fonte faltando.
+
+**O que acontece quando você clica:**
+
+1. O plugin mostra quais fontes vai procurar e pede confirmação.
+2. Procura primeiro **dentro do pack**: muitos packs trazem os arquivos de fonte (`.ttf` ou `.otf`) numa pasta “Fonts”.
+3. O que não estiver no pack ele procura no **Google Fonts**, a biblioteca de fontes gratuitas do Google (precisa de internet). Fontes muito usadas em templates, como Anton, Montserrat, Archivo Black, Titan One e IBM Plex Mono, estão lá.
+4. Instala **só para o seu usuário**, sem pedir senha de administrador.
+5. Mostra o resultado: as fontes instaladas, as que não encontrou (com um link para procurar na internet) e os links de fontes que vieram com o pack (por exemplo, um arquivo “Font links.txt”).
+
+> **Importante:** depois de instalar, **feche e abra o Premiere**. Ele só enxerga fontes novas quando reinicia.
+
+> **Fonte não encontrada?** Muitas fontes de templates são pagas ou “só para uso pessoal” e não estão no Google Fonts. Baixe no site da fonte, dê dois cliques no arquivo `.ttf` ou `.otf` e clique em **Instalar**. Ou escolha outra fonte no campo **Fonte** do template.
+
 ### Re-transcrever legendas
 
 Troca as legendas que já estão na timeline por novas com o template escolhido agora — mesmos tempos, mesma trilha.
@@ -487,7 +509,7 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 |---|---|
 | Legendas não são criadas no Auto Edit | Escolha um template em Legendas › 3. Estilo. Sem template, a etapa é pulada com aviso. |
 | “Template 9:16 numa sequência 16:9” | O texto pode cortar nas laterais: escolha um template na mesma proporção da sequência. |
-| Fonte do template não instalada | Instale a fonte ou escolha outra no seletor de fonte do passo 3. |
+| Fonte do template não instalada | Clique em **Instalar fontes** no aviso (passo 3) e reinicie o Premiere. Se não achar, instale a fonte manualmente ou escolha outra no seletor de fonte. |
 | Preset caiu no lugar errado | O plugin desfaz e tenta de novo sozinho. Se uma aplicação for interrompida, use Destravar trilhas. |
 | Mudança de cena não funciona | Instale o ffmpeg ou informe o caminho em Configurações. |
 | Sincronização com confiança baixa | Confira se as fontes gravaram o mesmo som; troque a referência para a fonte mais limpa. |

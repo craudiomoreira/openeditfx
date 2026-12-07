@@ -231,9 +231,24 @@ const E = {
   fonts(force) { if (!this._fonts || force) this._fonts = fontsLib.list(path.join(this.cacheDir, 'fonts.json')); return this._fonts; },
   fontInstalled(ps) {
     if (!ps) return true;
-    if (!this._fontSet) { this._fontSet = {}; this.fonts().forEach(f => { this._fontSet[String(f.ps).toLowerCase()] = 1; }); }
-    return !!this._fontSet[String(ps).toLowerCase()];
+    if (!this._fontSet) {
+      this._fontSet = {}; this._varSet = {};
+      this.fonts().forEach(f => {
+        this._fontSet[String(f.ps).toLowerCase()] = 1;
+        // fonte variável (Fredoka[wdth,wght].ttf): vale para todos os pesos da família
+        if (/\[/.test(path.basename(f.file || ''))) this._varSet[String(f.family).toLowerCase().replace(/[^a-z0-9]/g, '')] = 1;
+      });
+    }
+    if (this._fontSet[String(ps).toLowerCase()]) return true;
+    return !!this._varSet[String(ps).split('-')[0].toLowerCase().replace(/[^a-z0-9]/g, '')];
   },
+  /* instala as fontes que faltam (pack primeiro, depois Google Fonts) e relê a lista */
+  async installFonts(psList, mogrtPaths, online) {
+    const r = await fontsLib.installMissing(psList, mogrtPaths, { online: online !== false, tmpDir: this.tmpDir });
+    this._fonts = null; this._fontSet = null; this._varSet = null;
+    return r;
+  },
+  fontLinks(mogrtPaths) { return fontsLib.fontLinks(mogrtPaths); },
 
   sendKey(k) { return keys.sendToPremiere(this.dataDir, k); },
   reveal(p) { keys.reveal(p); },

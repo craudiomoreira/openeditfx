@@ -264,6 +264,28 @@ Algunas plantillas `.mogrt` se hacen en **Premiere** y otras en **After Effects*
 
 > **Seguridad:** con una plantilla de etiqueta roja el plugin no empieza; avisa antes, en lugar de dejar que Premiere abra un error por subtítulo.
 
+### Fuente que falta: instalar con un clic
+
+Cada plantilla usa una o más **fuentes**. Si una fuente no está instalada, Premiere la cambia por otra y el aspecto cambia. OpenEdit FX avisa y lo resuelve:
+
+![Aviso de fuentes que faltan en la biblioteca, con el botón Instalar.](img/es/10-fontes.png)
+
+- **En la biblioteca:** un aviso amarillo muestra cuántas fuentes faltan, con **Instalar las N fuentes que faltan**.
+- **En la plantilla elegida:** el aviso “Fuente de la plantilla no instalada” tiene el botón **Instalar fuentes**.
+- **En las tarjetas:** el icono **(i)** amarillo marca las plantillas con fuentes que faltan.
+
+**Qué pasa al hacer clic:**
+
+1. El plugin muestra qué fuentes buscará y pide confirmación.
+2. Busca primero **dentro del pack** (muchos traen los archivos `.ttf`/`.otf` en una carpeta “Fonts”).
+3. Lo que no esté en el pack lo busca en **Google Fonts**, la biblioteca gratuita de Google (necesita internet).
+4. Instala **solo para su usuario**, sin contraseña de administrador.
+5. Muestra el resultado: las fuentes instaladas, las no encontradas (con enlace para buscarlas) y los enlaces de fuentes que vinieron con el pack.
+
+> **Importante:** después de instalar, **cierre y abra Premiere**. Solo ve las fuentes nuevas al reiniciar.
+
+> **¿No la encontró?** Muchas fuentes de plantillas son de pago o de uso personal. Descárguela del sitio de la fuente, haga doble clic en el archivo `.ttf` u `.otf` y pulse **Instalar**, o elija otra fuente en el campo **Fuente** de la plantilla.
+
 ---
 
 ## 11. Títulos animados
@@ -323,7 +345,7 @@ Nada es definitivo y ningún medio original se modifica. Cada acción muestra la
 |---|---|
 | No se crean subtítulos en Auto Edit | Elija una plantilla en Subtítulos › 3. Estilo. |
 | Plantilla 9:16 en secuencia 16:9 | Elija una plantilla con la misma proporción. |
-| Fuente de la plantilla no instalada | Instálela o elija otra en el paso 3. |
+| Fuente de la plantilla no instalada | Haga clic en **Instalar fuentes** en el aviso (paso 3) y reinicie Premiere. Si no la encuentra, instálela a mano o elija otra fuente. |
 | El preset cayó en el lugar equivocado | El plugin deshace y reintenta. Si se interrumpe, use Desbloquear pistas. |
 | Cambio de escena no funciona | Instale ffmpeg o indique la ruta en Configuración. |
 | El panel no aparece / queda en blanco | Vea **COMO INSTALAR.html** › Problemas comunes. |
