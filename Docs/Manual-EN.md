@@ -82,13 +82,14 @@ Does the whole edit at once: syncs, cuts, captions, adds titles and zoom, and mi
 | 1. Sync cameras and audio | Runs first, as a separate phase — same as the Sync tab. |
 | 2. Remove silences | Removes long pauses on every unlocked track, keeping everything in sync. |
 | 3. Cut filler words | “uh”, “um”, “like”, “you know” and repeated words (“I I”). Done in the same cut as silences. |
-| 4. Detect cuts | Splits clips at speech pauses. |
-| 5. Automatic multicam cut | Switches camera according to who is speaking (off by default). |
-| 6. Auto Zoom | Zooms on some takes: fast, medium or smooth. |
-| 7. Create captions | MOGRT captions with the Captions tab template and style. |
-| 8. Animated titles | High-impact phrases in UPPERCASE with the title template. |
-| 9. Auto Ducking | Lowers the music under speech. |
-| 10. Normalize audio | Keeps speech at a constant level (off by default). |
+| 4. Cut retakes | When the speaker restarts a sentence, only the last take stays. Only exact, near-identical repeats are cut; review the rest in the Retakes tab. |
+| 5. Detect cuts | Splits clips at speech pauses. |
+| 6. Automatic multicam cut | Switches camera according to who is speaking (off by default). |
+| 7. Auto Zoom | Zooms on some takes: fast, medium or smooth. |
+| 8. Create captions | MOGRT captions with the Captions tab template and style. |
+| 9. Animated titles | High-impact phrases in UPPERCASE with the title template. |
+| 10. Auto Ducking | Lowers the music under speech. |
+| 11. Normalize audio | Keeps speech at a constant level (off by default). |
 
 > **Tip:** before touching the timeline the plugin asks for confirmation and copies the sequence to the **OpenEdit FX Backups** bin. Undo reverts everything at once. If a finishing step fails (e.g. no caption template) it turns red and Auto Edit continues; the summary lists the warnings.
 
@@ -170,6 +171,27 @@ Aligns several cameras and external audio (recorder, lav, phone) by waveform, wi
 | Safety margins | Milliseconds kept before and after speech. Raise it if words get clipped. |
 
 **How it works:** video, voice, titles and SFX move together — the plugin razors the edges, deletes the silent pieces and pulls each clip left by the sum of the previous gaps.
+
+### Retakes (the speaker stumbled and repeated the sentence)
+
+When people record themselves talking they often stumble, stop and start the sentence again. Each attempt is a **take**. This tool finds those repeats and keeps **only the last take**.
+
+![Retakes: the list shows what is cut (struck through) and what stays, with the time of each passage.](img/en/11-tomadas.png)
+
+**Example.** “Today I’ll show you how… uh… Today I’ll show you how to edit faster.” The plugin cuts “Today I’ll show you how… uh…” and keeps “Today I’ll show you how to edit faster.” Several attempts in a row also work: all but the last are cut.
+
+**Before you start:** import the transcript SRT (section 8).
+
+1. Open the **Retakes** tab (two arrows in a circle) or search “retake”.
+2. Pick the **Strictness**: **Strict** (near-identical only), **Normal** (recommended) or **Loose** (finds attempts with more different words; review carefully).
+3. Click **Find retakes**.
+4. **Review the list**: **Cut** (struck through), **Keep**, time and seconds removed. **Exact time** (green) means the cut is on a transcript block start; **Approximate time** (yellow) means the word time is estimated, so those come **unchecked**.
+5. Click **▶** to move the playhead to 1 s before the passage and press **space** in Premiere to listen.
+6. Uncheck what you don’t want and click **Cut N checked**. All tracks stay in sync and the transcript is adjusted.
+
+> **Style, not a mistake?** Intentionally similar sentences (“I think this is good. I think that is bad.”) are not cut: a repeat only counts when the first attempt appears almost whole, in order, at the start of the second.
+
+> **In Auto Edit:** turn on **Cut retakes**. Only exact, near-identical repeats are cut there. **Mistake?** Use the panel’s Undo or Ctrl+Z.
 
 ---
 

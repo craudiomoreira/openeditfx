@@ -80,13 +80,14 @@ Hace toda la edición de una vez: sincroniza, corta, subtitula, añade títulos 
 | 1. Sincronizar cámaras y audio | Corre antes que todo, como fase separada — igual que la pestaña Sincronizar. |
 | 2. Eliminar silencios | Quita las pausas largas en todas las pistas desbloqueadas, manteniendo la sincronía. |
 | 3. Cortar muletillas | “eh”, “este”, “o sea”, “bueno” y palabras repetidas. Va en el mismo corte que los silencios. |
-| 4. Detectar cortes | Divide los clips en las pausas del habla. |
-| 5. Corte multicámara automático | Cambia de cámara según quién habla (desactivado por defecto). |
-| 6. Auto Zoom | Zoom en algunas tomas: rápido, medio o suave. |
-| 7. Crear subtítulos | Subtítulos MOGRT con la plantilla y el estilo de la pestaña Subtítulos. |
-| 8. Títulos animados | Frases de impacto en MAYÚSCULAS con la plantilla de título. |
-| 9. Auto Ducking | Baja la música cuando hay voz. |
-| 10. Normalizar audio | Deja la voz en un nivel constante (desactivado por defecto). |
+| 4. Cortar tomas repetidas | Cuando la persona reinicia la frase, queda solo la última toma. Solo corta repeticiones casi idénticas con tiempo exacto; las demás se revisan en la pestaña Tomas repetidas. |
+| 5. Detectar cortes | Divide los clips en las pausas del habla. |
+| 6. Corte multicámara automático | Cambia de cámara según quién habla (desactivado por defecto). |
+| 7. Auto Zoom | Zoom en algunas tomas: rápido, medio o suave. |
+| 8. Crear subtítulos | Subtítulos MOGRT con la plantilla y el estilo de la pestaña Subtítulos. |
+| 9. Títulos animados | Frases de impacto en MAYÚSCULAS con la plantilla de título. |
+| 10. Auto Ducking | Baja la música cuando hay voz. |
+| 11. Normalizar audio | Deja la voz en un nivel constante (desactivado por defecto). |
 
 > **Consejo:** antes de tocar la línea de tiempo el plugin pide confirmación y copia la secuencia en el bin **OpenEdit FX Backups**. Deshacer revierte todo de una vez.
 
@@ -149,6 +150,27 @@ Después, para editar en multicámara: seleccione los clips › Clip › Anidar 
 | Silencio mínimo | Las pausas menores se quedan. |
 | Umbral de volumen | Automático o manual en dB. |
 | Márgenes de seguridad | Milisegundos preservados antes y después del habla. |
+
+### Tomas repetidas (la persona se equivocó y repitió la frase)
+
+Al grabarse hablando es común equivocarse, parar y empezar la frase de nuevo. Cada intento es una **toma** (*take*). Esta herramienta encuentra esas repeticiones y deja **solo la última toma**.
+
+![Tomas repetidas: la lista muestra lo que sale (tachado) y lo que queda, con el tiempo de cada tramo.](img/es/11-tomadas.png)
+
+**Ejemplo.** “Hoy les voy a mostrar cómo… eh… Hoy les voy a mostrar cómo editar más rápido.” El plugin corta “Hoy les voy a mostrar cómo… eh…” y queda “Hoy les voy a mostrar cómo editar más rápido.” También funciona con varios intentos seguidos: salen todos menos el último.
+
+**Antes de empezar:** importe el SRT de la transcripción (sección 8).
+
+1. Abra la pestaña **Tomas repetidas** (dos flechas en círculo) o busque “toma”.
+2. Elija el **Rigor**: **Riguroso** (solo casi idénticas), **Normal** (recomendado) o **Suelto** (encuentra intentos con más palabras distintas; revise con atención).
+3. Haga clic en **Buscar tomas repetidas**.
+4. **Revise la lista**: **Sale** (tachado), **Queda**, tiempo y segundos quitados. **Tiempo exacto** (verde): el corte cae al inicio de un bloque; **Tiempo aproximado** (amarillo): el tiempo de la palabra es estimado, por eso viene **desmarcado**.
+5. Haga clic en **▶** para llevar el cabezal 1 s antes del tramo y pulse **espacio** en Premiere para escuchar.
+6. Desmarque lo que no quiera y haga clic en **Cortar N marcadas**. Todas las pistas quedan sincronizadas y la transcripción se ajusta.
+
+> **¿Estilo y no error?** Las frases parecidas a propósito (“Creo que esto es bueno. Creo que aquello es malo.”) no se cortan: solo cuenta como repetición cuando el primer intento aparece casi entero, en orden, al inicio del segundo.
+
+> **En Auto Edit:** active **Cortar tomas repetidas**. Ahí solo salen las repeticiones casi idénticas con tiempo exacto. **¿Se equivocó?** Use Deshacer del panel o Ctrl+Z.
 
 ---
 

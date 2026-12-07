@@ -23,6 +23,7 @@ const textanim = require('./textanim');
 const motionpresets = require('./motionpresets');
 const zoomLib = require('./zoom');
 const fillersLib = require('./fillers');
+const retakesLib = require('./retakes');
 const multicamLib = require('./multicam');
 const packdirs = require('./packdirs');
 const fontsLib = require('./fonts');
@@ -205,6 +206,13 @@ const E = {
     const t = transcript || this.lastTranscript();
     if (!t || !t.words || !t.words.length) { const e = new Error('NO_TRANSCRIPT'); e.code = 'NO_TRANSCRIPT'; throw e; }
     return fillersLib.detect(t, this.env(), opts.offset || 0, opts);
+  },
+
+  /* ---------- tomadas repetidas (fica a última) ---------- */
+  retakes(transcript, opts) {
+    const t = transcript || this.lastTranscript();
+    if (!t || !t.words || !t.words.length) { const e = new Error('NO_TRANSCRIPT'); e.code = 'NO_TRANSCRIPT'; throw e; }
+    return retakesLib.detect(t, opts || {});
   },
 
   /* ---------- corte multicâmera ---------- */

@@ -88,13 +88,14 @@ Faz a edição inteira de uma vez: sincroniza, corta, legenda, coloca títulos, 
 | 1. Sincronizar câmeras e áudio | Roda antes de tudo, como uma fase separada — igual à aba Sincronizar. |
 | 2. Remover silêncios | Tira as pausas longas em todas as trilhas destravadas, mantendo tudo sincronizado. |
 | 3. Cortar vícios de linguagem | “ãh”, “é…”, “hum”, “tipo”, “né” e palavras repetidas (“eu eu”). Vai no mesmo corte dos silêncios. |
-| 4. Detectar cortes | Divide os clipes nas pausas da fala. |
-| 5. Corte multicâmera automático | Troca de câmera conforme quem está falando (desligado por padrão). |
-| 6. Auto Zoom | Zoom em alguns takes: rápido, médio ou suave. |
-| 7. Criar legendas | Legendas MOGRT com o template e estilo da aba Legendas. |
-| 8. Títulos animados | Frases de impacto em MAIÚSCULAS com o template de título. |
-| 9. Auto Ducking | Abaixa a música quando há fala. |
-| 10. Normalizar áudio | Deixa a fala num nível constante (desligado por padrão). |
+| 4. Cortar tomadas repetidas | Quando a pessoa erra e recomeça a frase, fica só a última tomada. Só corta as repetições quase idênticas com tempo exato; as outras você confere na aba Tomadas repetidas. |
+| 5. Detectar cortes | Divide os clipes nas pausas da fala. |
+| 6. Corte multicâmera automático | Troca de câmera conforme quem está falando (desligado por padrão). |
+| 7. Auto Zoom | Zoom em alguns takes: rápido, médio ou suave. |
+| 8. Criar legendas | Legendas MOGRT com o template e estilo da aba Legendas. |
+| 9. Títulos animados | Frases de impacto em MAIÚSCULAS com o template de título. |
+| 10. Auto Ducking | Abaixa a música quando há fala. |
+| 11. Normalizar áudio | Deixa a fala num nível constante (desligado por padrão). |
 
 > **Dica:** antes de mexer na timeline o plugin pede confirmação e faz uma cópia da sequência na bin **OpenEdit FX Backups**. O botão Desfazer volta tudo de uma vez. Se uma etapa de acabamento falhar (por exemplo, sem template de legenda), ela fica vermelha e o Auto Edit continua; o resumo lista os avisos.
 
@@ -178,6 +179,41 @@ Detecta as pausas pelo volume do áudio e remove os trechos, fechando os buracos
 | Margens de segurança | Milissegundos preservados antes e depois da fala. Aumente se as palavras estiverem sendo cortadas. |
 
 **Como funciona:** vídeo, voz, títulos e SFX andam juntos — o plugin corta nas bordas, apaga os pedaços de silêncio e puxa cada clipe para a esquerda pela soma dos trechos anteriores.
+
+### Tomadas repetidas (a pessoa errou e repetiu a frase)
+
+Quando alguém grava falando, é comum errar, parar e começar a frase de novo. Cada tentativa é uma **tomada** (em inglês, *take*). Esta ferramenta acha essas repetições e deixa **só a última tomada**, que normalmente é a certa.
+
+![Tomadas repetidas: a lista mostra o que sai (riscado) e o que fica, com o tempo de cada trecho.](img/pt/11-tomadas.png)
+
+**Exemplo.** A pessoa disse: “Hoje eu vou mostrar como… é… Hoje eu vou mostrar como editar mais rápido.” O plugin corta “Hoje eu vou mostrar como… é…” e fica só “Hoje eu vou mostrar como editar mais rápido.” Também funciona com várias tentativas seguidas (“O primeiro passo é abrir o… O primeiro passo é… O primeiro passo é abrir o painel”): saem as duas primeiras.
+
+**Antes de começar:** importe o SRT da transcrição (seção 8). A ferramenta lê o texto para achar as repetições.
+
+**Passo a passo**
+
+1. Abra a aba **Tomadas repetidas** (ícone de duas setas em círculo) ou procure “tomada” na busca.
+2. Escolha o **Rigor**:
+
+| Opção | Quando usar |
+|---|---|
+| **Rigoroso** | Só repetições quase idênticas. Menos itens, quase nenhum engano. |
+| **Normal** (recomendado) | Equilíbrio. |
+| **Solto** | Acha também tentativas com mais palavras diferentes. Confira com mais atenção. |
+
+3. Clique em **Procurar tomadas repetidas**.
+4. **Confira a lista.** Cada item mostra:
+   - **Sai:** o trecho que será cortado (riscado);
+   - **Fica:** o começo da tomada que fica;
+   - o tempo na timeline e quantos segundos saem;
+   - **Tempo exato** (verde): o corte cai no começo de um bloco da transcrição, então o tempo é preciso;
+   - **Tempo aproximado** (amarelo): o corte cai no meio de um bloco e o tempo da palavra é estimado. Esses itens vêm **desmarcados**: ouça antes de marcar.
+5. Para ouvir, clique em **▶** no item: a agulha vai para 1 segundo antes do trecho. Aperte **espaço** no Premiere.
+6. Desmarque o que não quer cortar e clique em **Cortar N marcadas**. O corte vale para todas as trilhas, sem perder a sincronia, e a transcrição é ajustada para as legendas continuarem certas.
+
+> **Não é erro, é estilo?** Frases parecidas de propósito (“Eu acho que isso é bom. Eu acho que aquilo é ruim.”) não são cortadas: o plugin só considera repetição quando a primeira tentativa aparece quase inteira, na mesma ordem, no começo da segunda.
+
+> **No Auto Edit:** ligue a etapa **Cortar tomadas repetidas**. Ali só saem as repetições quase idênticas com tempo exato; as outras ficam para você conferir nesta aba. **Errou?** Use o Desfazer do painel ou Ctrl+Z.
 
 ---
 
@@ -540,6 +576,7 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 | Auto Edit | Edição automática: roda várias etapas seguidas (silêncios, cortes, legendas, títulos, áudio). |
 | Remover silêncios | Apagar os trechos sem fala. |
 | Vícios de linguagem | “É…”, “tipo”, “né”: palavras de enchimento que o plugin pode cortar. |
+| Tomada (take) | Cada vez que a pessoa grava a mesma frase. Quando erra e repete, a primeira tentativa é uma “tomada repetida”. |
 | Multicâmera | Vídeo gravado com mais de uma câmera ao mesmo tempo. |
 | Sincronizar | Alinhar câmeras e áudio para ficarem no mesmo tempo. |
 | Auto Zoom | Aproximações automáticas na imagem para dar ritmo. |

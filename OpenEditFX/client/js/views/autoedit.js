@@ -8,7 +8,7 @@ Views.autoedit = Self = {
     a.forEach(function (r) { var l = out[out.length - 1]; if (l && r.start <= l.end + 0.01) l.end = Math.max(l.end, r.end); else out.push({ start: r.start, end: r.end }); });
     return out;
   },
-  STEPS: ['sync', 'silences', 'fillers', 'cuts', 'multicam', 'zoom', 'captions', 'titles', 'ducking', 'normalize'],
+  STEPS: ['sync', 'silences', 'fillers', 'retakes', 'cuts', 'multicam', 'zoom', 'captions', 'titles', 'ducking', 'normalize'],
   /*
    * Fluxos salvos (opcional — nasce desligado): guardam as escolhas de todas as etapas
    * e aplicam/rodam com um clique. Ficam de fora as coisas de UMA sequência (trilhas escolhidas,
@@ -18,7 +18,7 @@ Views.autoedit = Self = {
     'captionStyle', 'capUi', 'capProc', 'capFit', 'capPos', 'capHl', 'capClearUnused', 'capAskOverwrite',
     'zoomSpeed', 'zoomDensity',
     'thresholdDb', 'sensitivity', 'padBefore', 'padAfter', 'minSilence', 'minPause', 'minClip', 'cutSensitivity',
-    'fillerHes', 'fillerOff', 'fillerRepeats', 'fillerWords',
+    'fillerHes', 'fillerOff', 'fillerRepeats', 'fillerWords', 'retakeLevel',
     'normalizeTarget', 'duckAmount', 'duckAttack', 'duckRelease', 'protectMusic'],
   snapshot: function () {
     var o = {};
@@ -166,7 +166,7 @@ Views.autoedit = Self = {
     try { Ops.needEngine(); } catch (e) { showError(e); return; }
 
     // linha do tempo visual: análise + etapas ativas + final
-    var needTx = ae.captions || ae.titles || ae.fillers;
+    var needTx = ae.captions || ae.titles || ae.fillers || ae.retakes;
     var needAudio = ae.silences || ae.cuts || ae.ducking || ae.normalize || needTx;
     // antes da análise: sincronizar
     var PRE = ['sync'];
@@ -186,7 +186,7 @@ Views.autoedit = Self = {
         $('#aeBar', root).firstElementChild.style.width = Math.round(p * 100) + '%';
         var c = clipEl(plan[stepIdx]); if (c) c.style.setProperty('--w', Math.round((local == null ? 0.5 : local) * 100) + '%');
       };
-      var ctx = { transcript: Engine.lastTranscript(), counts: { synced: 0, zoomed: 0, fillers: 0, mcCuts: 0, clips: 0, silences: 0, silenceSec: 0, cuts: 0, captions: 0, titles: 0, ducked: 0 }, removed: [], warnings: [], backup: false };
+      var ctx = { transcript: Engine.lastTranscript(), counts: { synced: 0, zoomed: 0, fillers: 0, retakes: 0, mcCuts: 0, clips: 0, silences: 0, silenceSec: 0, cuts: 0, captions: 0, titles: 0, ducked: 0 }, removed: [], warnings: [], backup: false };
 
       task(root, 'aeBox', function (ctl) {
         // usa a barra própria do Auto Edit
@@ -251,16 +251,19 @@ Views.autoedit = Self = {
               // vícios de linguagem: só os que têm pausa clara (os incertos ficam para a aba Silêncios)
               ctx.fillers = [];
               if (ae.fillers && ctx.transcript) { try { ctx.fillers = Engine.fillers(ctx.transcript, Views.fillers.opts(a.offset)).filter(function (x) { return x.on; }); } catch (eF) { ctx.fillers = []; } }
+              // tomadas repetidas: só as marcadas com certeza (as outras ficam para conferir na aba Tomadas)
+              ctx.retakes = [];
+              if (ae.retakes && ctx.transcript) { try { ctx.retakes = Engine.retakes(ctx.transcript, Views.retakes.opts()).filter(function (x) { return x.on; }); } catch (eR) { ctx.retakes = []; } }
                           });
           },
           silences: function () {
             ctl.msg(t('step.detectSilences'));
             // silêncios + vícios num corte só (os tempos dos dois são da mesma timeline)
-            var fil = ae.fillers ? (ctx.fillers || []) : [], ranges = Self.mergeRanges(ctx.silences.concat(fil));
-            ctx.fillersDone = true; ctx.counts.fillers = fil.length;
+            var fil = ae.fillers ? (ctx.fillers || []) : [], rtk = ae.retakes ? (ctx.retakes || []) : [], ranges = Self.mergeRanges(ctx.silences.concat(fil, rtk));
+            ctx.fillersDone = true; ctx.counts.fillers = fil.length; ctx.retakesDone = true; ctx.counts.retakes = rtk.length;
             if (!ranges.length) return Promise.resolve();
             return backup().then(function () { return Ops.removeRanges(ranges, ctl); }).then(function (r) {
-              ctx.removed = ranges; ctx.counts.silences = Math.max(0, r.removed - fil.length); ctx.counts.silenceSec = r.seconds;
+              ctx.removed = ranges; ctx.counts.silences = Math.max(0, r.removed - fil.length - rtk.length); ctx.counts.silenceSec = r.seconds;
             });
           },
           fillers: function () {
@@ -268,8 +271,19 @@ Views.autoedit = Self = {
             if (!ctx.transcript) { ctx.warnings.push(t('ae.skip.fillers')); return Promise.resolve(); }
             var fil = ctx.fillers || [];
             ctx.counts.fillers = fil.length;
-            if (!fil.length) return Promise.resolve();
-            return backup().then(function () { return Ops.removeRanges(Self.mergeRanges(fil), ctl); }).then(function () { ctx.removed = Self.mergeRanges(fil); });
+            var rtk2 = ae.retakes ? (ctx.retakes || []) : [], all = Self.mergeRanges(fil.concat(rtk2));
+            ctx.retakesDone = true; ctx.counts.retakes = rtk2.length;
+            if (!all.length) return Promise.resolve();
+            return backup().then(function () { return Ops.removeRanges(all, ctl); }).then(function () { ctx.removed = all; });
+          },
+          retakes: function () {
+            if (ctx.retakesDone) return Promise.resolve();
+            if (!ctx.transcript) { ctx.warnings.push(t('ae.skip.retakes')); return Promise.resolve(); }
+            var rtk = ctx.retakes || [];
+            ctx.counts.retakes = rtk.length;
+            if (!rtk.length) return Promise.resolve();
+            var rr = Self.mergeRanges(rtk);
+            return backup().then(function () { return Ops.removeRanges(rr, ctl); }).then(function () { ctx.removed = rr; });
           },
           multicam: function () {
             var ready = Views.multicam._tracks || S.v.multicam ? Promise.resolve() : Host.call('mcTracks').then(function (r) { Views.multicam._tracks = r; });
@@ -328,7 +342,7 @@ Views.autoedit = Self = {
             stepIdx = i;
             var c = clipEl(k); c.classList.add('run');
             ctl.msg(t('ae.s.' + k)); setPct(0.1);
-            var soft = ['sync', 'fillers', 'multicam', 'zoom', 'captions', 'titles', 'ducking', 'normalize', 'cuts'].indexOf(k) >= 0;
+            var soft = ['sync', 'fillers', 'retakes', 'multicam', 'zoom', 'captions', 'titles', 'ducking', 'normalize', 'cuts'].indexOf(k) >= 0;
             return R[k]().catch(function (e) {
               // etapas "de acabamento" não derrubam o Auto Edit inteiro: avisam e seguem
               if (!soft || e.code === 'CANCELLED' || e.message === 'CANCELLED') throw e;
@@ -355,7 +369,7 @@ Views.autoedit = Self = {
     var c = ctx.counts;
     var item = function (n, k) { return '<div><b>' + n + '</b><span>' + esc(t(k)) + '</span></div>'; };
     $('#aeSummary', root).innerHTML = '<section class="card" style="margin-top:10px"><div class="done-title">' + icon('check') + esc(t('ae.done')) + '</div>' +
-      '<div class="summary">' + (c.synced ? item(c.synced, 'sum.synced') : '') + (c.fillers ? item(c.fillers, 'sum.fillers') : '') + (c.mcCuts ? item(c.mcCuts, 'sum.mcCuts') : '') + item(c.clips, 'sum.clips') + item(c.silences, 'sum.silences') + item(c.cuts, 'sum.cuts') +
+      '<div class="summary">' + (c.synced ? item(c.synced, 'sum.synced') : '') + (c.fillers ? item(c.fillers, 'sum.fillers') : '') + (c.retakes ? item(c.retakes, 'sum.retakes') : '') + (c.mcCuts ? item(c.mcCuts, 'sum.mcCuts') : '') + item(c.clips, 'sum.clips') + item(c.silences, 'sum.silences') + item(c.cuts, 'sum.cuts') +
       item(c.captions, 'sum.captions') + item(c.titles, 'sum.titles') + item(c.ducked, 'sum.ducked') + (c.zoomed ? item(c.zoomed, 'sum.zoomed') : '') + '</div>' +
       (c.silenceSec ? '<p class="hint">' + esc(t('sum.saved', { s: fmtDur(c.silenceSec) })) + '</p>' : '') +
       ctx.warnings.map(function (w) { return '<div class="note">' + icon('info') + '<span>' + esc(w) + '</span></div>'; }).join('') +
