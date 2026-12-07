@@ -980,5 +980,14 @@
   "font.missHint": "Essas fontes não são do Google Fonts (muitas são pagas ou de uso pessoal). Baixe no site da fonte, dê dois cliques no arquivo .ttf ou .otf e clique em Instalar. Ou escolha outra fonte no campo Fonte do template.",
   "font.search": "procurar na internet",
   "font.links": "Links de fontes que vieram com o pack:",
-  "font.close": "Fechar"
+  "font.close": "Fechar",
+  "font.confirmFolders": "Também procura nas suas pastas de fontes: {dirs}",
+  "font.progStart": "Procurando nas pastas dos templates…",
+  "font.progList": "Listando arquivos de fonte… {n} encontrados",
+  "font.progRead": "Lendo fontes: {i} de {n} (só na primeira vez; depois fica guardado)",
+  "font.fromFolder": "da sua pasta de fontes",
+  "font.folderHint": "Tem as fontes guardadas no computador ou num HD externo? Escolha a pasta: o plugin procura em todas as subpastas e instala as que achar. A pasta fica salva e entra nas próximas buscas.",
+  "font.folderPick": "Procurar numa pasta do PC…",
+  "font.folderSaved": "Pastas de fontes salvas:",
+  "font.folderRemove": "Tirar da lista"
 }

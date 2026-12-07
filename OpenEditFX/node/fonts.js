@@ -260,6 +260,62 @@ async function fromGoogle(ps, tmpDir) {
   return [];
 }
 
+
+/*
+ * Pastas de fontes do usuário (ex.: um HD externo só de fontes).
+ * Índice por pasta (arquivo -> nomes) guardado em cache: a primeira busca lê tudo,
+ * as próximas só leem arquivos novos ou alterados. Assíncrono para não travar o painel.
+ */
+async function indexFolder(dir, cacheDir, onProgress) {
+  const key = norm(dir).slice(-80) + '-' + require('crypto').createHash('md5').update(String(dir).toLowerCase()).digest('hex').slice(0, 8);
+  const cacheFile = path.join(cacheDir, 'font-index-' + key + '.json');
+  let old = {};
+  try { old = JSON.parse(fs.readFileSync(cacheFile, 'utf8')).files || {}; } catch (e) {}
+  const files = [];
+  const stack = [[dir, 0]];
+  let seenDirs = 0;
+  while (stack.length) {
+    const [d, depth] = stack.pop();
+    let list = []; try { list = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { continue; }
+    if (++seenDirs % 200 === 0) { onProgress && onProgress({ phase: 'list', n: files.length }); await new Promise(r => setImmediate(r)); }
+    for (const e of list) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { if (depth < 12 && !/^(\$recycle\.bin|system volume information|node_modules|\.git)$/i.test(e.name)) stack.push([p, depth + 1]); }
+      else if (EXT.includes(path.extname(e.name).toLowerCase())) files.push(p);
+    }
+    if (files.length > 300000) break;
+  }
+  const idx = {};
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    let st; try { st = fs.statSync(f); } catch (e) { continue; }
+    const sig = st.size + ':' + Math.round(st.mtimeMs);
+    const o = old[f];
+    idx[f] = o && o.sig === sig ? o : { sig, names: readFontFile(f).map(n => ({ ps: n.ps, family: n.family, style: n.style, full: n.full })) };
+    if (i % 300 === 0) { onProgress && onProgress({ phase: 'read', i, n: files.length }); await new Promise(r => setImmediate(r)); }
+  }
+  try { fs.mkdirSync(cacheDir, { recursive: true }); fs.writeFileSync(cacheFile, JSON.stringify({ dir, at: Date.now(), files: idx })); } catch (e) {}
+  return idx;
+}
+/* procura cada fonte nas pastas do usuário -> { ps: arquivo } */
+async function findInFolders(psList, folders, cacheDir, onProgress) {
+  const out = {};
+  for (const dir of folders || []) {
+    if (!dir || !psList.some(ps => !out[ps])) break;
+    try { if (!fs.statSync(dir).isDirectory()) continue; } catch (e) { continue; }   // HD desconectado
+    const idx = await indexFolder(dir, cacheDir, onProgress);
+    // prefere arquivo estático com o nome exato; fonte variável só se não houver outro
+    for (const pass of [false, true]) {
+      for (const [f, v] of Object.entries(idx)) {
+        const variable = /\[/.test(path.basename(f));
+        if (variable !== pass) continue;
+        psList.forEach(ps => { if (!out[ps] && fileHas(v.names, ps, f)) out[ps] = f; });
+      }
+    }
+  }
+  return out;
+}
+
 /*
  * Instala as fontes que faltam. Para cada nome PostScript:
  *   1) arquivo de fonte no pack (perto do template)  2) Google Fonts (se online)
@@ -268,11 +324,13 @@ async function fromGoogle(ps, tmpDir) {
 async function installMissing(psList, nearPaths, opts) {
   opts = opts || {};
   const results = [], todo = [...new Set((psList || []).filter(Boolean))];
-  const local = findInPacks(todo, nearPaths);
+  const local = opts.skipPacks ? {} : findInPacks(todo, nearPaths);
+  const mine = (opts.folders || []).length ? await findInFolders(todo.filter(ps => !local[ps]), opts.folders, opts.cacheDir || os.tmpdir(), opts.onProgress) : {};
   const done = {};
   for (const ps of todo) {
-    if (local[ps]) {
-      try { if (!done[local[ps]]) done[local[ps]] = installFile(local[ps]); results.push({ ps, how: 'pack', files: [done[local[ps]]] }); continue; }
+    const hit = local[ps] || mine[ps];
+    if (hit) {
+      try { if (!done[hit]) done[hit] = installFile(hit); results.push({ ps, how: local[ps] ? 'pack' : 'folder', files: [done[hit]] }); continue; }
       catch (e) { results.push({ ps, how: null, error: String(e.message || e) }); continue; }
     }
     if (opts.online) {
@@ -286,4 +344,4 @@ async function installMissing(psList, nearPaths, opts) {
   return { results, links: fontLinks(nearPaths), installed: results.filter(r => r.how).length };
 }
 
-module.exports = { fromGoogle, googleNames, styleOf, list, readFontFile, fontDirs, installMissing, findInPacks, fontLinks, installFile, userFontDir };
+module.exports = { indexFolder, findInFolders, fromGoogle, googleNames, styleOf, list, readFontFile, fontDirs, installMissing, findInPacks, fontLinks, installFile, userFontDir };

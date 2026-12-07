@@ -326,11 +326,14 @@ Cada template usa uma ou mais **fontes** (o tipo de letra). Se a fonte não esti
 
 1. O plugin mostra quais fontes vai procurar e pede confirmação.
 2. Procura primeiro **dentro do pack**: muitos packs trazem os arquivos de fonte (`.ttf` ou `.otf`) numa pasta “Fonts”.
-3. O que não estiver no pack ele procura no **Google Fonts**, a biblioteca de fontes gratuitas do Google (precisa de internet). Fontes muito usadas em templates, como Anton, Montserrat, Archivo Black, Titan One e IBM Plex Mono, estão lá.
-4. Instala **só para o seu usuário**, sem pedir senha de administrador.
-5. Mostra o resultado: as fontes instaladas, as que não encontrou (com um link para procurar na internet) e os links de fontes que vieram com o pack (por exemplo, um arquivo “Font links.txt”).
+3. Depois procura nas **suas pastas de fontes** (veja abaixo), se você tiver salvo alguma.
+4. O que ainda faltar ele procura no **Google Fonts**, a biblioteca de fontes gratuitas do Google (precisa de internet). Fontes muito usadas em templates, como Anton, Montserrat, Archivo Black, Titan One e IBM Plex Mono, estão lá.
+5. Instala **só para o seu usuário**, sem pedir senha de administrador.
+6. Mostra o resultado: as fontes instaladas, as que não encontrou (com um link para procurar na internet) e os links de fontes que vieram com o pack (por exemplo, um arquivo “Font links.txt”).
 
 > **Importante:** depois de instalar, **feche e abra o Premiere**. Ele só enxerga fontes novas quando reinicia.
+
+> **Tem um HD só de fontes?** Na janela de resultado, clique em **Procurar numa pasta do PC…** e escolha a pasta (por exemplo, o HD externo). O plugin procura em todas as subpastas e instala o que achar. A primeira busca lê todos os arquivos e pode levar alguns minutos num HD grande; depois o índice fica guardado e as próximas buscas são rápidas. A pasta fica salva e entra automaticamente nas próximas instalações (com o HD conectado). Para tirar uma pasta da lista, clique no **×** ao lado dela. Fontes dentro de arquivos `.zip` não são lidas: descompacte antes.
 
 > **Fonte não encontrada?** Muitas fontes de templates são pagas ou “só para uso pessoal” e não estão no Google Fonts. Baixe no site da fonte, dê dois cliques no arquivo `.ttf` ou `.otf` e clique em **Instalar**. Ou escolha outra fonte no campo **Fonte** do template.
 

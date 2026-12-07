@@ -121,40 +121,78 @@ Views.captions = {
       ps = this.missingFonts(m); paths = [m.path];
     }
     if (!ps.length || !Engine || !Engine.installFonts) return;
-    confirmBox(t('font.confirmTitle'), t('font.confirm', { fonts: ps.join(', ') }), t('font.install')).then(function (go) {
+    var folders = S.v.fontFolders || [];
+    var msg = t('font.confirm', { fonts: ps.join(', ') }) + (folders.length ? ' ' + t('font.confirmFolders', { dirs: folders.join(', ') }) : '');
+    confirmBox(t('font.confirmTitle'), msg, t('font.install')).then(function (go) {
       if (!go) return;
-      var label = btn.innerHTML;
-      btn.disabled = true; btn.textContent = t('font.working');
-      Engine.installFonts(ps, paths, true).then(function (r) {
-        btn.disabled = false; btn.innerHTML = label;
-        self.fontResult(r, ps);
-      }, function (e) { btn.disabled = false; btn.innerHTML = label; toast('err', t('font.fail'), String(e && e.message || e).slice(0, 140)); });
+      self.runFontInstall(ps, paths, { online: true, folders: folders });
     });
   },
-  fontResult: function (r, ps) {
+  /* janela de progresso + instalação (pack, pastas do usuário, Google Fonts) */
+  runFontInstall: function (ps, paths, o) {
+    var self = this;
+    var pm = h('<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true"><h4>' + esc(t('font.working')) + '</h4><p id="fontProg" class="hint">' + esc(t('font.progStart')) + '</p></div></div>');
+    document.body.appendChild(pm);
+    var pr = pm.querySelector('#fontProg');
+    var onProgress = function (x) {
+      if (!pr) return;
+      pr.textContent = x.phase === 'list' ? t('font.progList', { n: x.n }) : t('font.progRead', { i: x.i, n: x.n });
+    };
+    Engine.installFonts(ps, paths, o.online !== false, { folders: o.folders || [], skipPacks: !!o.skipPacks, onProgress: onProgress }).then(function (r) {
+      pm.remove();
+      self.fontResult(r, ps, paths);
+    }, function (e) { pm.remove(); toast('err', t('font.fail'), String(e && e.message || e).slice(0, 140)); });
+  },
+  fontResult: function (r, ps, paths) {
+    var self = this;
     var still = ps.filter(function (f) { return !Engine.fontInstalled(f); });
     var ok = (r.results || []).filter(function (x) { return x.how && still.indexOf(x.ps) < 0; });
     var odd = (r.results || []).filter(function (x) { return x.how && still.indexOf(x.ps) >= 0; });
-    var how = function (x) { return x.how === 'pack' ? t('font.fromPack') : t('font.fromGoogle'); };
+    var how = function (x) { return x.how === 'pack' ? t('font.fromPack') : x.how === 'folder' ? t('font.fromFolder') : t('font.fromGoogle'); };
     var list = function (arr, f) { return '<ul style="margin:4px 0 10px;padding-left:18px">' + arr.map(f).join('') + '</ul>'; };
     var html = '<h4>' + esc(t('font.resultTitle')) + '</h4><div style="max-height:60vh;overflow:auto">';
     if (ok.length) html += '<p><b>' + esc(t('font.okN', { n: ok.length })) + '</b></p>' + list(ok, function (x) { return '<li>' + esc(x.ps) + ' <small style="opacity:.7">(' + esc(how(x)) + ')</small></li>'; }) +
       '<div class="note" style="margin-bottom:10px">' + icon('info') + '<span>' + esc(t('font.restart')) + '</span></div>';
     if (odd.length) html += '<p><b>' + esc(t('font.oddN', { n: odd.length })) + '</b></p><p class="hint">' + esc(t('font.oddHint')) + '</p>' + list(odd, function (x) { return '<li>' + esc(x.ps) + '</li>'; });
     var notFound = still.filter(function (f) { return !odd.some(function (x) { return x.ps === f; }); });
+    var retry = still.slice();   // inclui as de nome diferente: no HD pode estar o arquivo exato
     if (notFound.length) {
       html += '<p><b>' + esc(t('font.missN', { n: notFound.length })) + '</b></p>' + list(notFound, function (f) {
         return '<li>' + esc(f) + ' <a href="#" data-url="https://www.google.com/search?q=' + encodeURIComponent(String(f).replace(/-/g, ' ') + ' font') + '">' + esc(t('font.search')) + '</a></li>';
       }) + '<p class="hint">' + esc(t('font.missHint')) + '</p>';
     }
+    if (retry.length) {
+      var folders = S.v.fontFolders || [];
+      html += '<div class="note" style="margin:4px 0 10px">' + icon('folder') + '<span>' + esc(t('font.folderHint')) +
+        '<br><button class="btn sm" style="margin-top:6px" data-fdir="pick">' + icon('folder') + esc(t('font.folderPick')) + '</button>' +
+        (folders.length ? '<br><small style="opacity:.75">' + esc(t('font.folderSaved')) + '</small>' + folders.map(function (d, i) {
+          return '<br><small>' + esc(d) + ' <a href="#" data-fdir-rm="' + i + '" data-tip="' + esc(t('font.folderRemove')) + '">×</a></small>';
+        }).join('') : '') + '</span></div>';
+    }
     if ((r.links || []).length) html += '<p><b>' + esc(t('font.links')) + '</b></p>' + list(r.links, function (l) { return '<li><a href="#" data-url="' + esc(l.url) + '">' + esc(l.name) + '</a></li>'; });
     html += '</div><div class="btns"><button class="btn primary" data-a="1">' + esc(t('font.close')) + '</button></div>';
     var mm = h('<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>');
     document.body.appendChild(mm);
-    var close = function () { mm.remove(); var v = $('#main .view'); if (v && $('#capStyle', v)) Views.captions.renderStyle(v); };
+    var refresh = function () { var v = $('#main .view'); if (v && $('#capStyle', v)) Views.captions.renderStyle(v); };
+    var close = function () { mm.remove(); refresh(); };
     mm.addEventListener('click', function (e) {
       var u = e.target.closest('[data-url]');
       if (u) { e.preventDefault(); Links.open(u.getAttribute('data-url')); return; }
+      var rm = e.target.closest('[data-fdir-rm]');
+      if (rm) {
+        e.preventDefault();
+        var l = (S.v.fontFolders || []).slice(); l.splice(Number(rm.getAttribute('data-fdir-rm')), 1); S.set({ fontFolders: l });
+        mm.remove(); self.fontResult(r, ps, paths); return;
+      }
+      if (e.target.closest('[data-fdir="pick"]')) {
+        pickPath({ folder: true, title: t('font.folderPick') }).then(function (dir) {
+          if (!dir) return;
+          var l = (S.v.fontFolders || []).slice(); if (l.indexOf(dir) < 0) l.push(dir); S.set({ fontFolders: l });
+          mm.remove();
+          self.runFontInstall(retry, paths || [], { online: false, folders: [dir], skipPacks: true });
+        });
+        return;
+      }
       if (e.target.getAttribute('data-a') !== null || e.target === mm) close();
     });
   },

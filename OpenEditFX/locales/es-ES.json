@@ -980,5 +980,14 @@
   "font.missHint": "Estas fuentes no están en Google Fonts (muchas son de pago o de uso personal). Descárguelas del sitio de la fuente, haga doble clic en el archivo .ttf u .otf y pulse Instalar. O elija otra fuente en el campo Fuente de la plantilla.",
   "font.search": "buscar en internet",
   "font.links": "Enlaces de fuentes que vinieron con el pack:",
-  "font.close": "Cerrar"
+  "font.close": "Cerrar",
+  "font.confirmFolders": "También busca en sus carpetas de fuentes: {dirs}",
+  "font.progStart": "Buscando en las carpetas de las plantillas…",
+  "font.progList": "Listando archivos de fuentes… {n} encontrados",
+  "font.progRead": "Leyendo fuentes: {i} de {n} (solo la primera vez; después queda guardado)",
+  "font.fromFolder": "de su carpeta de fuentes",
+  "font.folderHint": "¿Guarda fuentes en el equipo o en un disco externo? Elija la carpeta: el plugin busca en todas las subcarpetas e instala las que encuentre. La carpeta queda guardada para las próximas búsquedas.",
+  "font.folderPick": "Buscar en una carpeta del PC…",
+  "font.folderSaved": "Carpetas de fuentes guardadas:",
+  "font.folderRemove": "Quitar de la lista"
 }

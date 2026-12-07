@@ -243,8 +243,10 @@ const E = {
     return !!this._varSet[String(ps).split('-')[0].toLowerCase().replace(/[^a-z0-9]/g, '')];
   },
   /* instala as fontes que faltam (pack primeiro, depois Google Fonts) e relê a lista */
-  async installFonts(psList, mogrtPaths, online) {
-    const r = await fontsLib.installMissing(psList, mogrtPaths, { online: online !== false, tmpDir: this.tmpDir });
+  /* opts: { online, folders: [pastas do usuário], skipPacks, onProgress } */
+  async installFonts(psList, mogrtPaths, online, opts) {
+    opts = opts || {};
+    const r = await fontsLib.installMissing(psList, mogrtPaths, { online: online !== false, tmpDir: this.tmpDir, cacheDir: this.cacheDir, folders: opts.folders || [], skipPacks: !!opts.skipPacks, onProgress: opts.onProgress });
     this._fonts = null; this._fontSet = null; this._varSet = null;
     return r;
   },

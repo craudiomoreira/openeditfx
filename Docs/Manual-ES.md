@@ -278,11 +278,14 @@ Cada plantilla usa una o más **fuentes**. Si una fuente no está instalada, Pre
 
 1. El plugin muestra qué fuentes buscará y pide confirmación.
 2. Busca primero **dentro del pack** (muchos traen los archivos `.ttf`/`.otf` en una carpeta “Fonts”).
-3. Lo que no esté en el pack lo busca en **Google Fonts**, la biblioteca gratuita de Google (necesita internet).
-4. Instala **solo para su usuario**, sin contraseña de administrador.
-5. Muestra el resultado: las fuentes instaladas, las no encontradas (con enlace para buscarlas) y los enlaces de fuentes que vinieron con el pack.
+3. Después busca en **sus carpetas de fuentes** (vea abajo), si guardó alguna.
+4. Lo que aún falte lo busca en **Google Fonts**, la biblioteca gratuita de Google (necesita internet).
+5. Instala **solo para su usuario**, sin contraseña de administrador.
+6. Muestra el resultado: las fuentes instaladas, las no encontradas (con enlace para buscarlas) y los enlaces de fuentes que vinieron con el pack.
 
 > **Importante:** después de instalar, **cierre y abra Premiere**. Solo ve las fuentes nuevas al reiniciar.
+
+> **¿Tiene un disco solo de fuentes?** En la ventana de resultado, haga clic en **Buscar en una carpeta del PC…** y elija la carpeta (p. ej. el disco externo). El plugin busca en todas las subcarpetas e instala lo que encuentre. La primera búsqueda lee todos los archivos y puede tardar unos minutos en un disco grande; después el índice queda guardado y las siguientes son rápidas. La carpeta queda guardada y se usa automáticamente (con el disco conectado). Haga clic en **×** para quitarla. Las fuentes dentro de archivos `.zip` no se leen: descomprímalos antes.
 
 > **¿No la encontró?** Muchas fuentes de plantillas son de pago o de uso personal. Descárguela del sitio de la fuente, haga doble clic en el archivo `.ttf` u `.otf` y pulse **Instalar**, o elija otra fuente en el campo **Fuente** de la plantilla.
 

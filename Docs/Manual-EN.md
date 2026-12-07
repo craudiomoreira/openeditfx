@@ -338,11 +338,14 @@ Each template uses one or more **fonts**. If a font isn't installed, Premiere re
 
 1. The plugin lists the fonts it will look for and asks you to confirm.
 2. It looks **inside the pack** first (many packs ship `.ttf`/`.otf` files in a “Fonts” folder).
-3. Anything not in the pack is looked up on **Google Fonts**, Google’s free font library (needs internet).
-4. Installs **for your user only**, no admin password.
-5. Shows the result: installed fonts, the ones not found (with a web search link) and the font links that came with the pack.
+3. Then it searches **your font folders** (see below), if you saved any.
+4. Anything still missing is looked up on **Google Fonts**, Google’s free font library (needs internet).
+5. Installs **for your user only**, no admin password.
+6. Shows the result: installed fonts, the ones not found (with a web search link) and the font links that came with the pack.
 
 > **Important:** after installing, **close and reopen Premiere**. It only sees new fonts after restarting.
+
+> **Have a drive full of fonts?** In the result window, click **Search a folder on this PC…** and choose the folder (e.g. the external drive). The plugin searches all subfolders and installs what it finds. The first search reads every file and may take a few minutes on a large drive; then the index is saved and later searches are fast. The folder is saved and used automatically next time (with the drive connected). Click **×** to remove a folder. Fonts inside `.zip` files are not read: unzip them first.
 
 > **Font not found?** Many template fonts are paid or personal use only. Download from the font’s site, double-click the `.ttf` or `.otf` file and click **Install**, or pick another font in the template’s **Font** field.
 

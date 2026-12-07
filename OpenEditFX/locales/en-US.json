@@ -980,5 +980,14 @@
   "font.missHint": "These fonts are not on Google Fonts (many are paid or personal use). Download them from the font’s site, double-click the .ttf or .otf file and click Install. Or pick another font in the template’s Font field.",
   "font.search": "search the web",
   "font.links": "Font links that came with the pack:",
-  "font.close": "Close"
+  "font.close": "Close",
+  "font.confirmFolders": "It also searches your font folders: {dirs}",
+  "font.progStart": "Searching the template folders…",
+  "font.progList": "Listing font files… {n} found",
+  "font.progRead": "Reading fonts: {i} of {n} (first time only; then it is remembered)",
+  "font.fromFolder": "from your font folder",
+  "font.folderHint": "Do you keep fonts on this computer or an external drive? Choose the folder: the plugin searches all subfolders and installs what it finds. The folder is saved for future searches.",
+  "font.folderPick": "Search a folder on this PC…",
+  "font.folderSaved": "Saved font folders:",
+  "font.folderRemove": "Remove from list"
 }
