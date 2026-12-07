@@ -56,7 +56,7 @@ Cabeçalho, abas, busca, rodapé e as funções que valem para todas as áreas.
 | Parte | Para que serve |
 |---|---|
 | Cabeçalho | Nome e versão, busca de ferramentas (digite “whoosh”, “legenda”, “zoom”…), botão de idioma PT / EN / ES, link para a página do projeto e Configurações (engrenagem). |
-| Abas | Todas, Favoritos, Auto Edit, Silêncios, Cortes, Sound FX, Legendas, Transcrição, Áudio, Sincronizar, Motion Presets, Animação de texto, Presets e transições e Configurações. Passe o mouse para ver o nome. |
+| Abas | Todas, Favoritos, Auto Edit, Silêncios, Tomadas repetidas, Cortes, B-roll, Sound FX, Legendas, Transcrição, Áudio, Sincronizar, Motion Presets, Animação de texto, Presets e transições e Configurações. Passe o mouse para ver o nome. |
 | Rodapé | Atalhos para Transcrever, Importar SRT e Legendas; à direita, a sequência ativa (resolução, fps, duração) e as trilhas que o plugin vai usar. |
 | Barra Desfazer | Aparece no topo de cada área depois de uma ação, com a hora e o botão Desfazer. Guarda as 5 últimas ações por área. |
 | Ícone ? | Ao lado de cada opção: explica o que ela faz. |
@@ -234,6 +234,52 @@ Encontra pontos de corte naturais e divide os clipes, sem apagar nada. Você con
 | Margens | O corte fica dentro da pausa, respeitando essas margens. |
 
 > **Atenção:** Mudança de cena precisa do ffmpeg instalado. Fim de frase usa o SRT importado.
+
+### B-roll da pasta (imagens de apoio automáticas)
+
+**B-roll** são as imagens de apoio que aparecem por cima de quem está falando, para ilustrar o assunto. Exemplo: a pessoa diz “fomos para a praia” e, por 3 segundos, aparece um vídeo de praia. Programas pagos fazem isso com bancos de imagens na internet. O OpenEdit FX usa **as suas próprias pastas** de vídeos e fotos, sem internet e sem assinatura.
+
+![B-roll da pasta: a pasta com seus arquivos e as opções.](img/pt/12-broll.png)
+
+**Como o plugin escolhe o clipe.** Ele lê o **nome dos arquivos** e o **nome das pastas**. Quando uma palavra da fala aparece no nome, o arquivo entra naquele momento.
+
+| A fala diz | Arquivo na pasta | Entra? |
+|---|---|---|
+| “fomos para a **praia**” | praia-por-do-sol.mp4 | Sim |
+| “as **praias** do Nordeste” | praia-por-do-sol.mp4 | Sim (plural não atrapalha) |
+| “voltei para o **escritório**” | escritorio computador.mov | Sim (acento não atrapalha) |
+| “a **viagem** foi ótima” | Viagem/aviao-decolando.mp4 | Sim (vale o nome da pasta) |
+| “o **carro** quebrou” | (nenhum arquivo com “carro”) | Não: nada entra ali |
+
+> **Dica para nomear:** use palavras que descrevem a cena, separadas por hífen, espaço ou sublinhado: “cachorro-correndo-parque.mp4”, “cafe xicara mesa.jpg”. Palavras como “4K”, “HD”, “final” e números são ignoradas. Quanto melhor o nome, melhor a escolha.
+
+**Antes de começar:** importe o SRT da transcrição (seção 8). O plugin precisa saber o que é falado e quando.
+
+**Passo a passo**
+
+1. Abra a aba **B-roll** (ícone de uma foto com montanha) ou procure “b-roll” ou “apoio” na busca.
+2. Em **Pastas de B-roll**, clique em **Adicionar pasta** e escolha a pasta (pode ser um HD externo) onde ficam seus vídeos e fotos. As subpastas também são lidas. Embaixo aparece quantos vídeos e imagens foram encontrados. Se você colocar arquivos novos depois, clique em **Reescanear**.
+3. Ajuste as **Opções**:
+
+| Opção | O que faz |
+|---|---|
+| **Duração de cada B-roll** | Quanto tempo cada imagem de apoio fica na tela (padrão: 3 s). |
+| **Intervalo mínimo entre B-rolls** | Tempo mínimo entre um B-roll e o próximo, para quem fala não ficar coberto o tempo todo (padrão: 8 s). |
+| **Máximo de B-rolls** | Limite de clipes no vídeo inteiro. |
+| **Sem som do B-roll** | Ligado (recomendado): o áudio do clipe de apoio é tirado e só a voz continua. |
+| **Preencher a tela** | Ligado: o clipe é aumentado para cobrir o quadro todo, sem faixas pretas (útil para vídeo vertical com B-roll horizontal). |
+
+4. Clique em **Procurar onde entra B-roll**.
+5. **Confira a lista.** Cada item mostra a miniatura do clipe, o tempo na timeline, a palavra que combinou (em destaque no meio da frase) e o arquivo escolhido. Passe o mouse sobre a miniatura de um vídeo para vê-lo tocar.
+
+![A lista: tempo, palavra encontrada, frase e o clipe que vai entrar.](img/pt/13-broll-lista.png)
+
+6. Se houver mais de um arquivo para a mesma palavra, aparece uma lista para **trocar o clipe**. Clique em **▶** para levar a agulha até o trecho e conferir no Premiere.
+7. Desmarque o que não quer e clique em **Inserir N B-rolls**.
+
+**O que acontece na timeline.** Cada clipe entra numa **trilha de vídeo livre acima do vídeo principal** (V2, V3…), no momento da palavra, com a duração escolhida. O plugin escolhe uma trilha em que a trilha de áudio de mesmo número também esteja livre, para **nunca apagar a sua música ou a sua voz**; se não houver, ele cria trilhas novas. Os arquivos vão para a pasta **OpenEdit FX B-roll** no painel Projeto. Nada do seu vídeo é cortado ou apagado.
+
+> **Errou ou não gostou?** Use o Desfazer do painel (desfaz todos os B-rolls de uma vez) ou apague o clipe na timeline. **Nenhum resultado?** Os nomes dos arquivos não têm nenhuma palavra que aparece na fala. Renomeie alguns arquivos com palavras do assunto do vídeo.
 
 ---
 
@@ -577,6 +623,7 @@ Nada do que o plugin faz é definitivo, e nenhuma mídia original é alterada.
 | Remover silêncios | Apagar os trechos sem fala. |
 | Vícios de linguagem | “É…”, “tipo”, “né”: palavras de enchimento que o plugin pode cortar. |
 | Tomada (take) | Cada vez que a pessoa grava a mesma frase. Quando erra e repete, a primeira tentativa é uma “tomada repetida”. |
+| B-roll (imagens de apoio) | Vídeos ou fotos que aparecem por cima de quem fala para ilustrar o assunto: a pessoa fala de praia e aparece uma praia. |
 | Multicâmera | Vídeo gravado com mais de uma câmera ao mesmo tempo. |
 | Sincronizar | Alinhar câmeras e áudio para ficarem no mesmo tempo. |
 | Auto Zoom | Aproximações automáticas na imagem para dar ritmo. |

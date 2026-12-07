@@ -24,6 +24,7 @@ const motionpresets = require('./motionpresets');
 const zoomLib = require('./zoom');
 const fillersLib = require('./fillers');
 const retakesLib = require('./retakes');
+const brollLib = require('./broll');
 const multicamLib = require('./multicam');
 const packdirs = require('./packdirs');
 const fontsLib = require('./fonts');
@@ -213,6 +214,23 @@ const E = {
     const t = transcript || this.lastTranscript();
     if (!t || !t.words || !t.words.length) { const e = new Error('NO_TRANSCRIPT'); e.code = 'NO_TRANSCRIPT'; throw e; }
     return retakesLib.detect(t, opts || {});
+  },
+
+  /* ---------- B-roll das pastas do usuário ---------- */
+  brollScan(folders, force) {
+    folders = folders || this.settings().brollFolders || [];
+    const key = JSON.stringify(folders);
+    if (!force && this._broll && this._broll.key === key) return this._broll.files;
+    const files = brollLib.scan(folders);
+    this._broll = { key, files };
+    return files;
+  },
+  brollPlan(transcript, opts) {
+    opts = opts || {};
+    const t = transcript || this.lastTranscript();
+    if (!t || !t.words || !t.words.length) { const e = new Error('NO_TRANSCRIPT'); e.code = 'NO_TRANSCRIPT'; throw e; }
+    const files = this.brollScan(opts.folders, opts.rescan);
+    return brollLib.plan(t, files, opts);
   },
 
   /* ---------- corte multicâmera ---------- */

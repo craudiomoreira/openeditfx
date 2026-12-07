@@ -46,7 +46,7 @@ var FE = FE || {};
   }
 
   FE.TICKS = 254016000000;
-  FE.MODULES = ['sequence.jsx', 'timeline.jsx', 'audio.jsx', 'sfx.jsx', 'captions.jsx', 'mogrt.jsx', 'textanim.jsx', 'motion.jsx', 'undo.jsx', 'presets.jsx', 'sync.jsx', 'color.jsx', 'multicam.jsx'];
+  FE.MODULES = ['sequence.jsx', 'timeline.jsx', 'audio.jsx', 'sfx.jsx', 'captions.jsx', 'mogrt.jsx', 'textanim.jsx', 'motion.jsx', 'undo.jsx', 'presets.jsx', 'sync.jsx', 'color.jsx', 'multicam.jsx', 'broll.jsx'];
 
   /*
    * Carrega os m\u00f3dulos a partir da pasta host.

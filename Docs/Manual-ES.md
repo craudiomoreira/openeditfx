@@ -52,7 +52,7 @@ Para desinstalar: **`DESINSTALAR - Windows.bat`** o **`DESINSTALAR - macOS.comma
 | Parte | Para qué sirve |
 |---|---|
 | Cabecera | Nombre y versión, búsqueda de herramientas (escriba “whoosh”, “subtítulo”, “zoom”…), botón de idioma PT / EN / ES, enlace a la página del proyecto y Configuración (engranaje). |
-| Pestañas | Todas, Favoritos, Auto Edit, Silencios, Cortes, Sound FX, Subtítulos, Transcripción, Audio, Sincronizar, Motion Presets, Animación de texto, Presets y transiciones, Configuración. |
+| Pestañas | Todas, Favoritos, Auto Edit, Silencios, Tomas repetidas, Cortes, B-roll, Sound FX, Subtítulos, Transcripción, Audio, Sincronizar, Motion Presets, Animación de texto, Presets y transiciones, Configuración. |
 | Pie | Accesos a Transcribir, Importar SRT y Subtítulos; a la derecha, la secuencia activa y las pistas que usará el plugin. |
 | Barra Deshacer | Aparece arriba de cada área tras una acción, con la hora y el botón Deshacer. Guarda las 5 últimas por área. |
 | Icono ? | Junto a cada opción: explica qué hace. |
@@ -183,6 +183,41 @@ Encuentra puntos de corte naturales y divide los clips, sin borrar nada.
 3. **Desmarque** los que no quiera y haga clic en Aplicar.
 
 > **Atención:** Cambio de escena necesita ffmpeg. Fin de frase usa el SRT importado.
+
+### B-roll de carpeta (imágenes de apoyo automáticas)
+
+El **B-roll** son las imágenes de apoyo que aparecen sobre quien habla para ilustrar el tema. Ejemplo: la persona dice “fuimos a la playa” y durante 3 segundos aparece un video de playa. Los programas de pago lo hacen con bancos de imágenes en internet. OpenEdit FX usa **sus propias carpetas** de videos y fotos, sin internet y sin suscripción.
+
+![B-roll de carpeta: la carpeta con sus archivos y las opciones.](img/es/12-broll.png)
+
+**Cómo se elige el clip.** El plugin lee el **nombre de los archivos** y de las **carpetas**. Cuando una palabra dicha aparece en el nombre, ese archivo entra en ese momento.
+
+| Se dice | Archivo en la carpeta | ¿Entra? |
+|---|---|---|
+| “fuimos a la **playa**” | playa-atardecer.mp4 | Sí |
+| “las **playas** del norte” | playa-atardecer.mp4 | Sí (el plural no importa) |
+| “volví a la **oficina**” | oficina computadora.mov | Sí |
+| “el **viaje** fue genial” | Viaje/avion-despegando.mp4 | Sí (cuenta el nombre de la carpeta) |
+| “el **coche** se averió” | (ningún archivo con “coche”) | No: ahí no entra nada |
+
+> **Consejo para nombrar:** use palabras que describan la escena, separadas por guion, espacio o guion bajo: “perro-corriendo-parque.mp4”, “cafe taza mesa.jpg”. Palabras como “4K”, “HD”, “final” y los números se ignoran.
+
+**Antes de empezar:** importe el SRT de la transcripción (sección 8).
+
+1. Abra la pestaña **B-roll** (icono de foto) o busque “b-roll”.
+2. En **Carpetas de B-roll**, haga clic en **Añadir carpeta** y elija la carpeta (puede ser un disco externo) con sus videos y fotos. También se leen las subcarpetas. Abajo aparece cuántos videos e imágenes se encontraron. Si agrega archivos nuevos, haga clic en **Reescanear**.
+3. Ajuste las **Opciones**: **Duración de cada B-roll** (3 s por defecto), **Intervalo mínimo entre B-rolls** (8 s por defecto, para no tapar a la persona todo el tiempo), **Máximo de B-rolls**, **Sin sonido del B-roll** (activado: solo se oye la voz) y **Llenar la pantalla** (activado: el clip se amplía para cubrir el cuadro, sin barras negras).
+4. Haga clic en **Buscar dónde va B-roll**.
+5. **Revise la lista**: miniatura, tiempo en la línea de tiempo, la palabra encontrada (resaltada en la frase) y el archivo elegido. Pase el mouse sobre la miniatura de un video para verlo.
+
+![La lista: tiempo, palabra encontrada, frase y el clip que va a entrar.](img/es/13-broll-lista.png)
+
+6. Si varios archivos coinciden con una palabra, una lista permite **cambiar el clip**. Haga clic en **▶** para llevar el cabezal al tramo.
+7. Desmarque lo que no quiera y haga clic en **Insertar N B-rolls**.
+
+**En la línea de tiempo.** Cada clip entra en una **pista de video libre sobre el video principal** (V2, V3…) en el momento de la palabra. El plugin elige una pista cuya pista de audio del mismo número también esté libre, para **no borrar nunca su música ni su voz**; si no hay, crea pistas. Los archivos van a la carpeta **OpenEdit FX B-roll** del panel Proyecto. No se corta ni se borra nada de su video.
+
+> **¿No le gustó?** Use Deshacer del panel (quita todos los B-rolls de una vez) o borre el clip. **¿Sin resultados?** Ningún nombre de archivo contiene una palabra dicha; cambie el nombre de algunos archivos con palabras del tema del video.
 
 ---
 

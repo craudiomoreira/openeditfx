@@ -5,6 +5,7 @@ var TOOLS = [
   { id: 'autoedit', icon: 'bolt', view: 'autoedit', kw: 'auto edit automático automatico editar tudo' },
   { id: 'silence', icon: 'silence', view: 'silence', kw: 'silêncio silencio silence pausa respiro remove' },
   { id: 'retakes', icon: 'repeat', view: 'retakes', kw: 'tomada tomadas repetida repetidas repetição retake retakes erro errei recomeçar frase repetida take' },
+  { id: 'broll', icon: 'image', view: 'broll', kw: 'b-roll broll imagens de apoio imagem apoio cobertura insert inserir vídeo video pasta stock cutaway' },
   { id: 'cuts', icon: 'scissors', view: 'cuts', kw: 'corte cortes cut auto cut cena scene frase' },
   { id: 'sfxlib', icon: 'music', view: 'sfx', kw: 'sfx efeitos sonoros sound biblioteca library whoosh hit impact glitch' },
   { id: 'sfxauto', icon: 'bolt', view: 'sfx', sub: 'auto', kw: 'sfx auto sincronizar sync automático' },
@@ -23,7 +24,7 @@ var TOOLS = [
 ];
 
 var NAV = [
-  ['all', 'grid'], ['favorites', 'star'], ['autoedit', 'bolt'], ['silence', 'silence'], ['retakes', 'repeat'], ['cuts', 'scissors'], ['sfx', 'music'],
+  ['all', 'grid'], ['favorites', 'star'], ['autoedit', 'bolt'], ['silence', 'silence'], ['retakes', 'repeat'], ['cuts', 'scissors'], ['broll', 'image'], ['sfx', 'music'],
   ['captions', 'captions'], ['transcribe', 'mic'], ['audio', 'wave'], ['sync', 'sync'], ['motion', 'motion'], ['textanim', 'title'], ['presets', 'transition'], ['settings', 'gear']
 ];
 

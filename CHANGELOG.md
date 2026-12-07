@@ -7,6 +7,7 @@ Plugin gratuito e de código aberto (MIT) para Adobe Premiere Pro 2022 ou mais n
 ### Funções
 - Auto Edit: sincronizar câmeras, remover silêncios, cortar vícios de linguagem, detectar cortes, corte multicâmera, Auto Zoom, legendas, títulos e ducking numa só passada.
 - Tomadas repetidas: quando a pessoa erra e recomeça a frase, fica só a última tomada (ferramenta própria com lista para conferir e etapa no Auto Edit).
+- B-roll da pasta: quando a fala diz uma palavra, entra por cima do vídeo um clipe ou foto das suas pastas cujo nome tem essa palavra (plural e acento não atrapalham). Lista para conferir e trocar o clipe; nunca apaga música nem voz.
 - Legendas animadas com MOGRT (SRT, VTT, CSV ou transcrição), títulos animados, biblioteca e SFX automático.
 - Nome e cargo (lower third): tarja com o nome de quem fala, inserida na agulha, com lista de pessoas salvas.
 - Selo **AE** e filtro na biblioteca para templates feitos no After Effects; o plugin avisa antes de usar um deles sem o After Effects instalado.

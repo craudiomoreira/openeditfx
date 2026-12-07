@@ -498,14 +498,14 @@ FE.placeLowerThird = function (a) {
   var r1 = FE.placeCaptions({ mogrt: common.mogrt, checkBusy: false, clearUnused: true, fit: common.fit, track: vIdx,
     lineProps: split ? [a.nameField || ''] : [a.nameField || '', a.roleField || ''],
     items: [{ start: t0, end: t0 + dur, text: name + (role ? ' - ' + role : ''), lines: split ? [name] : (role ? [name, role] : [name]) }] });
-  var c1 = FE.clipAt(vIdx, t0);
+  var c1 = FE.vClipAt(vIdx, t0);
   if (c1) FE.shiftPosY(c1, dy - (split ? gap : 0));
   var r = { placed: r1.placed, track: vIdx, start: t0, raised: dy !== 0, captions: caps, split: split };
   if (split) {
     var v2 = FE.freeVideoTrack(vIdx + 1, t0, t0 + dur);
     var r2 = FE.placeCaptions({ mogrt: common.mogrt, checkBusy: false, clearUnused: true, fit: common.fit, track: v2,
       lineProps: [a.nameField || ''], items: [{ start: t0, end: t0 + dur, text: role, lines: [role] }] });
-    var c2 = FE.clipAt(v2, t0);
+    var c2 = FE.vClipAt(v2, t0);
     if (c2) FE.shiftPosY(c2, dy);
     r.placed += r2.placed; r.track2 = v2;
   }
@@ -513,7 +513,7 @@ FE.placeLowerThird = function (a) {
 };
 
 /* Clipe da trilha de video idx que comeca em t (o recem-colocado) */
-FE.clipAt = function (idx, t) {
+FE.vClipAt = function (idx, t) {
   var tr = FE.seq().videoTracks[idx], best = null, bd = 1e9;
   if (!tr) return null;
   for (var i = 0; i < tr.clips.numItems; i++) { var d = Math.abs(tr.clips[i].start.seconds - t); if (d < bd) { bd = d; best = tr.clips[i]; } }

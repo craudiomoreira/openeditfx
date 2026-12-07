@@ -52,7 +52,7 @@ To remove: **`DESINSTALAR - Windows.bat`** or **`DESINSTALAR - macOS.command`**.
 | Part | What it does |
 |---|---|
 | Header | Name and version, tool search (type “whoosh”, “caption”, “zoom”…), PT / EN / ES language button, link to the project page and Settings (gear). |
-| Tabs | All, Favorites, Auto Edit, Silences, Cuts, Sound FX, Captions, Transcript, Audio, Sync, Motion Presets, Text animation, Presets and transitions, Settings. Hover to see the name. |
+| Tabs | All, Favorites, Auto Edit, Silences, Retakes, Cuts, B-roll, Sound FX, Captions, Transcript, Audio, Sync, Motion Presets, Text animation, Presets and transitions, Settings. Hover to see the name. |
 | Footer | Shortcuts to Transcribe, Import SRT and Captions; on the right, the active sequence (resolution, fps, duration) and the tracks the plugin will use. |
 | Undo bar | Appears at the top of each area after an action, with the time and an Undo button. Keeps the last 5 actions per area. |
 | ? icon | Next to each option: explains what it does. |
@@ -212,6 +212,41 @@ Finds natural cut points and splits the clips without deleting anything.
 | Margins | The cut stays inside the pause, respecting these margins. |
 
 > **Note:** Scene change needs ffmpeg. End of sentence uses the imported SRT.
+
+### B-roll from folder (automatic cutaways)
+
+**B-roll** is the cutaway footage shown over the speaker to illustrate what is being said. Example: the speaker says “we went to the beach” and a beach clip appears for 3 seconds. Paid tools do this with online stock libraries. OpenEdit FX uses **your own folders** of videos and photos, with no internet and no subscription.
+
+![B-roll from folder: your folder and the options.](img/en/12-broll.png)
+
+**How the clip is chosen.** The plugin reads the **file names** and **folder names**. When a spoken word appears in a name, that file goes in at that moment.
+
+| The speaker says | File in the folder | Goes in? |
+|---|---|---|
+| “we went to the **beach**” | beach-sunset.mp4 | Yes |
+| “the **beaches** up north” | beach-sunset.mp4 | Yes (plurals don’t matter) |
+| “back at the **office**” | office computer.mov | Yes |
+| “the **travel** was great” | Travel/airplane-takeoff.mp4 | Yes (folder names count) |
+| “the **car** broke down” | (no file with “car”) | No: nothing goes there |
+
+> **Naming tip:** use words that describe the shot, separated by hyphens, spaces or underscores: “dog-running-park.mp4”, “coffee cup table.jpg”. Words like “4K”, “HD”, “final” and numbers are ignored.
+
+**Before you start:** import the transcript SRT (section 8).
+
+1. Open the **B-roll** tab (picture icon) or search “b-roll”.
+2. Under **B-roll folders**, click **Add folder** and pick the folder (an external drive works) with your videos and photos. Subfolders are read too. The number of videos and images found is shown below. After adding new files, click **Rescan**.
+3. Set the **Options**: **Length of each B-roll** (default 3 s), **Minimum gap between B-rolls** (default 8 s, so the speaker is not covered all the time), **Maximum B-rolls**, **Mute B-roll audio** (on: only the voice is heard) and **Fill the frame** (on: the clip is scaled to cover the frame, no black bars).
+4. Click **Find B-roll spots**.
+5. **Review the list**: thumbnail, timeline time, the matched word (highlighted in the sentence) and the chosen file. Hover a video thumbnail to play it.
+
+![The list: time, matched word, sentence and the clip that goes in.](img/en/13-broll-lista.png)
+
+6. When several files match a word, a drop-down lets you **change the clip**. Click **▶** to move the playhead there.
+7. Uncheck what you don’t want and click **Insert N B-rolls**.
+
+**On the timeline.** Each clip goes on a **free video track above the main video** (V2, V3…) at the word’s time. The plugin picks a track whose audio track with the same number is also free, so it **never overwrites your music or voice**; if there is none, it adds tracks. Files go to the **OpenEdit FX B-roll** bin. Nothing in your video is cut or deleted.
+
+> **Don’t like it?** Use the panel’s Undo (removes all B-rolls at once) or delete the clip. **No results?** No file name contains a spoken word; rename some files with words from the video’s topic.
 
 ---
 
