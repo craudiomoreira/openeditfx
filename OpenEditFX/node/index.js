@@ -129,6 +129,19 @@ const E = {
 
   /* ---------- MOGRT ---------- */
   /* After Effects instalado? Templates feitos nele só abrem no Premiere com ele no computador */
+  /* Copia arquivos .mogrt escolhidos pelo usuário para uma pasta própria (dataDir/Templates importados/<sub>) */
+  importMogrts(files, sub) {
+    const dir = path.join(this.dataDir, 'Templates importados', String(sub || 'Geral').replace(/[\\/:*?"<>|]/g, '_'));
+    fs.mkdirSync(dir, { recursive: true });
+    const out = [];
+    for (const f of [].concat(files || [])) {
+      if (!f || !/\.mogrt$/i.test(f) || !fs.existsSync(f)) continue;
+      const dst = path.join(dir, path.basename(f));
+      if (path.resolve(dst).toLowerCase() !== path.resolve(f).toLowerCase()) fs.copyFileSync(f, dst);
+      out.push(dst);
+    }
+    return { dir, files: out };
+  },
   aeInstalled() {
     if (this._ae !== undefined) return this._ae;
     let ok = false;

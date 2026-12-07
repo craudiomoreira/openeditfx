@@ -529,6 +529,14 @@ textarea.input { height: auto; min-height: 60px; padding: 7px 9px; resize: verti
 .lt-people .chip { max-width: 100%; }
 .lt-people .chip small { opacity: .7; margin-left: 4px; }
 .lt-people .chip .x { margin-left: 6px; opacity: .6; }
+.lt-pv { display: flex; gap: 10px; align-items: center; padding: 8px; margin: 0 0 10px; border: 1px solid var(--line, #333); border-radius: 10px; background: rgba(255,255,255,.03); }
+.lt-pv-media { width: 46%; max-width: 220px; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; flex: none; }
+.lt-pv-media img, .lt-pv-media video { width: 100%; height: 100%; object-fit: contain; }
+.lt-pv-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; opacity: .6; }
+.lt-pv-empty svg { width: 22px; height: 22px; }
+.lt-pv-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lt-pv-info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lt-pv-info small { opacity: .65; font-size: 11px; }
 .lt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 /* ---------- sincronizar ---------- */

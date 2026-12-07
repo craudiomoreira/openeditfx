@@ -556,24 +556,44 @@ Sem o After Effects, o Premiere mostra o aviso **“Erro ao importar o modelo de
 
 A tarja com o nome e o cargo de quem fala, na parte de baixo da tela, se chama **lower third** (“terço inferior”). O OpenEdit FX tem uma ferramenta só para isso: **aba Legendas › Nome e cargo (lower third)**, no fim da aba.
 
-![Nome e cargo: escolha o template, digite nome e cargo e clique em Inserir na agulha.](img/pt/04-nome-e-cargo.png)
+![Nome e cargo: galeria de templates com prévia, botão Importar .mogrt, campos, pessoas salvas e posição.](img/pt/04-nome-e-cargo.png)
 
-**Antes de começar:** você precisa de um template de tarja (`.mogrt`) na biblioteca. Muitos packs trazem uma pasta “Lower Thirds”. Adicione a pasta no passo **3. Estilo** (botão **+**).
+**1. Escolha (ou importe) o template da tarja**
 
-**Passo a passo**
+- A **galeria** mostra os templates com miniatura. Clique em um para escolher. Passe o mouse em cima para ver a animação, quando o template traz vídeo de prévia.
+- O filtro **Parecem tarjas de nome** mostra só os templates cuja pasta ou nome tem “lower”, “third”, “tarja”, “nome” ou “cargo”. Clique em **Todos** para ver a biblioteca inteira. A **busca** procura pelo nome.
+- Não tem nenhum template de tarja? Baixe um pack de “lower thirds” (arquivos `.mogrt`) e clique em **Importar .mogrt**. Escolha um ou mais arquivos: eles são copiados para a pasta de templates do OpenEdit FX e o primeiro já fica escolhido. O botão de **pasta** ao lado adiciona uma pasta inteira.
+- Depois de escolher, aparece um **quadro de prévia** com o nome do template, se ele é do Premiere ou do After Effects e quantos campos de texto tem.
 
-1. **Template da tarja:** abra a lista e escolha. Os que têm **★** no começo parecem tarjas de nome (a pasta ou o nome têm “lower”, “third”, “tarja” ou “nome”). Os marcados **[AE]** foram feitos no After Effects.
-2. **Campo do nome** e **Campo do cargo:** o plugin já escolhe sozinho os dois primeiros campos de texto do template. Se o nome cair no lugar do cargo, troque aqui. Se o template tiver um campo só, escolha “(nenhum)” no cargo: nome e cargo vão juntos, em duas linhas.
-3. **Nome** e **Cargo ou descrição:** digite. Ex.: “Ana Souza” e “Diretora de Marketing”.
-4. **Tempo na tela:** quantos segundos a tarja fica visível. De 4 a 6 segundos é o normal.
-5. Na timeline do Premiere, **leve a agulha** (a linha azul vertical) até o momento em que a pessoa **começa a falar**.
-6. Clique em **Inserir na agulha**. A tarja entra na primeira trilha de vídeo livre **acima** do vídeo (V2, V3…), sem cobrir nada.
+> **Atenção:** templates de **legenda** (por exemplo “Subtitle Maker”, com o campo “Paste SRT Here”) não são tarjas de nome. Eles funcionam, mas o visual é de legenda. Prefira um template de lower third.
 
-**Pessoas salvas:** clique em **Salvar pessoa** e ela vai para a lista. Na próxima vez, um clique no nome preenche os campos. O **×** tira da lista. Assim, num vídeo com várias falas da mesma pessoa, é só mover a agulha, clicar no nome e em Inserir.
+**2. Confira os campos**
 
-> **Errou?** Use o botão Desfazer do painel, ou Ctrl+Z no Premiere. Para mudar o texto depois, clique na tarja na timeline e edite no painel **Gráficos essenciais** do Premiere.
+- **Campo do nome:** onde vai o nome.
+- **Campo do cargo:** onde vai o cargo. O plugin já escolhe o segundo campo do template, se houver.
+- Template com **um campo só**: o cargo fica como **“Num segundo clipe, abaixo do nome”**. O plugin coloca o nome no template e o cargo **num segundo clipe igual, logo abaixo**, em outra trilha. Assim nome e cargo **sempre** saem em linhas separadas.
 
-**Sem o plugin (pelo Premiere):** abra **Janela › Gráficos essenciais**, aba **Procurar**, busque “lower third”, arraste para uma trilha acima do vídeo e digite o texto na aba **Editar**.
+**3. Digite e posicione**
+
+1. **Nome** e **Cargo ou descrição**. Ex.: “Ana Souza” e “Diretora de Marketing”.
+2. **Tempo na tela:** de 4 a 6 segundos é o normal.
+3. **Posição:**
+
+| Opção | O que faz |
+|---|---|
+| **Automática** (recomendada) | Se já houver **legenda** nesse trecho, a tarja **sobe** para não ficar em cima dela. Sem legenda, fica onde o template manda. |
+| **Padrão do template** | Não mexe na posição. |
+| **Um pouco mais acima** | Sobe sempre, com ou sem legenda. |
+| **No alto da tela** | Leva a tarja para a parte de cima. |
+
+4. Na timeline, **leve a agulha** (a linha azul vertical) até o momento em que a pessoa **começa a falar**.
+5. Clique em **Inserir na agulha**. A tarja entra numa trilha de vídeo livre **acima** do vídeo (V2, V3…). Nada é apagado: ela nunca entra na mesma trilha das legendas.
+
+**Pessoas salvas:** **Salvar pessoa** guarda nome e cargo na lista. Na próxima vez, um clique no nome preenche os campos; o **×** tira da lista.
+
+> **Errou?** Use o Desfazer do painel ou Ctrl+Z. Para ajustar depois, clique na tarja na timeline e use o painel **Gráficos essenciais** (texto) ou **Controles de efeito › Movimento › Posição** (lugar na tela).
+
+**Sem o plugin (pelo Premiere):** **Janela › Gráficos essenciais**, aba **Procurar**, busque “lower third”, arraste para uma trilha acima do vídeo e digite o texto na aba **Editar**.
 
 ### Créditos no final do vídeo
 

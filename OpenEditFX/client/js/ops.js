@@ -226,7 +226,7 @@ var Ops = (function () {
     if (!o || !o.mogrt) { var e = new Error('NO_LT_MOGRT'); e.code = 'NO_LT_MOGRT'; return Promise.reject(e); }
     if (!String(o.name || '').trim()) { var e2 = new Error('NO_LT_NAME'); e2.code = 'NO_LT_NAME'; return Promise.reject(e2); }
     try { aeGuard(o.mogrt); } catch (eA) { return Promise.reject(eA); }
-    return Host.call('placeLowerThird', { mogrt: o.mogrt, dur: o.dur, name: o.name, role: o.role, nameField: o.nameField, roleField: o.roleField, fit: S.v.capFit || 'fit' });
+    return Host.call('placeLowerThird', { mogrt: o.mogrt, dur: o.dur, name: o.name, role: o.role, nameField: o.nameField, roleField: o.roleField, position: o.position || 'auto', fit: S.v.capFit || 'fit' });
   }
 
   function createCaptions(blocks, ctl, opts) {

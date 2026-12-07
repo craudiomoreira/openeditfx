@@ -444,23 +444,78 @@ FE.removeCaptionClips = function (a) {
   return { removed: n };
 };
 
+/* Move o clipe na vertical (dy em fracao da altura do quadro; negativo = sobe) */
+FE.shiftPosY = function (clip, dy) {
+  var m = FE.motionComp(clip);
+  if (!m || !dy) return false;
+  var pos = FE.findProp(m, ['Position', 'Posi\u00e7\u00e3o', 'Posici\u00f3n'], 0);
+  if (!pos) return false;
+  try {
+    var v = pos.getValue();
+    if (!v || v.length < 2) return false;
+    var px = Number(v[0]) > 1.5 || Number(v[1]) > 1.5;
+    var d = px ? dy * Number(FE.seq().getSettings().videoFrameHeight) : dy;
+    pos.setValue([Number(v[0]), Number(v[1]) + d], true);
+    return true;
+  } catch (e) { return false; }
+};
+
+/* Ha legenda (MOGRT ou clipe em trilha acima da V1) no intervalo, fora da trilha 'skip'? */
+FE.captionsInRange = function (a, b, skip) {
+  var s = FE.seq(), n = 0;
+  for (var i = 1; i < s.videoTracks.numTracks; i++) {
+    if (i === skip) continue;
+    var t = s.videoTracks[i];
+    for (var j = 0; j < t.clips.numItems; j++) {
+      var c = t.clips[j];
+      if (c.start.seconds < b && c.end.seconds > a) { var mg = false; try { mg = !!c.getMGTComponent(); } catch (e) {} if (mg) n++; }
+    }
+  }
+  return n;
+};
+
 /*
  * Nome e cargo (lower third) na agulha da timeline.
- * a: { mogrt, dur, name, role, nameField, roleField, fit }
- * Usa a primeira trilha de video livre a partir da V2 (cria uma se precisar).
+ * a: { mogrt, dur, name, role, nameField, roleField, fit, position: 'auto'|'bottom'|'raise'|'top', gap }
+ *  - template com 2 campos: nome no campo 1, cargo no campo 2
+ *  - template com 1 campo: o cargo vai num segundo clipe, logo abaixo (linha separada)
+ *  - 'auto': se ja houver legenda nesse trecho, a tarja sobe para nao ficar em cima dela
  */
 FE.placeLowerThird = function (a) {
   var s = FE.seq();
   if (!s) throw FE.Err('NO_SEQUENCE');
   var t0 = Number(s.getPlayerPosition().seconds);
   var dur = Math.max(1, Number(a.dur) || 5);
-  var vIdx = FE.freeVideoTrack(1, t0, t0 + dur);
   var name = String(a.name || ''), role = String(a.role || '');
-  var r = FE.placeCaptions({
-    mogrt: a.mogrt, track: vIdx, checkBusy: false, clearUnused: true, fit: a.fit || 'fit',
-    lineProps: [a.nameField || '', a.roleField || ''],
-    items: [{ start: t0, end: t0 + dur, text: name + (role ? ' - ' + role : ''), lines: role ? [name, role] : [name] }]
-  });
-  r.start = t0;
+  var split = !!role && !a.roleField;
+  var gap = Number(a.gap) > 0 ? Number(a.gap) : 0.06;
+  var vIdx = FE.freeVideoTrack(1, t0, t0 + dur);
+  var caps = FE.captionsInRange(t0, t0 + dur, vIdx);
+  var mode = a.position || 'auto', dy = 0;
+  if (mode === 'raise' || (mode === 'auto' && caps > 0)) dy = -0.2;
+  else if (mode === 'top') dy = -0.62;
+  var common = { mogrt: a.mogrt, checkBusy: false, clearUnused: true, fit: a.fit || 'fit' };
+  var r1 = FE.placeCaptions({ mogrt: common.mogrt, checkBusy: false, clearUnused: true, fit: common.fit, track: vIdx,
+    lineProps: split ? [a.nameField || ''] : [a.nameField || '', a.roleField || ''],
+    items: [{ start: t0, end: t0 + dur, text: name + (role ? ' - ' + role : ''), lines: split ? [name] : (role ? [name, role] : [name]) }] });
+  var c1 = FE.clipAt(vIdx, t0);
+  if (c1) FE.shiftPosY(c1, dy - (split ? gap : 0));
+  var r = { placed: r1.placed, track: vIdx, start: t0, raised: dy !== 0, captions: caps, split: split };
+  if (split) {
+    var v2 = FE.freeVideoTrack(vIdx + 1, t0, t0 + dur);
+    var r2 = FE.placeCaptions({ mogrt: common.mogrt, checkBusy: false, clearUnused: true, fit: common.fit, track: v2,
+      lineProps: [a.nameField || ''], items: [{ start: t0, end: t0 + dur, text: role, lines: [role] }] });
+    var c2 = FE.clipAt(v2, t0);
+    if (c2) FE.shiftPosY(c2, dy);
+    r.placed += r2.placed; r.track2 = v2;
+  }
   return r;
+};
+
+/* Clipe da trilha de video idx que comeca em t (o recem-colocado) */
+FE.clipAt = function (idx, t) {
+  var tr = FE.seq().videoTracks[idx], best = null, bd = 1e9;
+  if (!tr) return null;
+  for (var i = 0; i < tr.clips.numItems; i++) { var d = Math.abs(tr.clips[i].start.seconds - t); if (d < bd) { bd = d; best = tr.clips[i]; } }
+  return bd < 0.5 ? best : null;
 };

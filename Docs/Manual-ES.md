@@ -370,20 +370,41 @@ Sin After Effects, Premiere muestra **“Error al importar la plantilla de anima
 
 La franja con el nombre y el cargo de quien habla, en la parte de abajo, se llama **lower third**. OpenEdit FX tiene una herramienta para eso: **pestaña Subtítulos › Nombre y cargo (lower third)**, al final.
 
-![Nombre y cargo: elija la plantilla, escriba nombre y cargo y haga clic en Insertar en el cabezal.](img/es/04-nome-e-cargo.png)
+![Nombre y cargo: galería de plantillas con vista previa, botón Importar .mogrt, campos, personas guardadas y posición.](img/es/04-nome-e-cargo.png)
 
-**Antes de empezar:** necesita una plantilla de franja (`.mogrt`) en la biblioteca. Añada su carpeta en el paso **3. Estilo** (botón **+**).
+**1. Elija (o importe) la plantilla**
 
-1. **Plantilla de la franja:** elija una. Las que empiezan con **★** parecen franjas de nombre. **[AE]** = hecha en After Effects.
-2. **Campo del nombre** / **Campo del cargo:** el plugin elige los dos primeros campos de texto. Cámbielos si hace falta. Con un solo campo, elija “(ninguno)” en el cargo: van juntos en dos líneas.
-3. Escriba el **Nombre** y el **Cargo o descripción**.
-4. **Tiempo en pantalla:** de 4 a 6 segundos es lo habitual.
-5. En la línea de tiempo, lleve el **cabezal** al momento en que la persona **empieza a hablar**.
-6. Haga clic en **Insertar en el cabezal**. La franja va a la primera pista de video libre **encima** del video (V2, V3…).
+- La **galería** muestra las plantillas con miniatura. Haga clic en una para elegirla; pase el ratón para ver la animación cuando la plantilla trae video de vista previa.
+- **Parecen franjas de nombre** muestra solo las plantillas cuya carpeta o nombre tiene “lower”, “third”, “nombre”… **Todas** muestra la biblioteca entera. La **búsqueda** filtra por nombre.
+- ¿No tiene ninguna? Descargue un pack de lower thirds (archivos `.mogrt`) y haga clic en **Importar .mogrt**. Se copian a la carpeta de plantillas de OpenEdit FX y la primera queda elegida. El botón de **carpeta** añade una carpeta entera.
+- Un **cuadro de vista previa** muestra el nombre, si es de Premiere o de After Effects y cuántos campos de texto tiene.
+
+> **Atención:** las plantillas de **subtítulos** (p. ej. “Subtitle Maker”, campo “Paste SRT Here”) no son franjas de nombre. Funcionan, pero parecen subtítulos.
+
+**2. Revise los campos**
+
+- **Campo del nombre** / **Campo del cargo**: el plugin elige los dos primeros campos.
+- Plantilla con **un solo campo**: el cargo queda en **“En un segundo clip, debajo del nombre”**. El nombre va en la plantilla y el cargo en un **segundo clip igual, justo debajo**: siempre en líneas separadas.
+
+**3. Escriba y posicione**
+
+1. Escriba el **Nombre** y el **Cargo o descripción**.
+2. **Tiempo en pantalla:** de 4 a 6 segundos es lo habitual.
+3. **Posición:**
+
+| Opción | Qué hace |
+|---|---|
+| **Automática** (recomendada) | Si ya hay **subtítulos** en ese tramo, la franja **sube** para no taparlos. |
+| **La de la plantilla** | No cambia la posición. |
+| **Un poco más arriba** | Sube siempre. |
+| **Arriba de la pantalla** | Lleva la franja a la parte de arriba. |
+
+4. Lleve el **cabezal** al momento en que la persona **empieza a hablar**.
+5. Haga clic en **Insertar en el cabezal**. La franja va a una pista de video libre **encima** del video (V2, V3…), nunca en la pista de los subtítulos.
 
 **Personas guardadas:** **Guardar persona** la añade a la lista; un clic rellena los campos la próxima vez. **×** la quita.
 
-> **¿Se equivocó?** Use Deshacer del panel o Ctrl+Z. Para cambiar el texto después, seleccione el clip y use el panel **Gráficos esenciales**.
+> **¿Se equivocó?** Use Deshacer del panel o Ctrl+Z. Para ajustar después, seleccione el clip y use **Gráficos esenciales** (texto) o **Controles de efectos › Movimiento › Posición**.
 
 **Sin el plugin:** **Ventana › Gráficos esenciales**, pestaña **Examinar**, busque “lower third”, arrástrela encima del video y escriba en la pestaña **Editar**.
 

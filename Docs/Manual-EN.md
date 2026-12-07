@@ -474,20 +474,41 @@ Without After Effects, Premiere shows **“Error importing the Motion Graphics t
 
 The bar with the speaker’s name and title at the bottom of the screen is a **lower third**. OpenEdit FX has a tool for it: **Captions tab › Name and title (lower third)**, at the end of the tab.
 
-![Name and title: pick the template, type name and title, click Insert at playhead.](img/en/04-nome-e-cargo.png)
+![Name and title: template gallery with preview, Import .mogrt button, fields, saved people and position.](img/en/04-nome-e-cargo.png)
 
-**Before you start:** you need a lower third template (`.mogrt`) in the library. Add its folder in step **3. Style** (**+** button).
+**1. Pick (or import) the template**
 
-1. **Lower third template:** pick one. Items starting with **★** look like name bars. **[AE]** = made in After Effects.
-2. **Name field** / **Title field:** the plugin picks the template’s first two text fields. Swap them if needed. With a single field, choose “(none)” for the title: both go together on two lines.
-3. Type the **Name** and **Title or description**.
-4. **Time on screen:** 4 to 6 seconds is typical.
-5. In Premiere’s timeline, move the **playhead** to where the person **starts speaking**.
-6. Click **Insert at playhead**. The bar goes on the first free video track **above** the video (V2, V3…).
+- The **gallery** shows templates with thumbnails. Click one to choose it; hover to see the animation when the template has a preview video.
+- **Look like name bars** shows only templates whose folder or name has “lower”, “third”, “name”… **All** shows the whole library. **Search** filters by name.
+- No lower third template? Download a lower thirds pack (`.mogrt` files) and click **Import .mogrt**. The files are copied to the OpenEdit FX templates folder and the first one is selected. The **folder** button adds a whole folder.
+- A **preview box** shows the template name, whether it is from Premiere or After Effects, and how many text fields it has.
+
+> **Note:** **caption** templates (e.g. “Subtitle Maker”, field “Paste SRT Here”) are not name bars. They work, but look like captions.
+
+**2. Check the fields**
+
+- **Name field** / **Title field**: the plugin picks the template’s first two fields.
+- Template with **a single field**: the title is set to **“In a second clip, below the name”**. The name goes in the template and the title in a **second identical clip right below**, so they are always on separate lines.
+
+**3. Type and position**
+
+1. Type the **Name** and **Title or description**.
+2. **Time on screen:** 4 to 6 seconds is typical.
+3. **Position:**
+
+| Option | What it does |
+|---|---|
+| **Automatic** (recommended) | If there are **captions** at that point, the bar **moves up** so it doesn’t cover them. |
+| **Template default** | Leaves the position alone. |
+| **A bit higher** | Always moves up. |
+| **Top of the screen** | Moves the bar to the top. |
+
+4. Move the **playhead** to where the person **starts speaking**.
+5. Click **Insert at playhead**. The bar goes on a free video track **above** the video (V2, V3…), never on the captions track.
 
 **Saved people:** **Save person** adds them to the list; one click fills the fields next time. **×** removes them.
 
-> **Mistake?** Use the panel’s Undo or Ctrl+Z. To edit the text later, select the clip and use Premiere’s **Essential Graphics** panel.
+> **Mistake?** Use the panel’s Undo or Ctrl+Z. To adjust later, select the clip and use **Essential Graphics** (text) or **Effect Controls › Motion › Position**.
 
 **Without the plugin:** **Window › Essential Graphics**, **Browse** tab, search “lower third”, drag it above the video and type in the **Edit** tab.
 

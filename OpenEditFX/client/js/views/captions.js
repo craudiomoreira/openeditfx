@@ -101,53 +101,141 @@ Views.captions = {
   },
 
   /* ---------------- NOME E CARGO (lower third) ---------------- */
-  lt: function () { return Object.assign({ mogrt: '', nameField: '', roleField: '', name: '', role: '', dur: 5 }, S.v.lt || {}); },
+  lt: function () { return Object.assign({ mogrt: '', nameField: '', roleField: '', name: '', role: '', dur: 5, position: 'auto' }, S.v.lt || {}); },
   setLt: function (patch) { var v = Object.assign(this.lt(), patch); S.set({ lt: v }); return v; },
+  ltRe: /lower|third|tarja|nome|name|cargo|\bl3\b|identif/i,
+  ltLike: function (x) { return this.ltRe.test((x.folder || '') + ' ' + x.name + ' ' + (x.rel || '')); },
   /* templates com cara de lower third primeiro (pasta ou nome com lower/third/tarja/nome/name) */
   ltTemplates: function () {
-    var re = /lower|third|tarja|nome|name|cargo|l3/i;
+    var self = this;
     return Lib.mogrt.slice().sort(function (a, b) {
-      var sa = re.test((a.folder || '') + ' ' + a.name) ? 0 : 1, sb = re.test((b.folder || '') + ' ' + b.name) ? 0 : 1;
+      var sa = self.ltLike(a) ? 0 : 1, sb = self.ltLike(b) ? 0 : 1;
       return sa - sb || String(a.title || a.name).localeCompare(String(b.title || b.name), undefined, { numeric: true });
+    });
+  },
+  /* vídeo de prévia ao passar o mouse no card */
+  bindMgPreview: function (c, f) {
+    if (!f || !f.video) return;
+    c.onmouseenter = function () {
+      var th = $('.th', c), el;
+      if (!th || $('.pv', th)) return;
+      if (/\.gif$/i.test(f.video)) { el = document.createElement('img'); el.className = 'pv'; el.src = fileUrl(f.video); }
+      else { el = document.createElement('video'); el.className = 'pv'; el.src = fileUrl(f.video); el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; }
+      th.appendChild(el);
+    };
+    c.onmouseleave = function () { $$('.th .pv', c).forEach(function (x) { try { x.pause && x.pause(); } catch (e) {} x.remove(); }); };
+  },
+  /* grade de templates (só ela é redesenhada na busca, para não perder o foco) */
+  renderLtGrid: function (root) {
+    var self = this, wrap = $('#ltGridWrap', root);
+    if (!wrap) return;
+    var lt = this.lt(), all = this.ltTemplates(), nLike = all.filter(function (x) { return self.ltLike(x); }).length;
+    if (this.ltOnly === undefined) this.ltOnly = nLike > 0;
+    if (!nLike) this.ltOnly = false;
+    var q = (this.ltQ || '').toLowerCase();
+    var list = all.filter(function (x) {
+      if (self.ltOnly && !self.ltLike(x)) return false;
+      if (q && ((x.title || x.name) + ' ' + (x.folder || '') + ' ' + (x.rel || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var page = this.ltPage || 36;
+    wrap.innerHTML =
+      (nLike ? '<div class="chips" style="margin-bottom:6px">' +
+        '<button class="chip' + (this.ltOnly ? ' on' : '') + '" data-lto="1">' + esc(t('lt.onlyLike')) + '<span class="c">' + nLike + '</span></button>' +
+        '<button class="chip' + (this.ltOnly ? '' : ' on') + '" data-lto="0">' + esc(t('mg.originAll')) + '<span class="c">' + all.length + '</span></button></div>' : '') +
+      (list.length ? '<div class="mgrid" id="ltGrid" style="--tile:104px;max-height:300px">' + list.slice(0, page).map(function (x) { return self.mogrtCard(x, false); }).join('') +
+        (list.length > page ? '<button class="btn sm" id="ltMore" style="grid-column:1/-1">' + esc(t('lt.more', { n: list.length - page })) + '</button>' : '') + '</div>'
+        : '<div class="hint">' + esc(Lib.mogrt.length ? t('lt.noMatch') : t('lt.noTemplates')) + '</div>');
+    $$('.mg', wrap).forEach(function (c) {
+      var f = Lib.mogrt.find(function (m) { return m.path === c.getAttribute('data-path'); });
+      c.classList.toggle('on', !!f && f.path === lt.mogrt);
+      $$('.badge', c).forEach(function (x) { x.remove(); });
+      c.onclick = function (e) {
+        if (e.target.closest('.star') || !f) return;
+        var tf = f.textFields || [];
+        self.setLt({ mogrt: f.path, nameField: tf[0] || '', roleField: tf[1] || '' });
+        self.renderLt(root);
+      };
+      self.bindMgPreview(c, f);
+    });
+    $$('[data-lto]', wrap).forEach(function (x) { x.onclick = function () { self.ltOnly = x.getAttribute('data-lto') === '1'; self.ltPage = 36; self.renderLtGrid(root); }; });
+    if ($('#ltMore', wrap)) $('#ltMore', wrap).onclick = function () { self.ltPage = page + 72; self.renderLtGrid(root); };
+  },
+  /* importa arquivos .mogrt soltos (copia para a pasta "Templates importados/Nome e cargo") */
+  ltImport: function (root) {
+    var self = this;
+    pickPath({ multiple: true, title: t('lt.importTitle'), types: ['mogrt'] }).then(function (files) {
+      if (!files || !files.length) return;
+      var r;
+      try { r = Engine.importMogrts(files, 'Nome e cargo'); } catch (e) { toast('err', String(e.message || e)); return; }
+      if (!r || !r.files.length) { toast('warn', t('lt.importNone')); return; }
+      var l = (S.v.mogrtFolders || []).slice();
+      if (l.indexOf(r.dir) < 0) l.push(r.dir);
+      S.set({ mogrtFolders: l });
+      self.ltPending = r.files[0];
+      self.ltOnly = false; self.ltQ = '';
+      self.setLt({ mogrt: r.files[0], nameField: '', roleField: '' });
+      toast('ok', t('lt.imported', { n: r.files.length }));
+      Lib.scan('mogrt');
     });
   },
   renderLt: function (root) {
     var self = this, box = $('#ltBox', root);
     if (!box) return;
     var lt = this.lt(), people = S.v.ltPeople || [];
-    var m = Lib.mogrt.find(function (x) { return x.path === lt.mogrt; });
-    if (lt.mogrt && !m) { lt = this.setLt({ mogrt: '', nameField: '', roleField: '' }); }
-    var re = /lower|third|tarja|nome|name|cargo|l3/i;
-    var opts = [['', Lib.mogrt.length ? t('lt.choose') : t('lt.noTemplates')]].concat(this.ltTemplates().map(function (x) {
-      return [x.path, (re.test((x.folder || '') + ' ' + x.name) ? '★ ' : '') + (x.title || x.name) + (x.folder ? ' — ' + x.folder : '') + (x.ae ? '  [AE]' : '')];
-    }));
+    var same = function (x, y) { return String(x).replace(/\\/g, '/').toLowerCase() === String(y).replace(/\\/g, '/').toLowerCase(); };
+    var m = lt.mogrt ? Lib.mogrt.find(function (x) { return same(x.path, lt.mogrt); }) : null;
+    if (m && this.ltPending && same(this.ltPending, m.path)) {   // recém-importado: já escolhe os campos
+      this.ltPending = null;
+      var tf0 = m.textFields || [];
+      lt = this.setLt({ mogrt: m.path, nameField: tf0[0] || '', roleField: tf0[1] || '' });
+    }
+    if (lt.mogrt && !m && !(this.ltPending && same(this.ltPending, lt.mogrt))) { lt = this.setLt({ mogrt: '', nameField: '', roleField: '' }); }
     var fields = (m && m.textFields) || [];
-    var fOpts = [['', t('lt.noField')]].concat(fields.map(function (f) { return [f, f]; }));
+    var nameOpts = fields.map(function (f) { return [f, f]; });
+    if (!nameOpts.length) nameOpts = [['', t('lt.noField')]];
+    var roleOpts = [['', t('lt.roleBelow')]].concat(fields.map(function (f) { return [f, f]; }));
     var needsAe = !!(m && Engine && Engine.mogrtNeedsAe && Engine.mogrtNeedsAe(m.path));
+    var how = !m ? '' : (lt.roleField ? t('lt.how2') : t('lt.how1'));
+    var posOpts = [['auto', t('lt.posAuto')], ['bottom', t('lt.posBottom')], ['raise', t('lt.posRaise')], ['top', t('lt.posTop')]];
+    var pv = '';
+    if (m) {
+      var media = m.video ? (/\.gif$/i.test(m.video) ? '<img src="' + esc(fileUrl(m.video)) + '">' : '<video src="' + esc(fileUrl(m.video)) + '" muted loop autoplay playsinline></video>')
+        : (m.thumb ? '<img src="' + esc(fileUrl(m.thumb)) + '">' : '<div class="lt-pv-empty">' + icon('mogrt') + '<span>' + esc(t('lt.noPreview')) + '</span></div>');
+      pv = '<div class="lt-pv"><div class="lt-pv-media">' + media + '</div><div class="lt-pv-info"><b>' + esc(m.title || m.name) + '</b>' +
+        '<small>' + esc((m.folder || '') + (m.ae ? ' · After Effects' : ' · Premiere')) + '</small>' +
+        '<small>' + esc(t('lt.fieldsN', { n: fields.length })) + '</small></div></div>';
+    }
     box.innerHTML =
       '<div class="hint" style="margin-bottom:8px">' + esc(t('lt.hint')) + '</div>' +
-      W.field(t('lt.template'), W.select('ltMogrt', opts, lt.mogrt), t('lt.templateHint')) +
-      (needsAe ? '<div class="note warn" style="margin:-2px 0 8px">' + icon('info') + '<span>' + esc(t('err.NEEDS_AE')) + '</span></div>' : '') +
-      (m ? '<div class="lt-row">' + W.field(t('lt.nameField'), W.select('ltNameField', fOpts, lt.nameField)) + W.field(t('lt.roleField'), W.select('ltRoleField', fOpts, lt.roleField)) + '</div>' +
-        (fields.length ? '' : '<div class="hint" style="margin:-4px 0 8px">' + esc(t('lt.noFieldsHint')) + '</div>') : '') +
+      '<div class="label">' + esc(t('lt.template')) + '</div>' +
+      '<div class="row" style="margin-bottom:8px;gap:6px"><label class="search grow">' + icon('search') + '<input id="ltQ" placeholder="' + esc(t('lt.searchPh')) + '" value="' + esc(this.ltQ || '') + '"></label>' +
+      '<button class="btn" id="ltImport" data-tip="' + esc(t('lt.importTip')) + '">' + icon('plus') + esc(t('lt.import')) + '</button>' +
+      '<button class="btn" id="ltFolder" data-tip-key="lib.addFolder">' + icon('folder') + '</button></div>' +
+      '<div id="ltGridWrap"></div>' +
+      '<div class="hint" style="margin:6px 0 10px">' + esc(t('lt.templateHint')) + '</div>' +
+      pv +
+      (needsAe ? '<div class="note warn" style="margin:0 0 8px">' + icon('info') + '<span>' + esc(t('err.NEEDS_AE')) + '</span></div>' : '') +
+      (m ? '<div class="lt-row">' + W.field(t('lt.nameField'), W.select('ltNameField', nameOpts, lt.nameField)) + W.field(t('lt.roleField'), W.select('ltRoleField', roleOpts, lt.roleField)) + '</div>' +
+        '<div class="hint" style="margin:-4px 0 10px">' + esc(how) + '</div>' : '') +
       (people.length ? W.field(t('lt.people'), '<div class="lt-people">' + people.map(function (pp, i) {
         return '<button class="chip" data-ltp="' + i + '" data-tip="' + esc(t('lt.peopleTip')) + '">' + esc(pp.name) + (pp.role ? '<small>' + esc(pp.role) + '</small>' : '') + '<span class="x" data-ltx="' + i + '" data-tip="' + esc(t('lt.removeTip')) + '">×</span></button>';
       }).join('') + '</div>') : '') +
       W.field(t('lt.name'), '<input class="input" id="ltName" maxlength="80" value="' + esc(lt.name) + '" placeholder="' + esc(t('lt.namePh')) + '">') +
       W.field(t('lt.role'), '<input class="input" id="ltRole" maxlength="120" value="' + esc(lt.role) + '" placeholder="' + esc(t('lt.rolePh')) + '">') +
-      W.field(t('lt.dur'), W.stepper('ltDur', lt.dur, 's', 1, 1), t('lt.durHint')) +
+      '<div class="lt-row">' + W.field(t('lt.dur'), W.stepper('ltDur', lt.dur, 's', 1, 1)) + W.field(t('lt.pos'), W.select('ltPos', posOpts, lt.position || 'auto')) + '</div>' +
+      '<div class="hint" style="margin:-4px 0 4px">' + esc(t('lt.durHint') + ' ' + t('lt.posHint')) + '</div>' +
       '<div class="btns" style="margin-top:10px"><button class="btn" id="ltSave">' + icon('star') + esc(t('lt.save')) + '</button>' +
-      '<button class="btn outline" id="ltGo" data-busy-lock' + (needsAe ? ' disabled' : '') + '>' + icon('user') + esc(t('lt.insert')) + '</button></div>' +
+      '<button class="btn outline" id="ltGo" data-busy-lock' + (needsAe || !m ? ' disabled' : '') + '>' + icon('user') + esc(t('lt.insert')) + '</button></div>' +
       '<div class="hint" style="margin-top:6px">' + esc(t('lt.insertHint')) + '</div>';
 
-    $('#ltMogrt', box).onchange = function () {
-      var nm = Lib.mogrt.find(function (x) { return x.path === this.value; }, this);
-      var tf = (nm && nm.textFields) || [];
-      self.setLt({ mogrt: this.value, nameField: tf[0] || '', roleField: tf[1] || '' });
-      self.renderLt(root);
-    };
+    this.renderLtGrid(root);
+    $('#ltQ', box).addEventListener('input', debounce(function () { self.ltQ = this.value.trim(); self.ltPage = 36; self.renderLtGrid(root); }, 200));
+    $('#ltImport', box).onclick = function () { self.ltImport(root); };
+    $('#ltFolder', box).onclick = function () { pickPath({ folder: true, title: t('lib.addFolder') }).then(function (p) { if (!p) return; var l = (S.v.mogrtFolders || []).slice(); if (l.indexOf(p) < 0) l.push(p); S.set({ mogrtFolders: l }); self.ltOnly = false; toast('', t('lib.scanning')); Lib.scan('mogrt'); }); };
     if ($('#ltNameField', box)) $('#ltNameField', box).onchange = function () { self.setLt({ nameField: this.value }); };
-    if ($('#ltRoleField', box)) $('#ltRoleField', box).onchange = function () { self.setLt({ roleField: this.value }); };
+    if ($('#ltRoleField', box)) $('#ltRoleField', box).onchange = function () { self.setLt({ roleField: this.value }); self.renderLt(root); };
+    $('#ltPos', box).onchange = function () { self.setLt({ position: this.value }); };
     $('#ltName', box).oninput = function () { self.setLt({ name: this.value }); };
     $('#ltRole', box).oninput = function () { self.setLt({ role: this.value }); };
     W.bindSteppers(box, function (id, v) { if (id === 'ltDur') self.setLt({ dur: Math.max(1, Math.min(60, v || 5)) }); });
@@ -174,8 +262,8 @@ Views.captions = {
         if (!go) return;
         task(root, 'capProg', function (ctl) {
           ctl && ctl.msg && ctl.msg(t('lt.inserting'));
-          return Undo.wrap('captions', function () { return Ops.createLowerThird(cur); }, { label: t('undo.lt') }).then(function () {
-            toast('ok', t('lt.done', { name: cur.name }));
+          return Undo.wrap('captions', function () { return Ops.createLowerThird(cur); }, { label: t('undo.lt') }).then(function (r) {
+            toast('ok', t('lt.done', { name: cur.name }) + (r && r.raised && r.captions ? ' — ' + t('lt.raisedNote') : ''));
           });
         });
       });
